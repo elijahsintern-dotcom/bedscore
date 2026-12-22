@@ -30,7 +30,7 @@ each([YN, YN, range(18, 120), YN, YN, YN], (h, t, a, d, s, v) => put('cha2ds2va'
   chaOut(run(cha, { hf: yn(h), htn: yn(t), ageYears: a, dm: yn(d), stroke: yn(s), vasc: yn(v) }, ['age1']))));
 
 const qtc = load('qtc');
-each([range(30, 250), range(200, 800), ['m', 'f']], (hr, qt, sex) => {
+each([range(20, 250), range(200, 800), ['m', 'f']], (hr, qt, sex) => {
   const r = run(qtc, { hr, qt, sex });
   put('qtc', [hr, qt, sex], r.outputs.map((o) => [o.id, o.value, o.band.label]));
 });
@@ -57,7 +57,7 @@ many('h2fpef', 'h2fpef', ['bmi', 'drugs', 'af', 'pasp', 'age', 'ee'],
   ([b, d, a, p, y, e]) => [b ? 30.1 : 30, d ? 2 : 1, a, p ? 36 : 35, y ? 61 : 60, e ? 9.1 : 9], scored);
 
 const opt = load('optics');
-each([range(0, 150), YN, YN, YN, YN, YN, YN], (ecg, b, d, a, l, v, la) => put('optics', [b ? 30 : 29.9, d, a, l, v, la, ecg],
+each([range(0, 150, 0.5), YN, YN, YN, YN, YN, YN], (ecg, b, d, a, l, v, la) => put('optics', [b ? 30 : 29.9, d, a, l, v, la, ecg],
   scored(run(opt, { ecg, bmi: yn(b), dm: yn(d), af: yn(a), lipids: yn(l), valve: yn(v), la: yn(la) }))));
 
 const gr = load('grace');
@@ -70,10 +70,13 @@ range(30, 300).forEach((v) => grace(60, 80, v, 1, 1, false, false, false));
 range(0.11, 33, 0.01).forEach((v) => grace(60, 80, 120, v, 1, false, false, false));
 
 const cg = load('crcl');
+const crOut = (r) => [r.outputs[0].value, r.outputs[0].band.label, r.advice.action];
 const clear = (unit, list) => each([list, range(18, 120, 3), [30, 47.5, 61, 80, 120], ['m', 'f']], (scr, age, weight, sex) =>
-  put('crcl', [scr, unit === 'mg/dL' ? unit : 'umol/L', age, weight, sex], [run(cg, { scr, 'unit:scr': unit, age, weight, sex }).outputs[0].value]));
+  put('crcl', [scr, unit === 'mg/dL' ? unit : 'umol/L', age, weight, sex], crOut(run(cg, { scr, 'unit:scr': unit, age, weight, sex }))));
 clear('µmol/L', range(30, 1000, 3));
 clear('mg/dL', range(0.3, 10, 0.1));
+// Age 68 at 1 mg/dL: clearance equals weight, so this walks finely across 30 and 50.
+range(25, 60, 0.01).forEach((w) => put('crcl', [1, 'mg/dL', 68, w, 'm'], crOut(run(cg, { scr: 1, 'unit:scr': 'mg/dL', age: 68, weight: w, sex: 'm' }))));
 
 const rhc = load('haemodynamics');
 let seed = 1;
@@ -84,7 +87,7 @@ for (let i = 0; i < 100000; i++) {
   put('haemo', Object.values(a), run(rhc, a).outputs.map((o) => [o.id, o.value, o.band.label]));
 }
 
-range(6, 50, 0.5).forEach((n) => range(5, 20, 0.5).forEach((q) => {
+range(6, 75, 0.5).forEach((n) => range(5, 20, 0.5).forEach((q) => {
   const small = run(qtc, { hr: n, 'unit:hr': 'small boxes', qt: q, 'unit:qt': 'small boxes', sex: 'm' });
   put('boxes', [n, q], small.outputs.map((o) => [o.id, o.value]));
 }));

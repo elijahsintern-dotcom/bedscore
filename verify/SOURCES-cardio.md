@@ -121,7 +121,7 @@ Discrepancies:
 - CPO: PMC11198174 prints ">=0.6" for stage C, plainly a misprint for <=.
 - CI: Edwards' normal range is 2.5-4, so 2.2-2.4 is below normal but not flagged.
 - PVR: Edwards' normal is 100-250 dyn (about 1.25-3.1 WU), so 2.1-3.1 WU is "normal" by Edwards and raised by ESC/ERS.
-- Flags use rounded values: true PVR 2.04 is not raised, mPAP 20.4 is not PH, CI 2.15 is not low, CPO 0.604 is low. Unrounded flags would differ.
+- Flags first used rounded values. The audit on 2026-12-22 found that this could hide a crossed cut-off, so the first builder changed both builds to use exact values here and for the Cockcroft-Gault dose band. That edit to this second build was mechanical and is not independent.
 - PAPi is returned as None when RAP <= 0. Inputs giving MAP < RAP or PAWP, or mPAP < PAWP or RAP, raise ValueError (my choice). A slightly negative transpulmonary gradient can occur from wedge error and would be refused.
 
 ## ECG at 25 mm/s

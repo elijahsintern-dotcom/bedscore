@@ -118,7 +118,7 @@
       "id": "ci",
       "label": "Cardiac index",
       "unit": "L/min/m²",
-      "decimals": 1,
+      "decimals": 2,
       "expr": "co / bsa",
       "about": "Cardiac output ÷ body surface area (Du Bois). Below 2.2 fits cardiogenic shock if the patient is also poorly perfused.",
       "bands": [
@@ -192,9 +192,15 @@
       "about": "(Mean arterial pressure − right atrial pressure) × 80 ÷ cardiac output. Low suggests vasodilation, such as sepsis. High suggests vasoconstriction.",
       "bands": [
         {
+          "below": 0,
+          "tone": "mid",
+          "label": "Can’t be right, check the pressures"
+        },
+        {
           "below": 800,
           "tone": "mid",
-          "label": "Low"
+          "label": "Low",
+          "from": 0
         },
         {
           "tone": "good",
@@ -222,7 +228,7 @@
       "id": "mpap",
       "label": "Mean PA",
       "unit": "mmHg",
-      "decimals": 0,
+      "decimals": 1,
       "expr": "mpap",
       "about": "Mean pulmonary artery pressure: (PA systolic + 2 × PA diastolic) ÷ 3. If the monitor gives a measured mean, trust that instead.",
       "bands": [
@@ -250,14 +256,20 @@
       "id": "pvr",
       "label": "PVR",
       "unit": "Wood units",
-      "decimals": 1,
+      "decimals": 2,
       "expr": "(mpap - pawp) / co",
       "about": "(Mean PA pressure − wedge) ÷ cardiac output. Multiply by 80 for dyn·s·cm⁻⁵. With pulmonary hypertension, a PVR above 2 means a precapillary part: precapillary if the wedge is 15 or less, combined if it’s above 15.",
       "bands": [
         {
+          "below": 0,
+          "tone": "mid",
+          "label": "Can’t be right, check the wedge"
+        },
+        {
           "tone": "good",
           "label": "Not raised",
-          "to": 2
+          "to": 2,
+          "from": 0
         },
         {
           "above": 2,
@@ -318,9 +330,15 @@
       "about": "Stroke volume index × (mean arterial pressure − wedge) × 0.0136. The work the left ventricle does with each beat.",
       "bands": [
         {
+          "below": 0,
+          "tone": "mid",
+          "label": "Can’t be right, check the wedge"
+        },
+        {
           "below": 50,
           "tone": "mid",
-          "label": "Low"
+          "label": "Low",
+          "from": 0
         },
         {
           "tone": "good",
@@ -353,9 +371,15 @@
       "about": "Stroke volume index × (mean PA pressure − right atrial pressure) × 0.0136. The work the right ventricle does with each beat.",
       "bands": [
         {
+          "below": 0,
+          "tone": "mid",
+          "label": "Can’t be right, check the pressures"
+        },
+        {
           "below": 5,
           "tone": "mid",
-          "label": "Low"
+          "label": "Low",
+          "from": 0
         },
         {
           "tone": "good",
@@ -400,6 +424,18 @@
     {
       "when": "rap - map",
       "text": "Right atrial pressure is higher than the mean arterial pressure. Check both."
+    },
+    {
+      "when": "rap - mpap",
+      "text": "Right atrial pressure is higher than the mean PA pressure. Check both, and don’t trust the RV stroke work index."
+    },
+    {
+      "when": "pawp - map",
+      "text": "The wedge is higher than the mean arterial pressure. Check both, and don’t trust the LV stroke work index."
+    },
+    {
+      "when": "0.001 - rap + 0 * (pas - pad)",
+      "text": "PAPi can’t be worked out when right atrial pressure is 0."
     }
   ],
   "sources": [
@@ -423,5 +459,6 @@
       "label": "Body surface area formulas (Du Bois)",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4914842"
     }
-  ]
+  ],
+  "exactBands": true
 }

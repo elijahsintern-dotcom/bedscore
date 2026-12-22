@@ -88,7 +88,7 @@
       "id": "bleed",
       "type": "choice",
       "label": "Bleeding history or tendency",
-      "hint": "Past major bleed, anaemia or a bleeding disorder",
+      "hint": "Any past significant bleeding, anaemia or a bleeding disorder",
       "default": "no",
       "options": [
         {
@@ -163,7 +163,7 @@
     {
       "id": "alcohol",
       "type": "choice",
-      "label": "Alcohol, 8 or more drinks a week",
+      "label": "Alcohol, 8 or more units a week",
       "hint": "",
       "default": "no",
       "options": [
@@ -187,7 +187,7 @@
       "tone": "good",
       "label": "Not high risk",
       "risk": "1.13 major bleeds per 100 patients a year",
-      "action": "A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, antiplatelets or NSAIDs, and alcohol."
+      "action": "A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, NSAIDs and alcohol. Review whether an antiplatelet is still needed, but don’t stop one after a recent stent or heart attack without asking cardiology."
     },
     {
       "from": 1,
@@ -195,7 +195,7 @@
       "tone": "good",
       "label": "Not high risk",
       "risk": "1.02 major bleeds per 100 patients a year",
-      "action": "A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, antiplatelets or NSAIDs, and alcohol."
+      "action": "A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, NSAIDs and alcohol. Review whether an antiplatelet is still needed, but don’t stop one after a recent stent or heart attack without asking cardiology."
     },
     {
       "from": 2,
@@ -203,7 +203,7 @@
       "tone": "mid",
       "label": "Not high risk",
       "risk": "1.88 major bleeds per 100 patients a year",
-      "action": "A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, antiplatelets or NSAIDs, and alcohol."
+      "action": "A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, NSAIDs and alcohol. Review whether an antiplatelet is still needed, but don’t stop one after a recent stent or heart attack without asking cardiology."
     },
     {
       "from": 3,
@@ -211,23 +211,23 @@
       "tone": "bad",
       "label": "High bleeding risk",
       "risk": "3.74 major bleeds per 100 patients a year",
-      "action": "See the patient more often and teach them the signs of bleeding. A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, antiplatelets or NSAIDs, and alcohol."
+      "action": "See the patient more often and teach them the signs of bleeding. A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, NSAIDs and alcohol. Review whether an antiplatelet is still needed, but don’t stop one after a recent stent or heart attack without asking cardiology."
     },
     {
       "from": 4,
       "to": 4,
       "tone": "bad",
       "label": "High bleeding risk",
-      "risk": "8.70 major bleeds per 100 patients a year",
-      "action": "See the patient more often and teach them the signs of bleeding. A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, antiplatelets or NSAIDs, and alcohol."
+      "risk": "8.70 major bleeds per 100 patients a year, from only 46 patients",
+      "action": "See the patient more often and teach them the signs of bleeding. A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, NSAIDs and alcohol. Review whether an antiplatelet is still needed, but don’t stop one after a recent stent or heart attack without asking cardiology."
     },
     {
       "from": 5,
       "to": 5,
       "tone": "bad",
       "label": "High bleeding risk",
-      "risk": "12.50 major bleeds per 100 patients a year",
-      "action": "See the patient more often and teach them the signs of bleeding. A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, antiplatelets or NSAIDs, and alcohol."
+      "risk": "12.50 major bleeds per 100 patients a year, but this is 1 bleed in 8 patients",
+      "action": "See the patient more often and teach them the signs of bleeding. A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, NSAIDs and alcohol. Review whether an antiplatelet is still needed, but don’t stop one after a recent stent or heart attack without asking cardiology."
     },
     {
       "from": 6,
@@ -235,13 +235,13 @@
       "tone": "bad",
       "label": "High bleeding risk",
       "risk": "Too few patients scored this high to give a rate",
-      "action": "See the patient more often and teach them the signs of bleeding. A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, antiplatelets or NSAIDs, and alcohol."
+      "action": "See the patient more often and teach them the signs of bleeding. A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, NSAIDs and alcohol. Review whether an antiplatelet is still needed, but don’t stop one after a recent stent or heart attack without asking cardiology."
     }
   ],
   "actionSource": "Singapore ACE Clinical Guidance, updated 28 November 2023",
   "also": [
     "ESC 2024 agrees: don’t use a bleeding score to decide on starting or stopping an anticoagulant.",
-    "The Singapore guidance words two items differently: raised bilirubin or raised enzymes each count alone, and alcohol counts above 14 units a week for men or 7 for women."
+    "The Singapore guidance scores some items differently. Creatinine must be above 200. Cirrhosis, raised bilirubin or raised liver enzymes each count alone. High INRs count as unstable. Extreme frailty counts the same as age over 65. Alcohol counts above 14 units a week for men or 7 for women."
   ],
   "sources": [
     {

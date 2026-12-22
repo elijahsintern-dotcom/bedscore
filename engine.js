@@ -156,23 +156,25 @@ export function compute(calc, answers, params = defaultParams(calc), edited = []
     result.band = bandFor(calc.bands, result.total);
   }
   result.outputs = outputs.map((o) => {
-    // Bands are applied to the rounded number the reader sees, so label and number never disagree.
-    const value = round(evaluate(o.expr, vars), o.decimals);
+    // Bands normally use the rounded number the reader sees, so label and number never disagree.
+    // With exactBands they use the exact one, so rounding can't carry a patient over a dosing cut-off.
+    const exact = evaluate(o.expr, vars);
+    const value = round(exact, o.decimals);
     if (!Number.isFinite(value)) throw new Error(`${calc.id}: ${o.id} is not a number`);
     const bands = (o.bands ?? calc.outputBands).map((b) => ({
       ...b,
       from: b.fromExpr ? evaluate(b.fromExpr, vars) : b.from,
       below: b.belowExpr ? evaluate(b.belowExpr, vars) : b.below,
     }));
-    return { id: o.id, label: o.label, unit: o.unit ?? calc.unit, value, text: value.toFixed(o.decimals ?? 0), band: bandFor(bands, value) };
+    return { id: o.id, label: o.label, unit: o.unit ?? calc.unit, value, text: value.toFixed(o.decimals ?? 0), band: bandFor(bands, calc.exactBands ? round(exact, 9) : value) };
   });
   const limit = calc.chart?.limitExpr;
   if (limit) result.limit = evaluate(limit, vars);
   // One formula saying "prolonged" while another doesn't must never look like a clear answer.
   const alarming = result.outputs.filter((o) => o.band.tone === 'bad').length;
   result.disagree = !!calc.compareOutputs && alarming > 0 && alarming < result.outputs.length;
-  // Show advice if any formula calls for it, not only the default one.
-  result.advice = result.band ?? result.outputs.find((o) => o.band.action)?.band ?? null;
+  // Show advice if any formula calls for it, not only the default one. Bands are listed most serious first.
+  result.advice = result.band ?? calc.outputBands?.map((b) => result.outputs.find((o) => o.band.label === b.label)?.band).find((b) => b?.action) ?? null;
   result.warnings = [
     ...(calc.warnings ?? []).filter((w) => ready(w.when, vars) && evaluate(w.when, vars) > 0).map((w) => w.text),
     ...unusual.map((u) => `${u} is unusual. Check the number and the unit.`),

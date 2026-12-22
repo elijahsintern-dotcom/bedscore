@@ -40,3 +40,11 @@ After the mockups (2026-12-22 SGT):
 
 25. Name: BedScore. Style: the clean list.
 26. Results with a normal value, such as QTc and eGFR, show a bar with the limit marked on it.
+
+After trying the first version (2026-12-22 SGT):
+
+27. QTc: heart rate and QT can each be typed as small boxes at 25 mm/s. It has a guide to measuring the QT, and each formula has a note on what it's good and bad for.
+28. Cardiology set added: RCRI, DASI, GRACE, HAS-BLED, creatinine clearance, H2FPEF, OPTICS and right heart catheter numbers.
+29. The home screen shows a simple figure in a bed holding up a score.
+30. Clearance and catheter cut-offs use the exact number, not the rounded one shown, so rounding can't move a patient into the wrong dose band (found by the audit).
+31. Left out on purpose: SG-FRS-2023, because its exact tables could not be found (use the official calculator), and an infusion dose converter, because dilutions differ between hospitals.

@@ -18,7 +18,7 @@ There is nothing to build. `npm start`, then open http://localhost:8080.
 ## Add or change a calculator
 
 1. Write or edit its file in `calculators/`, with `"approved": null`. Add a new id to `calculators/index.json`.
-2. Have someone who hasn't seen that file add the same calculator to `verify/rebuild.py` from the sources alone, then add its cases to `verify/dump.mjs` and `verify/compare.py`.
+2. Have someone who hasn't seen that file add the same calculator to `verify/rebuild.py` or `verify/rebuild_cardio.py` from the sources alone, then add its cases to `verify/dump.mjs` and `verify/compare.py`.
 3. Run `npm test` and `python3 verify/compare.py`. Any difference blocks release.
 4. Have a third person or agent, who built neither, audit every number and line of advice against the sources.
 5. The owner checks it against the sources and sets `"approved"` and `"checked"` to that date.

@@ -116,7 +116,7 @@ function afterHtml(calc, s) {
   const r = s.original;
   const charts = chartHtml(calc, r) + (r.complete && s.yours && calc.chart ? chartHtml(calc, s.yours, 'With your cut-offs') : '');
   if (!r.complete) return charts;
-  const todo = r.advice ? `<section class="card"><h2>What to do</h2><p>${esc(r.advice.action)}</p>${(calc.also ?? []).map((t) => `<p>${esc(t)}</p>`).join('')}<p class="soft">${esc(calc.actionSource)}${s.yours ? '. For the published cut-offs only' : ''}</p></section>` : '';
+  const todo = r.advice || calc.also ? `<section class="card"><h2>What to do</h2>${r.advice ? `<p>${esc(r.advice.action)}</p>` : ''}${(calc.also ?? []).map((t) => `<p>${esc(t)}</p>`).join('')}<p class="soft">${esc(calc.actionSource)}${s.yours ? '. For the published cut-offs only' : ''}</p></section>` : '';
   return r.warnings.map((w) => `<p class="warn">${esc(w)}</p>`).join('') + charts + todo;
 }
 

@@ -73,48 +73,50 @@
     {
       "id": "cg",
       "label": "Creatinine clearance",
-      "expr": "(140 - age) * weight / (72 * scr / 88.4) * f"
+      "expr": "cg",
+      "decimals": 1
     }
   ],
   "outputBands": [
     {
-      "to": 14,
+      "below": 15,
       "label": "Below 15",
       "tone": "bad",
       "action": "For AF: avoid DOACs and discuss the choice of anticoagulant with a specialist."
     },
     {
       "from": 15,
-      "to": 29,
-      "label": "15 to 29",
+      "below": 30,
+      "label": "15 to just under 30",
       "tone": "bad",
-      "action": "For AF: avoid dabigatran. Rivaroxaban is 15 mg daily and edoxaban 30 mg daily. For apixaban, check the product leaflet or ask a pharmacist. The main trials left out most patients in this range."
+      "action": "For AF: don’t use dabigatran. Use the others with caution: apixaban 2.5 mg twice daily, rivaroxaban 15 mg daily with food or edoxaban 30 mg daily. The main trials left out patients below 30, or below 25 for apixaban. Ask a pharmacist if unsure."
     },
     {
       "from": 30,
       "to": 50,
       "label": "30 to 50",
       "tone": "mid",
-      "action": "For AF: rivaroxaban is 15 mg daily and edoxaban 30 mg daily. Dabigatran is 150 mg twice daily, or 110 mg if aged 80 or over, on verapamil or at high bleeding risk. Apixaban goes down to 2.5 mg twice daily only with 2 or more of: age 80 or over, 60 kg or less, creatinine 133 µmol/L or more."
+      "action": "For AF: rivaroxaban is 15 mg daily with food and edoxaban 30 mg daily. Dabigatran is 150 mg twice daily, or 110 mg twice daily if aged 80 or over, on verapamil or at high bleeding risk. Apixaban is 5 mg twice daily, or 2.5 mg twice daily with 2 or more of: age 80 or over, 60 kg or less, creatinine 133 µmol/L or more."
     },
     {
-      "from": 51,
+      "above": 50,
       "label": "Above 50",
       "tone": "good",
-      "action": "For AF: no DOAC dose change for kidney function alone. Edoxaban is still 30 mg if 60 kg or less, or on ciclosporin, dronedarone, erythromycin, ketoconazole or quinidine. Dabigatran is 110 mg if aged 80 or over, on verapamil or at high bleeding risk. Apixaban goes down to 2.5 mg twice daily only with 2 or more of: age 80 or over, 60 kg or less, creatinine 133 µmol/L or more."
+      "action": "For AF, no dose change for kidney function alone. Rivaroxaban is 20 mg daily with food. Edoxaban is 60 mg daily, or 30 mg if 60 kg or less, or on ciclosporin, dronedarone, erythromycin, ketoconazole or quinidine. Dabigatran is 150 mg twice daily, or 110 mg twice daily if aged 80 or over, on verapamil or at high bleeding risk. Apixaban is 5 mg twice daily, or 2.5 mg twice daily with 2 or more of: age 80 or over, 60 kg or less, creatinine 133 µmol/L or more."
     }
   ],
-  "actionSource": "Singapore ACE Clinical Guidance on AF, updated 28 November 2023",
+  "actionSource": "Singapore ACE Clinical Guidance on AF, updated 28 November 2023, and the Singapore apixaban leaflet",
   "also": [
+    "Don’t use a DOAC with a mechanical heart valve, moderate to severe mitral stenosis or severe liver disease (Child-Pugh C). Avoid rivaroxaban in Child-Pugh B too. Don’t give dabigatran with ketoconazole, itraconazole, ciclosporin or dronedarone. Check every drug interaction.",
+    "Where sources differ: from 15 to 29, the Singapore apixaban leaflet gives everyone 2.5 mg twice daily, and this page follows it. The ACE table doesn’t show this separately. At exactly 50, ACE gives rivaroxaban 15 mg, but ESC 2024 gives 20 mg until it falls below 50. This page follows ACE.",
     "At 60 or below, check kidney function more than once a year. One rule is every (clearance ÷ 10) months.",
-    "These doses are for stroke prevention in AF only. For any other drug or reason, follow its own leaflet.",
-    "This uses the original formula. Tools that round its constants to 1.23 and 1.04 can differ by about 1 mL/min, which matters next to a cut-off."
+    "These doses are for stroke prevention in AF only. For any other drug or reason, follow its own leaflet."
   ],
   "chart": {
     "min": 0,
     "max": 120,
     "limitExpr": "30",
-    "limitLabel": "Line marks 30, where dabigatran must be avoided and most DOAC trials stopped"
+    "limitLabel": "Line marks 30. Below it, don’t use dabigatran"
   },
   "sources": [
     {
@@ -126,8 +128,29 @@
       "url": "https://isomer-user-content.by.gov.sg/68/99ce8841-d95d-4833-9cd1-50a39124e39e/oral-anticoagulation-for-atrial-fibrillation.pdf"
     },
     {
+      "label": "Apixaban product information, National Drug Formulary Singapore",
+      "url": "https://www.ndf.gov.sg/about-drugs/product-information/SIN14279P/"
+    },
+    {
+      "label": "ESC atrial fibrillation guideline 2024 (table 11, DOAC doses)",
+      "url": "https://academic.oup.com/eurheartj/article/45/36/3314/7738779"
+    },
+    {
       "label": "NHS England North consensus on creatinine clearance for DOACs (actual weight)",
       "url": "https://england.nhs.uk/north/wp-content/uploads/sites/5/2019/01/consensus-statement-on-CrCl-calculation-for-DOACs-final.pdf"
+    }
+  ],
+  "derived": [
+    {
+      "id": "cg",
+      "expr": "(140 - age) * weight / (72 * scr / 88.4) * f"
+    }
+  ],
+  "exactBands": true,
+  "warnings": [
+    {
+      "when": "1 - min(max(cg - 15, 15 - cg), max(cg - 30, 30 - cg), max(cg - 50, 50 - cg))",
+      "text": "This is right at a dosing cut-off. Recheck the weight and creatinine, and ask a pharmacist."
     }
   ]
 }

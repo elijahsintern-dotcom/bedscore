@@ -6,7 +6,7 @@
   "approved": null,
   "checked": "2026-12-22",
   "unit": "ms",
-  "use": "Adults. Don’t correct the QT when the rhythm is very irregular, such as in atrial fibrillation. A wide QRS (over 120 ms) makes the QT read long.",
+  "use": "Adults. In atrial fibrillation or any very irregular rhythm, a single-beat QTc is unreliable: see the last step of How to measure the QT. A wide QRS (over 120 ms) makes the QT read long.",
   "params": {
     "limitMale": {
       "label": "Men, prolonged at or above",
@@ -40,7 +40,7 @@
           "hint": "Count from one R wave to the next, at 25 mm/s."
         }
       ],
-      "min": 30,
+      "min": 20,
       "max": 250
     },
     {
@@ -95,7 +95,7 @@
       "id": "fridericia",
       "label": "Fridericia",
       "expr": "qt / (60 / hr) ^ (1 / 3)",
-      "about": "QT ÷ cube root of RR. Good for: checking a long Bazett at a faster rate, and for drug monitoring. It was one of the two best at correcting for rate in that study, and predicted 30-day death better than Bazett. Poor for: slow rates, where it’s less reliable. It can still read long at very fast rates."
+      "about": "QT ÷ cube root of RR. Good for: checking a long Bazett at a faster rate, and for drug monitoring. It was one of the two best at correcting for rate in that study, and predicted 30-day death better than Bazett. Slow rates: sources disagree. One review suggests it below 50 a minute, another says it’s less reliable there, so compare it with Framingham. It can still read long at very fast rates."
     },
     {
       "id": "framingham",
@@ -115,17 +115,19 @@
       "label": "Very prolonged",
       "tone": "bad",
       "fromExpr": "501",
-      "action": "At least one formula reads above 500 ms, which is highly abnormal and raises the risk of torsades. If a drug could be the cause, act promptly: consider an alternative, check interactions and electrolytes, look for bradycardia, monitor, and keep a defibrillator to hand."
+      "action": "At least one formula reads above 500 ms, which is highly abnormal and raises the risk of torsades. Remeasure by hand, but act now. Get senior help. Stop or swap any drug that could be the cause, check for interactions, and correct potassium and magnesium. Look for bradycardia. Keep the patient on a heart monitor with a defibrillator to hand, and don’t send them off the ward for tests unless essential."
     },
     {
       "label": "Prolonged",
       "tone": "bad",
-      "fromExpr": "male * limitMale + (1 - male) * limitFemale"
+      "fromExpr": "male * limitMale + (1 - male) * limitFemale",
+      "action": "Repeat the measurement by hand and compare the formulas. Look for a cause: drugs, low potassium, magnesium or calcium, and a slow heart rate. Avoid adding another drug that prolongs the QT."
     },
     {
-      "label": "Short",
+      "label": "On the short side",
       "tone": "mid",
-      "to": 390
+      "to": 390,
+      "action": "390 ms or less counts as short in the 2009 AHA guidance, but it’s common in healthy people. Ask cardiology if it’s 360 ms or less with fainting, cardiac arrest or a family history of sudden death or short QT, or 330 ms or less in anyone."
     },
     {
       "label": "Not prolonged",
@@ -151,6 +153,10 @@
     {
       "when": "qt * hr - 60000 + 1",
       "text": "The QT is as long as the gap between beats. Recheck both numbers."
+    },
+    {
+      "when": "40 - hr",
+      "text": "Very slow heart rate: no formula is reliable here. Judge the uncorrected QT too, and get senior help."
     }
   ],
   "sources": [
@@ -182,13 +188,13 @@
   "actionSource": "AHA/ACCF statement on preventing torsades in hospital, 2010",
   "compareOutputs": true,
   "also": [
-    "A QTc rise of 60 ms or more after starting a drug needs the same prompt action, even below 500 ms. Compare with the ECG before the drug, using the same formula."
+    "If the QTc has risen 60 ms or more since a drug was started, act as for a QTc above 500 ms, even if it’s lower than that. Compare with the ECG before the drug, using the same formula."
   ],
   "outputsTitle": "All formulas",
   "guide": {
     "title": "How to measure the QT",
     "steps": [
-      "Use lead II. If its T wave is small or its end is unclear, use V5. Pick a lead with a T wave at least 2 mm tall, and use the same lead next time.",
+      "Use lead II. If its T wave is small or its end is unclear, use V5. Pick a lead with a T wave at least 2 mm tall, and use the same lead next time. The 2009 AHA guidance instead uses the lead with the longest QT, often V2 or V3.",
       "Measure from the start of the QRS to the end of the T wave.",
       "To find the end of the T wave, draw a line down its steepest last slope. The T wave ends where that line meets the baseline.",
       "Leave out a separate U wave. If the T wave is notched, measure to the end of its largest part.",
@@ -197,6 +203,6 @@
       "At 25 mm/s, 1 small box is 40 ms, and reading to half a box is accurate to about 20 ms. Repeat any reading that lands close to a limit.",
       "In atrial fibrillation, treat any QTc with caution. One AHA method is to work out QTc for the shortest and the longest RR, then average the two."
     ],
-    "source": "Postema and Wilde 2014, Indraratna et al. 2019, AHA/ACCF statement 2010"
+    "source": "Postema and Wilde 2014, Indraratna et al. 2019, AHA/ACCF statement 2010, AHA/ACCF/HRS 2009"
   }
 }

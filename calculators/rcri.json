@@ -5,7 +5,7 @@
   "keywords": "revised cardiac risk index lee pre-op preoperative perioperative surgery clearance",
   "approved": null,
   "checked": "2026-12-22",
-  "use": "Adults having non-cardiac surgery that isn’t an emergency. Deal with any active problem first, such as acute coronary syndrome or decompensated heart failure.",
+  "use": "Adults having non-cardiac surgery that isn’t an emergency. The original study was of people aged 50 or over staying at least 2 days, so it’s less certain in younger patients and day surgery. Deal with any active problem first, such as acute coronary syndrome, decompensated heart failure, a serious arrhythmia or severe valve disease.",
   "maxTotal": 6,
   "inputs": [
     {
@@ -128,9 +128,9 @@
       "from": 0,
       "to": 0,
       "tone": "good",
-      "label": "Low risk",
+      "label": "Lowest risk group",
       "risk": "3.9% have MI, cardiac arrest or death within 30 days",
-      "action": "Routine stress testing isn’t recommended. Go on with surgery if nothing else worries you."
+      "action": "Routine stress testing isn’t recommended. This score alone doesn’t clear a patient: check for heart failure, a significant murmur, new symptoms and arrhythmia, and use the troponin and BNP advice below."
     },
     {
       "from": 1,
@@ -161,6 +161,7 @@
   "also": [
     "ESC 2022, before intermediate or high-risk surgery in anyone aged 65 or over or with heart disease or its risk factors: ECG, and high-sensitivity troponin before surgery and at 24 and 48 hours after.",
     "AHA/ACC 2024: before elevated-risk surgery, BNP or NT-proBNP is reasonable in known cardiovascular disease, age 65 or over, or age 45 or over with symptoms.",
+    "The Canadian 2017 guideline acts earlier. It measures BNP or NT-proBNP before surgery at age 65 or over, at 45 to 64 with significant cardiovascular disease, or with 1 point or more. If it’s raised, or wasn’t done, check troponin daily for 48 to 72 hours after.",
     "The original 1999 paper gave lower risks: 0.4%, 0.9%, 6.6% and 11.0% for 0, 1, 2 and 3 or more points. It counted MI, pulmonary oedema, cardiac arrest and complete heart block."
   ],
   "sources": [

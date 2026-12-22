@@ -126,11 +126,19 @@
   "bands": [
     {
       "from": 0,
-      "to": 1,
+      "to": 0,
       "tone": "good",
       "label": "HFpEF unlikely",
-      "risk": "Less than 25% chance of HFpEF",
+      "risk": "In a later study, 2 of 27 patients (7%) at this score had HFpEF",
       "action": "Look for another cause of breathlessness."
+    },
+    {
+      "from": 1,
+      "to": 1,
+      "tone": "mid",
+      "label": "HFpEF less likely",
+      "risk": "In a later study, 15 of 42 patients (36%) at this score had HFpEF",
+      "action": "Look for another cause of breathlessness. HFpEF is still possible, so test further if nothing else explains it."
     },
     {
       "from": 2,
@@ -146,11 +154,12 @@
       "tone": "bad",
       "label": "HFpEF likely",
       "risk": "About 90% chance of HFpEF or more",
-      "action": "HFpEF can be diagnosed with reasonable confidence."
+      "action": "HFpEF can be diagnosed with reasonable confidence. If pulmonary pressure is raised, still look for other causes such as chronic clots in the lungs (CTEPH), because some of those patients score this high too."
     }
   ],
   "actionSource": "Reddy et al., Circulation 2018 (original paper)",
   "also": [
+    "The original paper treats 0 and 1 together, as low enough to rule HFpEF out.",
     "Two in three patients in the study had HFpEF, so the true chance is lower in patients who are less likely to have it to begin with."
   ],
   "sources": [
@@ -161,6 +170,10 @@
     {
       "label": "H₂FPEF score tested in other hospitals, 2022 (chance at low and high scores)",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9280610"
+    },
+    {
+      "label": "Jansen et al., J Am Heart Assoc 2020 (high scores in other pulmonary hypertension)",
+      "url": "https://doi.org/10.1161/JAHA.119.015992"
     }
   ]
 }

@@ -287,13 +287,13 @@
       "to": 372,
       "tone": "bad",
       "label": "High risk",
-      "risk": "Over 3% die in hospital",
+      "risk": "Over 3% die in hospital, rising to about 18% at 200 and over 50% at 250",
       "action": "Inpatient angiography is recommended, and consider doing it within 24 hours."
     }
   ],
   "actionSource": "ESC acute coronary syndromes guideline 2023",
   "also": [
-    "Don’t wait for a score if the patient is very high risk: shock, ongoing or recurrent chest pain despite treatment, heart failure from ischaemia, a life-threatening arrhythmia, a mechanical complication, or recurrent ECG changes that suggest ischaemia. ESC advises immediate angiography.",
+    "Don’t wait for a score if the patient is very high risk: shock, ongoing or recurrent chest pain despite treatment, heart failure from ischaemia, a life-threatening arrhythmia or cardiac arrest, a mechanical complication, or recurrent ECG changes that suggest ischaemia. ESC advises immediate angiography.",
     "ST elevation MI needs reperfusion at once, whatever the score."
   ],
   "sources": [
@@ -304,6 +304,10 @@
     {
       "label": "ESC acute coronary syndromes guideline, 2023 (over 140)",
       "url": "https://doi.org/10.1093/eurheartj/ehad191"
+    },
+    {
+      "label": "ESC NSTEMI guideline, 2011 (risk groups 108 and 140)",
+      "url": "https://doi.org/10.1093/eurheartj/ehr236"
     },
     {
       "label": "WikiDoc: GRACE points table",

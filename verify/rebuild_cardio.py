@@ -1,7 +1,7 @@
 """Cardiology calculators, second independent build. Sources: SOURCES.md. Stdlib only.
 
 Arithmetic is exact (Fraction); results are Decimal, rounded half-up once, at the end.
-Flags in haemo() are read from the rounded value. Bad input raises ValueError.
+Flags in haemo() and the dose band in crcl() are read from the unrounded value. Bad input raises ValueError.
 """
 from decimal import Decimal, localcontext
 from fractions import Fraction
@@ -111,7 +111,10 @@ def has_bled(sbp, dialysis_or_transplant, creat_umol, liver, stroke, bleeding, l
 
 
 def crcl(scr, unit, age, weight, sex):
-    """Cockcroft-Gault, whole mL/min. Derived in adults aged 18-92."""
+    """Cockcroft-Gault, mL/min to 1 place. Derived in adults aged 18-92.
+
+    Dose band: 0 below 15, 1 from 15 to under 30, 2 from 30 to 50, 3 above 50 (ACE 2023 Table 2).
+    """
     scr = _num(scr, "scr", positive=True)
     if unit not in ("umol/L", "mg/dL"):
         raise ValueError('unit must be "umol/L" or "mg/dL"')
@@ -120,7 +123,9 @@ def crcl(scr, unit, age, weight, sex):
     if unit == "umol/L":
         scr /= UMOL_PER_MGDL
     v = (140 - _num(age, "age", 0, 130)) * _num(weight, "weight", positive=True) / (72 * scr)
-    return {"crcl": _round(v * Fraction("0.85") if sex == "f" else v)}
+    if sex == "f":
+        v *= Fraction("0.85")
+    return {"crcl": _round(v, 1), "band": (v >= 15) + (v >= 30) + (v > 50)}
 
 
 def h2fpef(bmi, n_antihypertensives, af, pasp, age, ee):
@@ -176,26 +181,31 @@ def haemo(co, height_cm, weight_kg, hr, sbp, dbp, rap, pas, pad, pawp):
         bsa = Fraction(Decimal("0.007184") * w ** Decimal("0.425") * h ** Decimal("0.725"))
     svi = co / bsa / hr * 1000
 
-    r = {
-        "bsa": _round(bsa, 2),
-        "ci": _round(co / bsa, 1),
-        "svr": _round((map_ - rap) * 80 / co),
-        "pvr": _round((mpap - pawp) / co, 1),
-        "mpap": _round(mpap),
-        "papi": _round((pas - pad) / rap, 2) if rap > 0 else None,
-        "cpo": _round(map_ * co / 451, 2),
-        "lvswi": _round(svi * (map_ - pawp) * Fraction("0.0136")),
-        "rvswi": _round(svi * (mpap - rap) * Fraction("0.0136"), 1),
+    exact = {
+        "bsa": bsa,
+        "ci": co / bsa,
+        "svr": (map_ - rap) * 80 / co,
+        "pvr": (mpap - pawp) / co,
+        "mpap": mpap,
+        "papi": (pas - pad) / rap if rap > 0 else None,
+        "cpo": map_ * co / 451,
+        "lvswi": svi * (map_ - pawp) * Fraction("0.0136"),
+        "rvswi": svi * (mpap - rap) * Fraction("0.0136"),
     }
+    places = {"svr": 0, "mpap": 1, "lvswi": 0, "rvswi": 1}
+    r = {k: None if v is None else _round(v, places.get(k, 2)) for k, v in exact.items()}
+    papi = exact["papi"]
     r.update(
-        ci_low=r["ci"] < Decimal("2.2"),
-        cpo_low=r["cpo"] <= Decimal("0.6"),
-        papi_low=None if r["papi"] is None else r["papi"] < 2,  # SCAI 2026
-        ph=r["mpap"] > 20,
-        pvr_raised=r["pvr"] > 2,
-        svr_status=_status(r["svr"], 800, 1200),
-        lvswi_status=_status(r["lvswi"], 50, 62),
-        rvswi_status=_status(r["rvswi"], 5, 10),
+        ci_low=exact["ci"] < Fraction("2.2"),
+        ci_status=_status(exact["ci"], Fraction("2.5"), 4),
+        cpo_low=exact["cpo"] <= Fraction("0.6"),
+        papi_low=None if papi is None else papi < 2,  # SCAI 2026
+        papi_very_low=None if papi is None else papi < 1,
+        ph=mpap > 20,
+        pvr_raised=exact["pvr"] > 2,
+        svr_status=_status(exact["svr"], 800, 1200),
+        lvswi_status=_status(exact["lvswi"], 50, 62),
+        rvswi_status=_status(exact["rvswi"], 5, 10),
     )
     return r
 
@@ -290,12 +300,14 @@ def _checks():
     eq(has_bled(170, T, 300, T, T, T, T, 80, T, 20)["score"], 9)
 
     # Cockcroft-Gault
-    eq(crcl(1, "mg/dL", 40, 72, "m"), {"crcl": 100})
-    eq(crcl(88.4, "umol/L", 40, 72, "m"), {"crcl": 100})
-    eq(crcl(1, "mg/dL", 40, 72, "f"), {"crcl": 85})
-    eq(crcl(1, "mg/dL", 50, 72, "f"), {"crcl": 77})       # exactly 76.5
-    eq(crcl(2, "mg/dL", 75, 72, "m"), {"crcl": 33})       # exactly 32.5
-    eq(crcl(100, "umol/L", 70, 70, "m"), {"crcl": 60})    # 70*70*88.4/7200 = 60.16
+    eq(crcl(1, "mg/dL", 40, 72, "m"), {"crcl": 100, "band": 3})
+    eq(crcl(88.4, "umol/L", 40, 72, "m"), {"crcl": 100, "band": 3})
+    eq(crcl(1, "mg/dL", 40, 72, "f"), {"crcl": 85, "band": 3})
+    eq(crcl(1, "mg/dL", 50, 72, "f"), {"crcl": D("76.5"), "band": 3})
+    eq(crcl(2, "mg/dL", 75, 72, "m"), {"crcl": D("32.5"), "band": 2})
+    eq(crcl(100, "umol/L", 70, 70, "m"), {"crcl": D("60.2"), "band": 3})    # 70*70*88.4/7200 = 60.16
+    # Age 68 at 1 mg/dL: clearance equals weight, so each side of every cut-off can be typed.
+    eq([crcl(1, "mg/dL", 68, w, "m")["band"] for w in (14.99, 15, 29.99, 30, 50, 50.01)], [0, 1, 1, 2, 2, 3])
 
     # H2FPEF
     eq(h2fpef(30, 1, F, 35, 60, 9), {"score": 0, "group": "low"})
@@ -322,25 +334,23 @@ def _checks():
         return haemo(co, ht, wt, hr, sbp, dbp, rap, pas, pad, pawp)
     a = h()   # MAP 90, mPAP 15, CI 2.763, SVI 39.5
     eq({k: a[k] for k in ("bsa", "ci", "svr", "pvr", "mpap", "papi", "cpo", "lvswi", "rvswi")},
-       {"bsa": D("1.81"), "ci": D("2.8"), "svr": 1360, "pvr": D("1.0"), "mpap": 15,
+       {"bsa": D("1.81"), "ci": D("2.76"), "svr": 1360, "pvr": D("1.0"), "mpap": 15,
         "papi": D("3.00"), "cpo": D("1.00"), "lvswi": 43, "rvswi": D("5.4")})
     eq([a[k] for k in ("svr_status", "lvswi_status", "rvswi_status")], ["high", "low", "normal"])
     eq([a[k] for k in ("ci_low", "cpo_low", "papi_low", "ph", "pvr_raised")], [F] * 5)
-    # mPAP: 32/14 = 20.0; 32/14.5 = 20.33 -> 20; 33/14.25 = 20.5 -> 21
-    eq([(h(pas=s, pad=d)["mpap"], h(pas=s, pad=d)["ph"]) for s, d in
-        ((32, 14), (32, 14.5), (33, 14.25), (33, 15))], [(20, F), (20, F), (21, T), (21, T)])
-    # PVR at CO 5, mPAP 20: PAWP 10 -> 2.0; 9.8 -> 2.04 -> 2.0; 9.75 -> 2.05 -> 2.1
+    # Flags use the exact value: mPAP 20 is not raised, 20.33 is; PVR 2 is not raised, 2.04 is.
+    eq([(h(pas=s, pad=d)["mpap"], h(pas=s, pad=d)["ph"]) for s, d in ((32, 14), (32, 14.5))],
+       [(20, F), (D("20.3"), T)])
     eq([(h(pas=32, pad=14, pawp=w)["pvr"], h(pas=32, pad=14, pawp=w)["pvr_raised"])
-        for w in (10, 9.8, 9.75)], [(D("2.0"), F), (D("2.0"), F), (D("2.1"), T)])
-    # PAPi, pulse 20: RAP 10 -> 2.00; 10.02 -> 1.996 -> 2.00; 10.1 -> 1.98
-    eq([(h(pas=40, pad=20, rap=r)["papi"], h(pas=40, pad=20, rap=r)["papi_low"])
-        for r in (10, 10.02, 10.1)], [(D("2.00"), F), (D("2.00"), F), (D("1.98"), T)])
+        for w in (10, 9.8)], [(D("2.0"), F), (D("2.04"), T)])
+    # PAPi, pulse 20: RAP 10 -> 2; 10.02 -> 1.996, shown as 2.00 but low; 20 -> 1; 20.1 -> 0.995
+    eq([(h(pas=40, pad=20, rap=r)["papi_low"], h(pas=40, pad=20, rap=r)["papi_very_low"])
+        for r in (10, 10.02, 20, 20.1)], [(F, F), (T, F), (T, F), (T, T)])
     eq([h(rap=0)["papi"], h(rap=0)["papi_low"]], [None, None])
-    # CPO at MAP 45.1 is CO/10: 6.0 -> 0.60; 6.04 -> 0.604 -> 0.60; 6.05 -> 0.605 -> 0.61
-    eq([(h(co=c, sbp=45.1, dbp=45.1)["cpo"], h(co=c, sbp=45.1, dbp=45.1)["cpo_low"])
-        for c in (6, 6.04, 6.05)], [(D("0.60"), T), (D("0.60"), T), (D("0.61"), F)])
-    # CI: BSA 1.8097: CO 3.88 -> 2.144 -> 2.1; CO 3.90 -> 2.155 -> 2.2
-    eq([(h(co=c)["ci"], h(co=c)["ci_low"]) for c in (3.88, 3.9)], [(D("2.1"), T), (D("2.2"), F)])
+    # CPO at MAP 45.1 is CO/10
+    eq([h(co=c, sbp=45.1, dbp=45.1)["cpo_low"] for c in (6, 6.04)], [T, F])
+    # CI: BSA 1.8097: CO 3.98 -> 2.199; CO 3.99 -> 2.205
+    eq([h(co=c)["ci_low"] for c in (3.98, 3.99)], [T, F])
     # SVR at CO 8 is 10*(MAP-RAP)
     eq([(h(co=8, sbp=m, dbp=m, rap=0)["svr"], h(co=8, sbp=m, dbp=m, rap=0)["svr_status"])
         for m in (79.9, 80, 120, 120.1)],

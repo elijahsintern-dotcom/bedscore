@@ -5,7 +5,7 @@
   "keywords": "pulmonary hypertension ph postcapillary group 2 hfpef left heart disease right heart catheter",
   "approved": null,
   "checked": "2026-12-22",
-  "use": "Adults with suspected pulmonary hypertension. The study left out EF below 50%, more than mild left-sided valve disease and scleroderma screening.",
+  "use": "Adults with signs of pulmonary hypertension on echo and an unclear cause. The study left out EF below 50%, more than mild left-sided valve disease and scleroderma screening.",
   "inputs": [
     {
       "id": "ecg",
@@ -60,7 +60,7 @@
       "id": "af",
       "type": "choice",
       "label": "Atrial fibrillation",
-      "hint": "Paroxysmal or persistent",
+      "hint": "Any type",
       "default": "no",
       "options": [
         {
@@ -147,7 +147,7 @@
       "tone": "bad",
       "label": "Left heart disease very likely",
       "risk": "104 or more. No patient without left heart disease scored this high in the study",
-      "action": "Pulmonary hypertension from left heart disease (group 2) is very likely. The authors suggest right heart catheterisation could be avoided. Discuss it with the pulmonary hypertension team."
+      "action": "Pulmonary hypertension from left heart disease (group 2) is very likely. The authors suggest right heart catheterisation could be avoided, but this rests on only 66 patients without left heart disease. Still refer if you’re in doubt, or if pulmonary hypertension or right ventricular dysfunction is severe."
     }
   ],
   "actionSource": "Jansen et al., J Am Heart Assoc 2020 (original paper)",

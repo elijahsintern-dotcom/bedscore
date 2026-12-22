@@ -246,7 +246,7 @@
       "tone": "bad",
       "label": "Poor fitness",
       "risk": "34 or less, poor functional capacity",
-      "action": "If the surgery and the patient’s risk score are also elevated, consider BNP or NT-proBNP and whether further testing would change what you do. Don’t test just because of this score."
+      "action": "If the surgery and the patient’s risk score are also elevated, ask whether further testing would change what you do. Consider BNP or NT-proBNP if the patient has known cardiovascular disease, is 65 or over, or is 45 or over with symptoms. Don’t test just because of this score."
     },
     {
       "above": 34,
