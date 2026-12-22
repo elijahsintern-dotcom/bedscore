@@ -1,0 +1,154 @@
+{
+  "id": "qtc",
+  "name": "QTc",
+  "subtitle": "Four formulas side by side",
+  "keywords": "qt interval bazett fridericia framingham hodges corrected long qt ecg",
+  "approved": null,
+  "checked": "2026-12-22",
+  "unit": "ms",
+  "use": "Adults. Don’t correct the QT when the rhythm is very irregular, such as in atrial fibrillation. A wide QRS (over 120 ms) makes the QT read long.",
+  "params": {
+    "limitMale": {
+      "label": "Men, prolonged at or above",
+      "value": 450,
+      "unit": "ms",
+      "min": 400,
+      "max": 550
+    },
+    "limitFemale": {
+      "label": "Women, prolonged at or above",
+      "value": 460,
+      "unit": "ms",
+      "min": 400,
+      "max": 550
+    }
+  },
+  "inputs": [
+    {
+      "id": "hr",
+      "type": "number",
+      "label": "Heart rate",
+      "unit": "/min",
+      "min": 30,
+      "max": 250
+    },
+    {
+      "id": "qt",
+      "type": "number",
+      "label": "QT",
+      "unit": "ms",
+      "min": 200,
+      "max": 800
+    },
+    {
+      "id": "sex",
+      "type": "choice",
+      "label": "Sex",
+      "hint": "",
+      "options": [
+        {
+          "id": "m",
+          "label": "Male",
+          "vars": {
+            "male": 1
+          }
+        },
+        {
+          "id": "f",
+          "label": "Female",
+          "vars": {
+            "male": 0
+          }
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "id": "bazett",
+      "label": "Bazett",
+      "expr": "qt / (60 / hr) ^ (1 / 2)"
+    },
+    {
+      "id": "fridericia",
+      "label": "Fridericia",
+      "expr": "qt / (60 / hr) ^ (1 / 3)"
+    },
+    {
+      "id": "framingham",
+      "label": "Framingham",
+      "expr": "qt + 154 * (1 - 60 / hr)"
+    },
+    {
+      "id": "hodges",
+      "label": "Hodges",
+      "expr": "qt + 1.75 * (hr - 60)"
+    }
+  ],
+  "outputBands": [
+    {
+      "label": "Very prolonged",
+      "tone": "bad",
+      "fromExpr": "501",
+      "action": "At least one formula reads above 500 ms, which is highly abnormal and raises the risk of torsades. If a drug could be the cause, act promptly: consider an alternative, check interactions and electrolytes, look for bradycardia, monitor, and keep a defibrillator to hand."
+    },
+    {
+      "label": "Prolonged",
+      "tone": "bad",
+      "fromExpr": "male * limitMale + (1 - male) * limitFemale"
+    },
+    {
+      "label": "Short",
+      "tone": "mid",
+      "to": 390
+    },
+    {
+      "label": "Not prolonged",
+      "tone": "good",
+      "belowExpr": "male * limitMale + (1 - male) * limitFemale"
+    }
+  ],
+  "chart": {
+    "min": 340,
+    "max": 560,
+    "limitExpr": "male * limitMale + (1 - male) * limitFemale",
+    "limitLabel": "Line marks {limit} ms, where prolonged starts"
+  },
+  "warnings": [
+    {
+      "when": "hr - 85",
+      "text": "Fast heart rate: Bazett can read falsely long."
+    },
+    {
+      "when": "60 - hr",
+      "text": "Slow heart rate: Bazett can read falsely short."
+    },
+    {
+      "when": "qt * hr - 60000 + 1",
+      "text": "The QT is as long as the gap between beats. Recheck both numbers."
+    }
+  ],
+  "sources": [
+    {
+      "label": "AHA/ACCF/HRS ECG recommendations part IV, 2009 (limits, Bazett and Fridericia)",
+      "url": "https://doi.org/10.1016/j.jacc.2008.12.014"
+    },
+    {
+      "label": "Vandenberk et al., JAHA 2016 (all four formulas, Bazett at fast and slow rates)",
+      "url": "https://doi.org/10.1161/JAHA.116.003264"
+    },
+    {
+      "label": "Vandenberk correction, 2017 (Hodges formula)",
+      "url": "https://doi.org/10.1161/JAHA.117.004252"
+    },
+    {
+      "label": "AHA/ACCF torsades statement, 2010 (above 500 ms, 60 ms rise, Bazett above 85 a minute)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3056123/"
+    }
+  ],
+  "actionSource": "AHA/ACCF statement on preventing torsades in hospital, 2010",
+  "compareOutputs": true,
+  "also": [
+    "A QTc rise of 60 ms or more after starting a drug needs the same prompt action, even below 500 ms."
+  ]
+}

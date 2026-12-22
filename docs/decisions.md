@@ -1,0 +1,42 @@
+# Planning decisions
+
+Settled by the owner, 2026-12-22 SGT:
+
+1. Audience: the owner first; code public, with a link colleagues can open.
+2. Devices: phone and own laptop. Hospital computers are out of scope.
+3. Adding and changing: Claude drafts new calculators from the paper and the owner approves; small edits happen in the app.
+4. First set: CHA2DS2-VA, HAS-BLED, GRACE, HEART, Wells (PE and DVT), CURB-65, CKD-EPI 2021, Cockcroft-Gault, MELD, QTc with several formulas (Bazett etc.), RCRI, PESI and sPESI (both on one page).
+5. Personal notes: text with links, no photos.
+6. Results: copy a one-line summary. No stored results or patient data.
+
+Round 2:
+
+7. Versions of a calculator: all results shown together, one marked default. QTc default is Bazett, with a warning at fast or slow heart rates.
+8. With the result: score, risk, source, AND what the guideline says to do (the owner chose this over score and risk only).
+9. Phone to laptop: save a backup file and load it on the other device. No sign-in. Optional sync later.
+10. In-app edits affect only that device, are marked, and can be restored. Notes are private.
+11. Accuracy bar: no room for error. Automatic tests, then the owner's approval, plus a separate agent audit (owner's request). Process agreed in 13.
+12. Code: new public GitHub repository, hosted on GitHub Pages, labelled work in progress.
+
+Round 3:
+
+13. Release check: (a) every cut-off, point and action listed beside the source text; (b) two agents build separately from the paper, outputs compared over every input combination for point scores and a wide range plus all cut-offs for formulas; (c) a third agent audits against the paper; (d) the owner checks and approves. Repeated for every change to a published calculator.
+14. Sign-off: the owner only. Personal use for at least about 6 months. Revisit a second doctor before sharing with colleagues.
+15. Source of actions: ideally the score's own paper. Otherwise Singapore guidelines, then ESC/AHA/ACC. NICE is least relevant.
+16. In-app edits may change cut-offs; the checked original result is always shown beside the edited one.
+17. Inputs start on the healthier answer (the owner chose this over requiring every answer).
+18. SI units by default, tap to switch, warning for implausible values.
+19. "Last checked" date, with a visible flag after 12 months.
+
+Round 4 (the owner agreed to all; shared understanding confirmed 2026-12-22 SGT):
+
+20. If a newer guideline differs from the score's paper, show the paper's action with a clear "newer guideline differs" line under it.
+21. When ESC and ACC/AHA disagree and there is no Singapore guideline, ESC leads and the ACC/AHA version is shown below it.
+22. Yes/no items start on the healthier answer. Numbers and sex must be entered before a result appears. "N items left at default" shows beside the result and in the copied summary.
+23. First version: CURB-65, CHA2DS2-VA, QTc and CKD-EPI 2021. The rest follow in batches.
+24. Papers and approvals go through this project. "Removing" a calculator hides it on that device and can be undone. Labelled as a personal tool. No tracking, ads or sign-in; works offline.
+
+After the mockups (2026-12-22 SGT):
+
+25. Name: Bedscore. Style: the clean list.
+26. Results with a normal value, such as QTc and eGFR, show a bar with the limit marked on it.

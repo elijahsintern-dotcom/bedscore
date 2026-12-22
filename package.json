@@ -1,0 +1,7 @@
+{
+  "name": "bedscore",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "test": "node --test", "start": "python3 -m http.server 8080" }
+}

@@ -1,0 +1,239 @@
+{
+  "id": "cha2ds2-va",
+  "name": "CHA₂DS₂-VA",
+  "subtitle": "Stroke risk in atrial fibrillation",
+  "keywords": "cha2ds2-va cha2ds2va cha2ds2-vasc chads af afib anticoagulation stroke",
+  "approved": null,
+  "checked": "2026-12-22",
+  "use": "Atrial fibrillation without a mechanical heart valve or moderate to severe mitral stenosis: those need warfarin whatever the score. ESC 2024 also recommends anticoagulation whatever the score in hypertrophic cardiomyopathy or cardiac amyloidosis.",
+  "maxTotal": 8,
+  "params": {
+    "age1": {
+      "label": "Age for 1 point, at or above",
+      "value": 65,
+      "unit": "years",
+      "min": 18,
+      "max": 120
+    },
+    "age2": {
+      "label": "Age for 2 points, at or above",
+      "value": 75,
+      "unit": "years",
+      "min": 18,
+      "max": 120
+    }
+  },
+  "inputs": [
+    {
+      "id": "hf",
+      "type": "choice",
+      "label": "Heart failure",
+      "hint": "At any ejection fraction, or ejection fraction 40% or less without symptoms",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "htn",
+      "type": "choice",
+      "label": "Hypertension",
+      "hint": "Above 140/90 at rest on two occasions, or on treatment",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "age",
+      "type": "choice",
+      "label": "Age",
+      "hint": "",
+      "default": "a0",
+      "options": [
+        {
+          "id": "a0",
+          "label": "Under {age1}",
+          "points": 0
+        },
+        {
+          "id": "a1",
+          "label": "{age1} to under {age2}",
+          "points": 1
+        },
+        {
+          "id": "a2",
+          "label": "{age2} or over",
+          "points": 2
+        }
+      ],
+      "measure": {
+        "fields": [
+          {
+            "id": "ageYears",
+            "label": "Age in years",
+            "min": 18,
+            "max": 120,
+            "integer": true
+          }
+        ],
+        "rules": [
+          {
+            "option": "a2",
+            "any": [
+              {
+                "field": "ageYears",
+                "op": ">=",
+                "param": "age2"
+              }
+            ]
+          },
+          {
+            "option": "a1",
+            "any": [
+              {
+                "field": "ageYears",
+                "op": ">=",
+                "param": "age1"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dm",
+      "type": "choice",
+      "label": "Diabetes",
+      "hint": "Type 1 or type 2",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "stroke",
+      "type": "choice",
+      "label": "Previous stroke or TIA",
+      "hint": "Or arterial thromboembolism. Scores 2",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "vasc",
+      "type": "choice",
+      "label": "Vascular disease",
+      "hint": "Coronary disease (MI, angina or revascularisation), peripheral artery disease or complex aortic plaque",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "from": 0,
+      "to": 0,
+      "tone": "good",
+      "label": "Score 0",
+      "action": "No anticoagulant, unless the patient has a condition named at the top. Reassess at least once a year and when the patient’s condition changes."
+    },
+    {
+      "from": 1,
+      "to": 1,
+      "tone": "mid",
+      "label": "Intermediate risk",
+      "risk": "About 1.1 strokes per 100 patients a year",
+      "action": "Decide on anticoagulation with the patient, weighing age and underlying conditions. If you hold off, reassess at least once a year."
+    },
+    {
+      "from": 2,
+      "to": 2,
+      "tone": "bad",
+      "label": "High risk",
+      "risk": "More than twice the stroke risk at score 1",
+      "action": "Start an oral anticoagulant. Check full blood count, creatinine clearance and liver function first, and correct bleeding risk factors. Don’t withhold it because of a bleeding score alone. A DOAC is usually preferred. Warfarin is favoured in antiphospholipid syndrome, severe kidney or liver impairment, or major DOAC drug interactions."
+    },
+    {
+      "from": 3,
+      "to": 8,
+      "tone": "bad",
+      "label": "High risk",
+      "risk": "At least the risk at score 2, which is more than twice that at score 1",
+      "action": "Start an oral anticoagulant. Check full blood count, creatinine clearance and liver function first, and correct bleeding risk factors. Don’t withhold it because of a bleeding score alone. A DOAC is usually preferred. Warfarin is favoured in antiphospholipid syndrome, severe kidney or liver impairment, or major DOAC drug interactions."
+    }
+  ],
+  "actionSource": "Singapore ACE Clinical Guidance, updated 28 November 2023",
+  "also": [
+    "ESC 2024 uses the same thresholds: anticoagulation is recommended at 2 or more and should be considered at 1.",
+    "The Singapore guidance counts prior MI but not angina, and also counts hypertrophic cardiomyopathy as heart failure.",
+    "ACC/AHA 2023 uses CHA₂DS₂-VASc. It adds 1 point for female sex, with thresholds of 2 for men and 3 for women."
+  ],
+  "sources": [
+    {
+      "label": "ACE Clinical Guidance: oral anticoagulation for atrial fibrillation (Singapore, 2023)",
+      "url": "https://isomer-user-content.by.gov.sg/68/99ce8841-d95d-4833-9cd1-50a39124e39e/oral-anticoagulation-for-atrial-fibrillation.pdf"
+    },
+    {
+      "label": "ESC atrial fibrillation guideline 2024 (score definition)",
+      "url": "https://academic.oup.com/eurheartj/article/45/36/3314/7738779"
+    },
+    {
+      "label": "ACC summary of the ESC 2024 guideline (cardiomyopathy and amyloidosis)",
+      "url": "https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2024/09/17/04/05/2024-ESC-guidelines-for-AF-esc-2024"
+    }
+  ],
+  "ordered": [
+    [
+      "age1",
+      "age2"
+    ]
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "egfr",
+  "name": "eGFR",
+  "subtitle": "CKD-EPI 2021, creatinine",
+  "keywords": "ckd-epi ckdepi kidney renal function gfr creatinine",
+  "approved": null,
+  "checked": "2026-12-22",
+  "unit": "mL/min/1.73 m²",
+  "use": "Adults with a stable creatinine. Not reliable in acute kidney injury, pregnancy or extremes of muscle mass. Don’t use it for DOAC doses: use creatinine clearance.",
+  "inputs": [
+    {
+      "id": "scr",
+      "type": "number",
+      "label": "Creatinine",
+      "units": [
+        {
+          "name": "µmol/L",
+          "factor": 1
+        },
+        {
+          "name": "mg/dL",
+          "factor": 88.4
+        }
+      ],
+      "min": 9,
+      "max": 3000,
+      "usualMin": 30,
+      "usualMax": 1500
+    },
+    {
+      "id": "age",
+      "type": "number",
+      "label": "Age",
+      "unit": "years",
+      "min": 18,
+      "max": 120,
+      "integer": true
+    },
+    {
+      "id": "sex",
+      "type": "choice",
+      "label": "Sex",
+      "hint": "",
+      "options": [
+        {
+          "id": "m",
+          "label": "Male",
+          "vars": {
+            "k": 0.9,
+            "a": -0.302,
+            "f": 1
+          }
+        },
+        {
+          "id": "f",
+          "label": "Female",
+          "vars": {
+            "k": 0.7,
+            "a": -0.241,
+            "f": 1.012
+          }
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "id": "ckdepi",
+      "label": "eGFR",
+      "expr": "142 * min(scr / 88.4 / k, 1) ^ a * max(scr / 88.4 / k, 1) ^ -1.2 * 0.9938 ^ age * f"
+    }
+  ],
+  "outputBands": [
+    {
+      "to": 14,
+      "label": "G5, kidney failure",
+      "tone": "bad",
+      "action": "Repeat creatinine as soon as practicable to rule out acute kidney injury. Refer to a kidney specialist early: don’t wait 3 months to confirm the stage."
+    },
+    {
+      "from": 15,
+      "to": 29,
+      "label": "G4, severely decreased",
+      "tone": "bad",
+      "action": "Repeat creatinine as soon as practicable to rule out acute kidney injury. Refer to a kidney specialist early: don’t wait 3 months to confirm the stage."
+    },
+    {
+      "from": 30,
+      "to": 44,
+      "label": "G3b, moderately to severely decreased",
+      "tone": "mid",
+      "action": "Repeat creatinine as soon as practicable to rule out acute kidney injury. If eGFR stays below 45 for at least 3 months, refer to a kidney specialist to consider shared care. Below 60 for 3 months is still CKD. Check urine ACR."
+    },
+    {
+      "from": 45,
+      "to": 59,
+      "label": "G3a, mildly to moderately decreased",
+      "tone": "mid",
+      "action": "Repeat creatinine as soon as practicable to rule out acute kidney injury. It is CKD only if eGFR stays below 60 for at least 3 months. Check urine ACR."
+    },
+    {
+      "from": 60,
+      "to": 89,
+      "label": "G2, mildly decreased",
+      "tone": "good",
+      "action": "Not CKD on eGFR alone. Look for other signs of kidney damage, such as albuminuria."
+    },
+    {
+      "from": 90,
+      "label": "G1, normal or high",
+      "tone": "good",
+      "action": "Not CKD on eGFR alone. Look for other signs of kidney damage, such as albuminuria."
+    }
+  ],
+  "actionSource": "Singapore: ACE CKD guidance 2022, and the Healthier SG CKD care protocol",
+  "also": [
+    "Other reasons to refer include a sustained eGFR fall of more than 5 a year, urine ACR persistently above 30 mg/mmol, persistent microscopic haematuria, or any visible haematuria."
+  ],
+  "chart": {
+    "min": 0,
+    "max": 120,
+    "limitExpr": "60",
+    "limitLabel": "Line marks 60. Staying below it for 3 months means CKD"
+  },
+  "sources": [
+    {
+      "label": "National Kidney Foundation: CKD-EPI creatinine equation 2021",
+      "url": "https://www.kidney.org/professionals/ckd-epi-creatinine-equation-2021"
+    },
+    {
+      "label": "NIDDK: adult eGFR equations (unit conversion, age limit)",
+      "url": "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults"
+    },
+    {
+      "label": "ACE Clinical Guidance: CKD, early detection (Singapore, 2022)",
+      "url": "https://isomer-user-content.by.gov.sg/68/4dbf84bf-c828-4807-9fa2-bd65a259dbda/CKD%20%E2%80%93%20early%20detection%20(Oct%202022)%20%5BPDF%5D.pdf"
+    },
+    {
+      "label": "Healthier SG care protocol: chronic kidney disease",
+      "url": "https://primarycarepages.sg/healthier-sg/care-protocols/chronic-care-protocols/chronic-kidney-disease"
+    },
+    {
+      "label": "National Kidney Foundation: eGFR FAQ (when it is unreliable)",
+      "url": "https://www.kidney.org/sites/default/files/441-8491_2202_faqs_aboutgfr_v5.pdf"
+    },
+    {
+      "label": "ACE Clinical Guidance: oral anticoagulation for AF (creatinine clearance for DOACs)",
+      "url": "https://isomer-user-content.by.gov.sg/68/99ce8841-d95d-4833-9cd1-50a39124e39e/oral-anticoagulation-for-atrial-fibrillation.pdf"
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "id": "curb-65",
+  "name": "CURB-65",
+  "subtitle": "Pneumonia severity",
+  "keywords": "cap community acquired pneumonia chest infection",
+  "approved": null,
+  "checked": "2026-12-22",
+  "use": "Adults with community-acquired pneumonia, at first hospital assessment. The study left out nursing home residents, immunocompromised patients and anyone in hospital in the previous 14 days.",
+  "maxTotal": 5,
+  "params": {
+    "urea": {
+      "label": "Urea, above",
+      "value": 7,
+      "unit": "mmol/L",
+      "min": 1,
+      "max": 50
+    },
+    "rr": {
+      "label": "Respiratory rate, at or above",
+      "value": 30,
+      "unit": "a minute",
+      "min": 10,
+      "max": 60
+    },
+    "sbp": {
+      "label": "Systolic, below",
+      "value": 90,
+      "unit": "mmHg",
+      "min": 50,
+      "max": 200
+    },
+    "dbp": {
+      "label": "Diastolic, at or below",
+      "value": 60,
+      "unit": "mmHg",
+      "min": 20,
+      "max": 120
+    },
+    "age": {
+      "label": "Age, at or above",
+      "value": 65,
+      "unit": "years",
+      "min": 18,
+      "max": 120
+    }
+  },
+  "inputs": [
+    {
+      "id": "confusion",
+      "type": "choice",
+      "label": "Confusion",
+      "hint": "New disorientation in person, place or time, or AMT 8 or less",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "urea",
+      "type": "choice",
+      "label": "Urea",
+      "hint": "Above {urea} mmol/L",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ],
+      "measure": {
+        "fields": [
+          {
+            "id": "ureaValue",
+            "label": "Urea",
+            "unit": "mmol/L",
+            "min": 0.5,
+            "max": 100
+          }
+        ],
+        "rules": [
+          {
+            "option": "yes",
+            "any": [
+              {
+                "field": "ureaValue",
+                "op": ">",
+                "param": "urea"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rr",
+      "type": "choice",
+      "label": "Respiratory rate",
+      "hint": "{rr} a minute or more",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ],
+      "measure": {
+        "fields": [
+          {
+            "id": "rrValue",
+            "label": "Respiratory rate",
+            "unit": "a minute",
+            "min": 4,
+            "max": 80,
+            "integer": true
+          }
+        ],
+        "rules": [
+          {
+            "option": "yes",
+            "any": [
+              {
+                "field": "rrValue",
+                "op": ">=",
+                "param": "rr"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bp",
+      "type": "choice",
+      "label": "Blood pressure",
+      "hint": "Systolic below {sbp}, or diastolic {dbp} or less",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ],
+      "measure": {
+        "fields": [
+          {
+            "id": "sbpValue",
+            "label": "Systolic",
+            "unit": "mmHg",
+            "min": 30,
+            "max": 300,
+            "integer": true
+          },
+          {
+            "id": "dbpValue",
+            "label": "Diastolic",
+            "unit": "mmHg",
+            "min": 10,
+            "max": 200,
+            "integer": true
+          }
+        ],
+        "rules": [
+          {
+            "option": "yes",
+            "any": [
+              {
+                "field": "sbpValue",
+                "op": "<",
+                "param": "sbp"
+              },
+              {
+                "field": "dbpValue",
+                "op": "<=",
+                "param": "dbp"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "age",
+      "type": "choice",
+      "label": "Age",
+      "hint": "{age} or over",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ],
+      "measure": {
+        "fields": [
+          {
+            "id": "ageYears",
+            "label": "Age in years",
+            "min": 18,
+            "max": 120,
+            "integer": true
+          }
+        ],
+        "rules": [
+          {
+            "option": "yes",
+            "any": [
+              {
+                "field": "ageYears",
+                "op": ">=",
+                "param": "age"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "bands": [
+    {
+      "from": 0,
+      "to": 1,
+      "tone": "good",
+      "label": "Low risk",
+      "risk": "30-day mortality 1.5% (scores 0 and 1 together)",
+      "action": "Likely suitable for home treatment, if your clinical judgement and the social situation agree."
+    },
+    {
+      "from": 2,
+      "to": 2,
+      "tone": "mid",
+      "label": "Intermediate risk",
+      "risk": "30-day mortality 9.2%",
+      "action": "Consider hospital-supervised treatment: a short inpatient stay or supervised outpatient care."
+    },
+    {
+      "from": 3,
+      "to": 3,
+      "tone": "bad",
+      "label": "High risk",
+      "risk": "30-day mortality 14.5% (22% for scores 3 to 5 together)",
+      "action": "Manage in hospital as severe pneumonia. Assess for ICU admission, especially at score 4 or 5."
+    },
+    {
+      "from": 4,
+      "to": 4,
+      "tone": "bad",
+      "label": "High risk",
+      "risk": "30-day mortality 40%",
+      "action": "Manage in hospital as severe pneumonia. Assess for ICU admission, especially at score 4 or 5."
+    },
+    {
+      "from": 5,
+      "to": 5,
+      "tone": "bad",
+      "label": "High risk",
+      "risk": "30-day mortality uncertain: only 7 patients scored 5. It was 40% at score 4",
+      "action": "Manage in hospital as severe pneumonia. Assess for ICU admission, especially at score 4 or 5."
+    }
+  ],
+  "actionSource": "Lim et al., Thorax 2003, figure 2 and table 4 (derivation group)",
+  "sources": [
+    {
+      "label": "Lim et al., Thorax 2003;58:377 (original paper)",
+      "url": "https://doi.org/10.1136/thorax.58.5.377"
+    }
+  ]
+}
