@@ -14,11 +14,18 @@ test('every calculator file is complete', () => {
     assert.equal(c.id, id);
     for (const key of ['name', 'subtitle', 'use', 'checked']) assert.ok(c[key], `${id}: ${key}`);
     assert.ok(c.sources.every((s) => s.url.startsWith('https://')), `${id}: sources`);
+    assert.ok(c.actionSource || !(c.bands ?? c.outputBands ?? []).some((x) => x.action), `${id}: advice needs a source`);
     if (c.bands) {
-      for (let n = 0; n <= c.maxTotal; n++) assert.equal(c.bands.filter((b) => n >= b.from && n <= b.to).length, 1, `${id}: score ${n}`);
-      const most = c.inputs.reduce((sum, i) => sum + Math.max(...i.options.map((o) => o.points)), 0);
-      assert.equal(most, c.maxTotal);
-      assert.ok(c.inputs.every((i) => i.options.find((o) => o.id === i.default).points === 0), `${id}: defaults score nothing`);
+      const most = c.inputs.reduce((sum, i) => sum + Math.max(...(i.steps?.map(([, p]) => p) ?? i.options?.map((o) => o.points) ?? [0])), 0);
+      if (c.maxTotal) assert.equal(Number(most.toFixed(2)), c.maxTotal, id);
+const step = Number.isInteger(most) ? 1 : 0.05;
+      for (let n = 0; n <= (c.maxTotal ?? 400); n = Number((n + step).toFixed(2))) {
+        assert.equal(c.bands.filter((b) => n >= (b.from ?? 0) && n > (b.above ?? -1) && n <= (b.to ?? 999) && n < (b.below ?? 999)).length, 1, `${id}: score ${n}`);
+      }
+      for (const i of c.inputs.filter((x) => x.default)) {
+        const points = i.options.map((o) => o.points);
+        assert.equal(i.options.find((o) => o.id === i.default).points, c.positive ? Math.max(...points) : Math.min(...points), `${id}: ${i.id} starts at the healthier answer`);
+      }
     }
   }
 });
@@ -75,6 +82,43 @@ test('items left at default are counted and copied', () => {
   const r = run(cha, { age: 'a1' });
   assert.equal(r.atDefault, 5);
   assert.equal(summarise(cha, r, { age: 'a1' }), 'CHA₂DS₂-VA 1/8 (Age 65 to under 75). About 1.1 strokes per 100 patients a year. 5 items left at default.');
+});
+
+test('small boxes give the same QTc as milliseconds and beats a minute', () => {
+  const boxes = { qt: '11', 'unit:qt': 'small boxes', hr: '20', 'unit:hr': 'small boxes', sex: 'm' };
+  const same = { qt: '440', hr: '75', sex: 'm' };
+  assert.deepEqual(run(qtc, boxes).outputs.map((o) => o.value), run(qtc, same).outputs.map((o) => o.value));
+  assert.match(summarise(qtc, run(qtc, boxes), boxes), /RR interval 20 small boxes, QT 11 small boxes, Male/);
+  assert.match(run(qtc, { ...boxes, qt: '440' }).invalid[0].message, /must be 5 to 20 small boxes/);
+  assert.match(run(qtc, { ...boxes, hr: '75' }).invalid[0].message, /RR interval: must be 6 to 50 small boxes/);
+});
+
+test('GRACE changes points exactly at each cut-off', () => {
+  const base = { age: '29', hr: '49', sbp: '200', scr: '35' };
+  const total = (a) => run(read('grace'), { ...base, ...a }).total;
+  assert.equal(total({}), 1);
+  for (const [a, points] of [[{ age: '30' }, 8], [{ age: '90' }, 100], [{ hr: '50' }, 3], [{ hr: '200' }, 46], [{ sbp: '199' }, 10], [{ sbp: '80' }, 53], [{ sbp: '79' }, 58]]) assert.equal(total(a), 1 + points, JSON.stringify(a));
+  assert.equal(total({ scr: '2', 'unit:scr': 'mg/dL' }), 21);
+  assert.equal(total({ scr: '176' }), 13);
+  assert.equal(total({ age: '95', hr: '210', sbp: '70', scr: '400', killip: 'k4', arrest: 'yes', st: 'yes', enzymes: 'yes' }), 372);
+});
+
+test('DASI starts at full fitness and marks 34 as poor', () => {
+  const d = read('dasi');
+  assert.equal(run(d, {}).total, 58.2);
+  const off = (ids) => run(d, Object.fromEntries(ids.map((x) => [x, 'no'])));
+  assert.equal(off(d.inputs.map((i) => i.id)).total, 0);
+  assert.equal(off(['run', 'heavy', 'sport']).band.label, 'Not poor fitness');
+  assert.equal(off(['run', 'heavy', 'sport', 'indoors']).total, 32.95);
+  assert.equal(off(['run', 'heavy', 'sport', 'indoors']).band.label, 'Poor fitness');
+});
+
+test('the right heart catheter page shows only what the numbers allow', () => {
+  const c = read('haemodynamics');
+  assert.equal(run(c, {}).complete, false);
+  assert.deepEqual(run(c, { pas: '40', pad: '20', rap: '10' }).outputs.map((o) => [o.id, o.text]), [['mpap', '27'], ['papi', '2.00']]);
+  assert.equal(run(c, { pas: '40', pad: '20', rap: '0' }).outputs.length, 1);
+  assert.equal(run(c, { pas: '40', pad: '20', rap: 'x' }).complete, false);
 });
 
 test('a check goes stale after a year', () => {

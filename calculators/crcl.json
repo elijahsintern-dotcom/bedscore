@@ -1,0 +1,133 @@
+{
+  "id": "crcl",
+  "name": "Creatinine clearance",
+  "subtitle": "Cockcroft-Gault, for drug doses",
+  "keywords": "crcl cockcroft gault renal kidney doac dose apixaban rivaroxaban dabigatran edoxaban enoxaparin digoxin",
+  "approved": null,
+  "checked": "2026-12-22",
+  "use": "Adults with steady creatinine. Use it for drug doses, not to stage kidney disease. It’s unreliable when creatinine is changing quickly, as in acute kidney injury.",
+  "unit": "mL/min",
+  "inputs": [
+    {
+      "id": "scr",
+      "type": "number",
+      "label": "Creatinine",
+      "units": [
+        {
+          "name": "µmol/L",
+          "factor": 1
+        },
+        {
+          "name": "mg/dL",
+          "factor": 88.4
+        }
+      ],
+      "usualMin": 30,
+      "usualMax": 1500,
+      "min": 9,
+      "max": 3000
+    },
+    {
+      "id": "age",
+      "type": "number",
+      "label": "Age",
+      "unit": "years",
+      "integer": true,
+      "min": 18,
+      "max": 120
+    },
+    {
+      "id": "weight",
+      "type": "number",
+      "label": "Actual weight",
+      "unit": "kg",
+      "usualMin": 35,
+      "usualMax": 200,
+      "min": 25,
+      "max": 300
+    },
+    {
+      "id": "sex",
+      "type": "choice",
+      "label": "Sex",
+      "hint": "",
+      "options": [
+        {
+          "id": "m",
+          "label": "Male",
+          "vars": {
+            "f": 1
+          }
+        },
+        {
+          "id": "f",
+          "label": "Female",
+          "vars": {
+            "f": 0.85
+          }
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "id": "cg",
+      "label": "Creatinine clearance",
+      "expr": "(140 - age) * weight / (72 * scr / 88.4) * f"
+    }
+  ],
+  "outputBands": [
+    {
+      "to": 14,
+      "label": "Below 15",
+      "tone": "bad",
+      "action": "For AF: avoid DOACs and discuss the choice of anticoagulant with a specialist."
+    },
+    {
+      "from": 15,
+      "to": 29,
+      "label": "15 to 29",
+      "tone": "bad",
+      "action": "For AF: avoid dabigatran. Rivaroxaban is 15 mg daily and edoxaban 30 mg daily. For apixaban, check the product leaflet or ask a pharmacist. The main trials left out most patients in this range."
+    },
+    {
+      "from": 30,
+      "to": 50,
+      "label": "30 to 50",
+      "tone": "mid",
+      "action": "For AF: rivaroxaban is 15 mg daily and edoxaban 30 mg daily. Dabigatran is 150 mg twice daily, or 110 mg if aged 80 or over, on verapamil or at high bleeding risk. Apixaban goes down to 2.5 mg twice daily only with 2 or more of: age 80 or over, 60 kg or less, creatinine 133 µmol/L or more."
+    },
+    {
+      "from": 51,
+      "label": "Above 50",
+      "tone": "good",
+      "action": "For AF: no DOAC dose change for kidney function alone. Edoxaban is still 30 mg if 60 kg or less, or on ciclosporin, dronedarone, erythromycin, ketoconazole or quinidine. Dabigatran is 110 mg if aged 80 or over, on verapamil or at high bleeding risk. Apixaban goes down to 2.5 mg twice daily only with 2 or more of: age 80 or over, 60 kg or less, creatinine 133 µmol/L or more."
+    }
+  ],
+  "actionSource": "Singapore ACE Clinical Guidance on AF, updated 28 November 2023",
+  "also": [
+    "At 60 or below, check kidney function more than once a year. One rule is every (clearance ÷ 10) months.",
+    "These doses are for stroke prevention in AF only. For any other drug or reason, follow its own leaflet.",
+    "This uses the original formula. Tools that round its constants to 1.23 and 1.04 can differ by about 1 mL/min, which matters next to a cut-off."
+  ],
+  "chart": {
+    "min": 0,
+    "max": 120,
+    "limitExpr": "30",
+    "limitLabel": "Line marks 30, where dabigatran must be avoided and most DOAC trials stopped"
+  },
+  "sources": [
+    {
+      "label": "Cockcroft and Gault, Nephron 1976 (original paper)",
+      "url": "https://doi.org/10.1159/000180580"
+    },
+    {
+      "label": "ACE Clinical Guidance: oral anticoagulation for atrial fibrillation (Singapore, 2023)",
+      "url": "https://isomer-user-content.by.gov.sg/68/99ce8841-d95d-4833-9cd1-50a39124e39e/oral-anticoagulation-for-atrial-fibrillation.pdf"
+    },
+    {
+      "label": "NHS England North consensus on creatinine clearance for DOACs (actual weight)",
+      "url": "https://england.nhs.uk/north/wp-content/uploads/sites/5/2019/01/consensus-statement-on-CrCl-calculation-for-DOACs-final.pdf"
+    }
+  ]
+}

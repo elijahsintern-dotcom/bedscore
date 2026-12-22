@@ -1,0 +1,166 @@
+{
+  "id": "h2fpef",
+  "name": "H₂FPEF",
+  "subtitle": "Is it heart failure with preserved EF?",
+  "keywords": "h2fpef hfpef diastolic heart failure breathless dyspnoea echo",
+  "approved": null,
+  "checked": "2026-12-22",
+  "use": "Adults with breathlessness on exertion that nothing else explains, an EF of 50% or more and no obvious fluid overload. The study left out significant valve disease, pulmonary arterial hypertension, constriction and cardiomyopathy.",
+  "maxTotal": 9,
+  "inputs": [
+    {
+      "id": "bmi",
+      "type": "choice",
+      "label": "BMI above 30",
+      "hint": "Scores 2",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "drugs",
+      "type": "choice",
+      "label": "2 or more blood pressure drugs",
+      "hint": "",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "af",
+      "type": "choice",
+      "label": "Atrial fibrillation",
+      "hint": "Paroxysmal or persistent. Scores 3",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 3
+        }
+      ]
+    },
+    {
+      "id": "pasp",
+      "type": "choice",
+      "label": "PA systolic pressure above 35 mmHg",
+      "hint": "Estimated on echo",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "age",
+      "type": "choice",
+      "label": "Age over 60",
+      "hint": "",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "ee",
+      "type": "choice",
+      "label": "E/e′ above 9",
+      "hint": "On echo",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "from": 0,
+      "to": 1,
+      "tone": "good",
+      "label": "HFpEF unlikely",
+      "risk": "Less than 25% chance of HFpEF",
+      "action": "Look for another cause of breathlessness."
+    },
+    {
+      "from": 2,
+      "to": 5,
+      "tone": "mid",
+      "label": "Uncertain",
+      "risk": "The score can’t settle it",
+      "action": "More testing is needed. The reference test is right heart catheterisation, with exercise if resting pressures are normal."
+    },
+    {
+      "from": 6,
+      "to": 9,
+      "tone": "bad",
+      "label": "HFpEF likely",
+      "risk": "About 90% chance of HFpEF or more",
+      "action": "HFpEF can be diagnosed with reasonable confidence."
+    }
+  ],
+  "actionSource": "Reddy et al., Circulation 2018 (original paper)",
+  "also": [
+    "Two in three patients in the study had HFpEF, so the true chance is lower in patients who are less likely to have it to begin with."
+  ],
+  "sources": [
+    {
+      "label": "Reddy et al., Circulation 2018 (original paper)",
+      "url": "https://doi.org/10.1161/CIRCULATIONAHA.118.034646"
+    },
+    {
+      "label": "H₂FPEF score tested in other hospitals, 2022 (chance at low and high scores)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9280610"
+    }
+  ]
+}

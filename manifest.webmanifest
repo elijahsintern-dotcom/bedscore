@@ -1,6 +1,6 @@
 {
-  "name": "Bedscore",
-  "short_name": "Bedscore",
+  "name": "BedScore",
+  "short_name": "BedScore",
   "description": "Bedside clinical scores. No login, no tracking, works offline.",
   "start_url": "./",
   "scope": "./",

@@ -1,4 +1,4 @@
-# Bedscore
+# BedScore
 
 Bedside clinical scores in a light web app. No login, no tracking, works offline.
 

@@ -1,0 +1,264 @@
+{
+  "id": "has-bled",
+  "name": "HAS-BLED",
+  "subtitle": "Bleeding risk on anticoagulation for AF",
+  "keywords": "hasbled atrial fibrillation anticoagulant bleed warfarin doac",
+  "approved": null,
+  "checked": "2026-12-22",
+  "use": "Adults with atrial fibrillation who are on, or about to start, an anticoagulant.",
+  "maxTotal": 9,
+  "inputs": [
+    {
+      "id": "htn",
+      "type": "choice",
+      "label": "Uncontrolled hypertension",
+      "hint": "Systolic above 160 mmHg",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "renal",
+      "type": "choice",
+      "label": "Abnormal kidney function",
+      "hint": "Dialysis, transplant or creatinine above 200 µmol/L",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "liver",
+      "type": "choice",
+      "label": "Abnormal liver function",
+      "hint": "Chronic liver disease such as cirrhosis, or bilirubin over 2 times normal with AST, ALT or ALP over 3 times normal",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "stroke",
+      "type": "choice",
+      "label": "Previous stroke",
+      "hint": "",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "bleed",
+      "type": "choice",
+      "label": "Bleeding history or tendency",
+      "hint": "Past major bleed, anaemia or a bleeding disorder",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "inr",
+      "type": "choice",
+      "label": "Unstable INR",
+      "hint": "In range less than 60% of the time. Answer no if not on warfarin",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "age",
+      "type": "choice",
+      "label": "Age over 65",
+      "hint": "",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "drugs",
+      "type": "choice",
+      "label": "Antiplatelet or NSAID",
+      "hint": "",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "alcohol",
+      "type": "choice",
+      "label": "Alcohol, 8 or more drinks a week",
+      "hint": "",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "from": 0,
+      "to": 0,
+      "tone": "good",
+      "label": "Not high risk",
+      "risk": "1.13 major bleeds per 100 patients a year",
+      "action": "A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, antiplatelets or NSAIDs, and alcohol."
+    },
+    {
+      "from": 1,
+      "to": 1,
+      "tone": "good",
+      "label": "Not high risk",
+      "risk": "1.02 major bleeds per 100 patients a year",
+      "action": "A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, antiplatelets or NSAIDs, and alcohol."
+    },
+    {
+      "from": 2,
+      "to": 2,
+      "tone": "mid",
+      "label": "Not high risk",
+      "risk": "1.88 major bleeds per 100 patients a year",
+      "action": "A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, antiplatelets or NSAIDs, and alcohol."
+    },
+    {
+      "from": 3,
+      "to": 3,
+      "tone": "bad",
+      "label": "High bleeding risk",
+      "risk": "3.74 major bleeds per 100 patients a year",
+      "action": "See the patient more often and teach them the signs of bleeding. A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, antiplatelets or NSAIDs, and alcohol."
+    },
+    {
+      "from": 4,
+      "to": 4,
+      "tone": "bad",
+      "label": "High bleeding risk",
+      "risk": "8.70 major bleeds per 100 patients a year",
+      "action": "See the patient more often and teach them the signs of bleeding. A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, antiplatelets or NSAIDs, and alcohol."
+    },
+    {
+      "from": 5,
+      "to": 5,
+      "tone": "bad",
+      "label": "High bleeding risk",
+      "risk": "12.50 major bleeds per 100 patients a year",
+      "action": "See the patient more often and teach them the signs of bleeding. A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, antiplatelets or NSAIDs, and alcohol."
+    },
+    {
+      "from": 6,
+      "to": 9,
+      "tone": "bad",
+      "label": "High bleeding risk",
+      "risk": "Too few patients scored this high to give a rate",
+      "action": "See the patient more often and teach them the signs of bleeding. A bleeding score isn’t a reason to withhold anticoagulation. Correct what you can: blood pressure, unstable INR, antiplatelets or NSAIDs, and alcohol."
+    }
+  ],
+  "actionSource": "Singapore ACE Clinical Guidance, updated 28 November 2023",
+  "also": [
+    "ESC 2024 agrees: don’t use a bleeding score to decide on starting or stopping an anticoagulant.",
+    "The Singapore guidance words two items differently: raised bilirubin or raised enzymes each count alone, and alcohol counts above 14 units a week for men or 7 for women."
+  ],
+  "sources": [
+    {
+      "label": "Pisters et al., Chest 2010 (original paper)",
+      "url": "https://doi.org/10.1378/chest.10-0134"
+    },
+    {
+      "label": "Table of HAS-BLED definitions and bleed rates, 2012",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3418985/table/t3-0580850"
+    },
+    {
+      "label": "ACE Clinical Guidance: oral anticoagulation for atrial fibrillation (Singapore, 2023)",
+      "url": "https://isomer-user-content.by.gov.sg/68/99ce8841-d95d-4833-9cd1-50a39124e39e/oral-anticoagulation-for-atrial-fibrillation.pdf"
+    },
+    {
+      "label": "ESC atrial fibrillation guideline 2024",
+      "url": "https://academic.oup.com/eurheartj/article/45/36/3314/7738779"
+    }
+  ]
+}

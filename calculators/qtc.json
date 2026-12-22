@@ -28,7 +28,18 @@
       "id": "hr",
       "type": "number",
       "label": "Heart rate",
-      "unit": "/min",
+      "units": [
+        {
+          "name": "/min",
+          "factor": 1
+        },
+        {
+          "name": "small boxes",
+          "label": "RR interval",
+          "inverse": 1500,
+          "hint": "Count from one R wave to the next, at 25 mm/s."
+        }
+      ],
       "min": 30,
       "max": 250
     },
@@ -36,7 +47,17 @@
       "id": "qt",
       "type": "number",
       "label": "QT",
-      "unit": "ms",
+      "units": [
+        {
+          "name": "ms",
+          "factor": 1
+        },
+        {
+          "name": "small boxes",
+          "factor": 40,
+          "hint": "At 25 mm/s, 1 small box is 40 ms. Half boxes are fine."
+        }
+      ],
       "min": 200,
       "max": 800
     },
@@ -67,22 +88,26 @@
     {
       "id": "bazett",
       "label": "Bazett",
-      "expr": "qt / (60 / hr) ^ (1 / 2)"
+      "expr": "qt / (60 / hr) ^ (1 / 2)",
+      "about": "QT ÷ square root of RR. Good for: comparing with old ECGs and with other people’s numbers, because it’s the most used and is assumed when no formula is named. Poor for: fast or slow rates. It reads falsely long above about 85 a minute and falsely short at slow rates. It corrected for rate worst of these four in a study of 6,609 patients."
     },
     {
       "id": "fridericia",
       "label": "Fridericia",
-      "expr": "qt / (60 / hr) ^ (1 / 3)"
+      "expr": "qt / (60 / hr) ^ (1 / 3)",
+      "about": "QT ÷ cube root of RR. Good for: checking a long Bazett at a faster rate, and for drug monitoring. It was one of the two best at correcting for rate in that study, and predicted 30-day death better than Bazett. Poor for: slow rates, where it’s less reliable. It can still read long at very fast rates."
     },
     {
       "id": "framingham",
       "label": "Framingham",
-      "expr": "qt + 154 * (1 - 60 / hr)"
+      "expr": "qt + 154 * (1 - 60 / hr)",
+      "about": "Adds 1.54 ms to the QT for each 10 ms that RR is under 1 second, and takes it away when RR is over. Good for: an even correction across a wider range of rates. It tied with Fridericia as the best in that study. Poor for: comparing with older results, because it’s used less. The study left out rates above 90."
     },
     {
       "id": "hodges",
       "label": "Hodges",
-      "expr": "qt + 1.75 * (hr - 60)"
+      "expr": "qt + 1.75 * (hr - 60)",
+      "about": "Adds 1.75 ms for each beat a minute above 60, and takes it away below 60. Good for: rates below 50 or above 70, where one review suggests it or Framingham. Poor for: being the only check. In the study it beat Bazett but corrected less evenly than Fridericia and Framingham."
     }
   ],
   "outputBands": [
@@ -144,11 +169,34 @@
     {
       "label": "AHA/ACCF torsades statement, 2010 (above 500 ms, 60 ms rise, Bazett above 85 a minute)",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3056123/"
+    },
+    {
+      "label": "Postema and Wilde, The measurement of the QT interval, 2014 (technique)",
+      "url": "https://doi.org/10.2174/1573403X10666140514103612"
+    },
+    {
+      "label": "Indraratna et al., J Gen Intern Med 2019 (lead choice, small boxes, when to use each formula)",
+      "url": "https://doi.org/10.1007/s11606-019-05477-7"
     }
   ],
   "actionSource": "AHA/ACCF statement on preventing torsades in hospital, 2010",
   "compareOutputs": true,
   "also": [
     "A QTc rise of 60 ms or more after starting a drug needs the same prompt action, even below 500 ms. Compare with the ECG before the drug, using the same formula."
-  ]
+  ],
+  "outputsTitle": "All formulas",
+  "guide": {
+    "title": "How to measure the QT",
+    "steps": [
+      "Use lead II. If its T wave is small or its end is unclear, use V5. Pick a lead with a T wave at least 2 mm tall, and use the same lead next time.",
+      "Measure from the start of the QRS to the end of the T wave.",
+      "To find the end of the T wave, draw a line down its steepest last slope. The T wave ends where that line meets the baseline.",
+      "Leave out a separate U wave. If the T wave is notched, measure to the end of its largest part.",
+      "Measure at least 3 beats in steady sinus rhythm and use the average. Skip ectopic beats and the beat after each one.",
+      "Take RR from the beat before the QT you measured.",
+      "At 25 mm/s, 1 small box is 40 ms, and reading to half a box is accurate to about 20 ms. Repeat any reading that lands close to a limit.",
+      "In atrial fibrillation, treat any QTc with caution. One AHA method is to work out QTc for the shortest and the longest RR, then average the two."
+    ],
+    "source": "Postema and Wilde 2014, Indraratna et al. 2019, AHA/ACCF statement 2010"
+  }
 }

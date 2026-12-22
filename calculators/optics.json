@@ -1,0 +1,163 @@
+{
+  "id": "optics",
+  "name": "OPTICS",
+  "subtitle": "Is pulmonary hypertension from the left heart?",
+  "keywords": "pulmonary hypertension ph postcapillary group 2 hfpef left heart disease right heart catheter",
+  "approved": null,
+  "checked": "2026-12-22",
+  "use": "Adults with suspected pulmonary hypertension. The study left out EF below 50%, more than mild left-sided valve disease and scleroderma screening.",
+  "inputs": [
+    {
+      "id": "ecg",
+      "type": "number",
+      "label": "SV1 + RV6 on ECG",
+      "unit": "mm",
+      "hint": "Depth of S in V1 plus height of R in V6. 1 small box is 1 mm at 10 mm/mV",
+      "usualMax": 80,
+      "addsItself": true,
+      "min": 0,
+      "max": 150
+    },
+    {
+      "id": "bmi",
+      "type": "choice",
+      "label": "BMI 30 or more",
+      "hint": "",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 22
+        }
+      ]
+    },
+    {
+      "id": "dm",
+      "type": "choice",
+      "label": "Diabetes",
+      "hint": "",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 26
+        }
+      ]
+    },
+    {
+      "id": "af",
+      "type": "choice",
+      "label": "Atrial fibrillation",
+      "hint": "Paroxysmal or persistent",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 21
+        }
+      ]
+    },
+    {
+      "id": "lipids",
+      "type": "choice",
+      "label": "Dyslipidaemia",
+      "hint": "Non-fasting total cholesterol above 5, LDL above 3 or HDL below 1.0 mmol/L",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 17
+        }
+      ]
+    },
+    {
+      "id": "valve",
+      "type": "choice",
+      "label": "Past left-sided valve surgery",
+      "hint": "With no valve disease left over",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 56
+        }
+      ]
+    },
+    {
+      "id": "la",
+      "type": "choice",
+      "label": "Dilated left atrium on echo",
+      "hint": "Indexed volume above 34 mL/m²",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 21
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "from": 0,
+      "below": 104,
+      "tone": "mid",
+      "label": "Doesn’t settle it",
+      "risk": "Below 104, so left heart disease isn’t ruled out",
+      "action": "Don’t use this to rule out left heart disease: about 78% of patients who had it scored below 104. Right heart catheterisation is still needed to tell."
+    },
+    {
+      "from": 104,
+      "tone": "bad",
+      "label": "Left heart disease very likely",
+      "risk": "104 or more. No patient without left heart disease scored this high in the study",
+      "action": "Pulmonary hypertension from left heart disease (group 2) is very likely. The authors suggest right heart catheterisation could be avoided. Discuss it with the pulmonary hypertension team."
+    }
+  ],
+  "actionSource": "Jansen et al., J Am Heart Assoc 2020 (original paper)",
+  "also": [
+    "The paper used the older definition of pulmonary hypertension, a mean pressure of 25 mmHg or more. ESC/ERS 2022 uses above 20."
+  ],
+  "sources": [
+    {
+      "label": "Jansen et al., J Am Heart Assoc 2020 (original paper)",
+      "url": "https://doi.org/10.1161/JAHA.119.015992"
+    }
+  ]
+}

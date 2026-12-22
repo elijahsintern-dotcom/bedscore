@@ -1,0 +1,184 @@
+{
+  "id": "rcri",
+  "name": "RCRI",
+  "subtitle": "Heart risk before non-cardiac surgery",
+  "keywords": "revised cardiac risk index lee pre-op preoperative perioperative surgery clearance",
+  "approved": null,
+  "checked": "2026-12-22",
+  "use": "Adults having non-cardiac surgery that isn’t an emergency. Deal with any active problem first, such as acute coronary syndrome or decompensated heart failure.",
+  "maxTotal": 6,
+  "inputs": [
+    {
+      "id": "surgery",
+      "type": "choice",
+      "label": "High-risk surgery",
+      "hint": "Inside the abdomen or chest, or vascular surgery above the groin",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "ihd",
+      "type": "choice",
+      "label": "Ischaemic heart disease",
+      "hint": "Past MI, positive exercise test, current ischaemic chest pain, nitrate use or pathological Q waves. Past CABG or PCI alone doesn’t count",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "hf",
+      "type": "choice",
+      "label": "Heart failure",
+      "hint": "Past heart failure, pulmonary oedema or PND, or now crackles on both sides, S3 or congestion on chest X-ray",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "cva",
+      "type": "choice",
+      "label": "Stroke or TIA",
+      "hint": "At any time",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "insulin",
+      "type": "choice",
+      "label": "Diabetes on insulin",
+      "hint": "Tablets alone don’t count",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "creatinine",
+      "type": "choice",
+      "label": "Creatinine above 177 µmol/L",
+      "hint": "2.0 mg/dL",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "from": 0,
+      "to": 0,
+      "tone": "good",
+      "label": "Low risk",
+      "risk": "3.9% have MI, cardiac arrest or death within 30 days",
+      "action": "Routine stress testing isn’t recommended. Go on with surgery if nothing else worries you."
+    },
+    {
+      "from": 1,
+      "to": 1,
+      "tone": "mid",
+      "label": "Some risk",
+      "risk": "6.0% have MI, cardiac arrest or death within 30 days",
+      "action": "Below the usual cut-off for elevated risk, which is more than 1 point. Weigh the type of surgery and how fit the patient is."
+    },
+    {
+      "from": 2,
+      "to": 2,
+      "tone": "bad",
+      "label": "Elevated risk",
+      "risk": "10.1% have MI, cardiac arrest or death within 30 days",
+      "action": "If the surgery is also elevated-risk, assess fitness with a structured tool such as DASI. Test further only if the result would change what you do."
+    },
+    {
+      "from": 3,
+      "to": 6,
+      "tone": "bad",
+      "label": "Elevated risk",
+      "risk": "15.0% have MI, cardiac arrest or death within 30 days",
+      "action": "If the surgery is also elevated-risk, assess fitness with a structured tool such as DASI. Test further only if the result would change what you do."
+    }
+  ],
+  "actionSource": "AHA/ACC perioperative guideline 2024. Risks from the Canadian guideline 2017, which pooled later studies",
+  "also": [
+    "ESC 2022, before intermediate or high-risk surgery in anyone aged 65 or over or with heart disease or its risk factors: ECG, and high-sensitivity troponin before surgery and at 24 and 48 hours after.",
+    "AHA/ACC 2024: before elevated-risk surgery, BNP or NT-proBNP is reasonable in known cardiovascular disease, age 65 or over, or age 45 or over with symptoms.",
+    "The original 1999 paper gave lower risks: 0.4%, 0.9%, 6.6% and 11.0% for 0, 1, 2 and 3 or more points. It counted MI, pulmonary oedema, cardiac arrest and complete heart block."
+  ],
+  "sources": [
+    {
+      "label": "Lee et al., Circulation 1999 (original paper)",
+      "url": "https://doi.org/10.1161/01.cir.100.10.1043"
+    },
+    {
+      "label": "Canadian Cardiovascular Society guideline, 2017 (pooled risks)",
+      "url": "https://doi.org/10.1016/j.cjca.2016.09.008"
+    },
+    {
+      "label": "AHA/ACC perioperative guideline, 2024 (cut-off and advice)",
+      "url": "https://doi.org/10.1161/CIR.0000000000001285"
+    },
+    {
+      "label": "ESC non-cardiac surgery guideline, 2022 (ECG and troponin)",
+      "url": "https://doi.org/10.1093/eurheartj/ehac270"
+    }
+  ]
+}

@@ -69,25 +69,37 @@ export const fill = (text, params) => text.replace(/\{(\w+)\}/g, (_, k) => param
 export const isMeasured = (item, edited) =>
   !!item.measure && item.measure.rules.some((r) => r.any.some((c) => edited.includes(c.param)));
 
+export const unitOf = (field, unitName) => field.units?.find((u) => u.name === unitName) ?? field.units?.[0];
+
 /** Read a typed number in its chosen unit. Returns the value in the calculator's own unit. */
 export function readNumber(field, raw, unitName) {
   const text = String(raw ?? '').trim();
   if (text === '') return { state: 'missing' };
-  if (!/^\d+(\.\d+)?$/.test(text)) return { state: 'invalid', message: `${field.label}: enter a number` };
-  const unit = field.units?.find((u) => u.name === unitName) ?? field.units?.[0];
-  const value = Number(text) * (unit?.factor ?? 1);
-  if (field.integer && !Number.isInteger(value)) return { state: 'invalid', message: `${field.label}: enter a whole number` };
-  if (value < field.min || value > field.max) {
-    const f = unit?.factor ?? 1;
-    const show = (n) => String(Number((n / f).toPrecision(3)));
-    return { state: 'invalid', message: `${field.label}: must be ${show(field.min)} to ${show(field.max)}${unit ? ` ${unit.name}` : field.unit ? ` ${field.unit}` : ''}` };
+  const unit = unitOf(field, unitName);
+  const bad = (why) => ({ state: 'invalid', message: `${unit?.label ?? field.label}: ${why}` });
+  if (!/^\d+(\.\d+)?$/.test(text)) return bad('enter a number');
+  // An inverse unit measures time per beat, so more of it means a slower rate.
+  const convert = (n) => (unit?.inverse ? unit.inverse / n : n * (unit?.factor ?? 1));
+  const value = convert(Number(text));
+  if (field.integer && !Number.isInteger(value)) return bad('enter a whole number');
+  if (!(value >= field.min && value <= field.max)) {
+    const back = (n) => String(Number((unit?.inverse ? unit.inverse / n : n / (unit?.factor ?? 1)).toPrecision(3)));
+    const [low, high] = unit?.inverse ? [field.max, field.min] : [field.min, field.max];
+    const name = unit?.name ?? field.unit;
+    return bad(`must be ${back(low)} to ${back(high)}${name ? ` ${name}` : ''}`);
   }
   const unusual = (field.usualMin !== undefined && value < field.usualMin) || (field.usualMax !== undefined && value > field.usualMax);
   return { state: 'ok', value, unusual };
 }
 
+/** Round half up at the given number of decimals, ignoring error far below any real digit. */
+const round = (value, decimals = 0) => Math.round(Number((value * 10 ** decimals).toPrecision(12))) / 10 ** decimals;
+
+/** True when every name an expression uses has a value. */
+const ready = (expr, vars) => (expr.match(/[A-Za-z_]\w*/g) ?? []).every((n) => Object.hasOwn(FUNCS, n) || Object.hasOwn(vars, n));
+
 const bandFor = (bands, value) => {
-  const band = bands.find((b) => value >= (b.from ?? -Infinity) && value <= (b.to ?? Infinity) && value < (b.below ?? Infinity));
+  const band = bands.find((b) => value >= (b.from ?? -Infinity) && value > (b.above ?? -Infinity) && value <= (b.to ?? Infinity) && value < (b.below ?? Infinity));
   if (!band) throw new Error(`no band covers ${value}`);
   return band;
 };
@@ -104,11 +116,13 @@ export function compute(calc, answers, params = defaultParams(calc), edited = []
 
   const number = (field) => {
     const r = readNumber(field, answers[field.id], answers[`unit:${field.id}`]);
-    if (r.state === 'missing') missing.push(field.label);
-    else if (r.state === 'invalid') invalid.push(r.message);
+    if (r.state === 'missing') missing.push(unitOf(field, answers[`unit:${field.id}`])?.label ?? field.label);
+    else if (r.state === 'invalid') invalid.push({ id: field.id, message: r.message });
     else {
       vars[field.id] = r.value;
       if (r.unusual) unusual.push(field.label);
+      if (field.steps) total += field.steps.findLast(([from]) => r.value >= from)[1];
+      if (field.addsItself) total += r.value;
     }
     return r.state === 'ok';
   };
@@ -130,24 +144,27 @@ export function compute(calc, answers, params = defaultParams(calc), edited = []
     if (option.points) chosen.push(item.options.length > 2 ? `${item.label} ${fill(option.label, params)}` : item.label);
   }
 
-  const result = { complete: !missing.length && !invalid.length, missing, invalid, unusual, atDefault, chosen };
+  for (const d of calc.derived ?? []) if (ready(d.expr, vars)) vars[d.id] = evaluate(d.expr, vars);
+  // A partial calculator shows whichever outputs the numbers entered so far allow.
+  const outputs = (calc.outputs ?? []).filter((o) => !calc.partial || (ready(o.expr, vars) && Number.isFinite(evaluate(o.expr, vars))));
+  const enough = calc.partial ? outputs.length > 0 : !missing.length;
+  const result = { complete: enough && !invalid.length, missing, invalid, unusual, atDefault, chosen };
   if (!result.complete) return result;
 
   if (calc.bands) {
-    result.total = total;
-    result.band = bandFor(calc.bands, total);
-    vars.total = total;
+    result.total = round(total, 2);
+    result.band = bandFor(calc.bands, result.total);
   }
-  result.outputs = (calc.outputs ?? []).map((o) => {
+  result.outputs = outputs.map((o) => {
     // Bands are applied to the rounded number the reader sees, so label and number never disagree.
-    const value = Math.round(evaluate(o.expr, vars));
+    const value = round(evaluate(o.expr, vars), o.decimals);
     if (!Number.isFinite(value)) throw new Error(`${calc.id}: ${o.id} is not a number`);
     const bands = (o.bands ?? calc.outputBands).map((b) => ({
       ...b,
       from: b.fromExpr ? evaluate(b.fromExpr, vars) : b.from,
-      below: b.belowExpr ? evaluate(b.belowExpr, vars) : undefined,
+      below: b.belowExpr ? evaluate(b.belowExpr, vars) : b.below,
     }));
-    return { id: o.id, label: o.label, value, band: bandFor(bands, value) };
+    return { id: o.id, label: o.label, unit: o.unit ?? calc.unit, value, text: value.toFixed(o.decimals ?? 0), band: bandFor(bands, value) };
   });
   const limit = calc.chart?.limitExpr;
   if (limit) result.limit = evaluate(limit, vars);
@@ -157,7 +174,7 @@ export function compute(calc, answers, params = defaultParams(calc), edited = []
   // Show advice if any formula calls for it, not only the default one.
   result.advice = result.band ?? result.outputs.find((o) => o.band.action)?.band ?? null;
   result.warnings = [
-    ...(calc.warnings ?? []).filter((w) => evaluate(w.when, vars) > 0).map((w) => w.text),
+    ...(calc.warnings ?? []).filter((w) => ready(w.when, vars) && evaluate(w.when, vars) > 0).map((w) => w.text),
     ...unusual.map((u) => `${u} is unusual. Check the number and the unit.`),
   ];
   return result;
@@ -166,22 +183,31 @@ export function compute(calc, answers, params = defaultParams(calc), edited = []
 export const defaultText = (n) =>
   n === 0 ? '' : n === 1 ? '1 item left at default' : `${n} items left at default`;
 
+/** What was typed or picked, for the summary. Point items that scored are listed with the score instead. */
+const entered = (calc, answers) => calc.inputs.filter((i) => answers[i.id] && (i.type === 'number' || !calc.bands)).map((i) => {
+  if (i.type !== 'number') return i.options.find((o) => o.id === answers[i.id]).label;
+  const unit = unitOf(i, answers[`unit:${i.id}`]);
+  const name = unit?.name ?? i.unit;
+  return `${unit?.label ?? i.label} ${String(answers[i.id]).trim()}${name ? ` ${name}` : ''}`;
+}).join(', ');
+
 /** One line for pasting into notes. */
 export function summarise(calc, r, answers) {
   if (!r.complete) return '';
   const parts = [];
   if (calc.bands) {
-    parts.push(`${calc.name} ${r.total}/${calc.maxTotal}${r.chosen.length ? ` (${r.chosen.join(', ')})` : ''}`);
-    if (r.band.risk) parts.push(r.band.risk);
+    const chosen = calc.listItems === false ? [] : r.chosen;
+    parts.push(`${calc.name} ${r.total}${calc.maxTotal ? `/${calc.maxTotal}` : ''}${chosen.length ? ` (${chosen.join(', ')})` : ''}`);
+    if (r.band.risk || r.band.label !== `Score ${r.total}`) parts.push(r.band.risk ?? r.band.label);
   } else {
-    parts.push(`${calc.name} ${r.outputs.map((o) => `${calc.outputs.length > 1 ? `${o.label} ` : ''}${o.value}`).join(', ')} ${calc.unit}`);
-    parts.push(r.disagree
-      ? `Formulas disagree (${r.outputs.map((o) => `${o.label} ${o.band.label.toLowerCase()}`).join(', ')})`
-      : calc.compareOutputs ? `By ${r.outputs[0].label}: ${r.outputs[0].band.label.toLowerCase()}` : r.outputs[0].band.label);
-    parts.push(calc.inputs.map((i) => i.type === 'number'
-      ? `${i.label} ${answers[i.id]}${i.units ? ` ${answers[`unit:${i.id}`] ?? i.units[0].name}` : i.unit ? ` ${i.unit}` : ''}`
-      : i.options.find((o) => o.id === answers[i.id]).label).join(', '));
+    const unit = calc.unit ? ` ${calc.unit}` : '';
+    parts.push(`${calc.name} ${r.outputs.map((o) => `${calc.outputs.length > 1 ? `${o.label} ` : ''}${o.text}${!calc.unit && o.unit ? ` ${o.unit}` : ''}`).join(', ')}${unit}`);
+    if (r.disagree) parts.push(`Formulas disagree (${r.outputs.map((o) => `${o.label} ${o.band.label.toLowerCase()}`).join(', ')})`);
+    else if (calc.compareOutputs) parts.push(`By ${r.outputs[0].label}: ${r.outputs[0].band.label.toLowerCase()}`);
+    else if (calc.outputs.length === 1) parts.push(r.outputs[0].band.label);
   }
+  const typed = entered(calc, answers);
+  if (typed) parts.push(typed);
   if (r.atDefault) parts.push(defaultText(r.atDefault));
   parts.push(...r.warnings.map((w) => w.replace(/\.$/, '')));
   return `${parts.join('. ')}.`;

@@ -1,0 +1,317 @@
+{
+  "id": "grace",
+  "name": "GRACE",
+  "subtitle": "NSTEMI or unstable angina: risk in hospital",
+  "keywords": "acs acute coronary syndrome nstemi unstable angina nste-acs heart attack angiography timing",
+  "approved": null,
+  "checked": "2026-12-22",
+  "use": "Adults with suspected NSTEMI or unstable angina, using findings on arrival. This is the 2003 in-hospital score that the cut-off of 140 comes from. GRACE 2.0 and the 6-month score use different points.",
+  "maxTotal": 372,
+  "inputs": [
+    {
+      "id": "age",
+      "type": "number",
+      "label": "Age",
+      "unit": "years",
+      "integer": true,
+      "steps": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          8
+        ],
+        [
+          40,
+          25
+        ],
+        [
+          50,
+          41
+        ],
+        [
+          60,
+          58
+        ],
+        [
+          70,
+          75
+        ],
+        [
+          80,
+          91
+        ],
+        [
+          90,
+          100
+        ]
+      ],
+      "min": 18,
+      "max": 120
+    },
+    {
+      "id": "hr",
+      "type": "number",
+      "label": "Heart rate",
+      "unit": "/min",
+      "integer": true,
+      "steps": [
+        [
+          0,
+          0
+        ],
+        [
+          50,
+          3
+        ],
+        [
+          70,
+          9
+        ],
+        [
+          90,
+          15
+        ],
+        [
+          110,
+          24
+        ],
+        [
+          150,
+          38
+        ],
+        [
+          200,
+          46
+        ]
+      ],
+      "min": 10,
+      "max": 300
+    },
+    {
+      "id": "sbp",
+      "type": "number",
+      "label": "Systolic blood pressure",
+      "unit": "mmHg",
+      "integer": true,
+      "steps": [
+        [
+          0,
+          58
+        ],
+        [
+          80,
+          53
+        ],
+        [
+          100,
+          43
+        ],
+        [
+          120,
+          34
+        ],
+        [
+          140,
+          24
+        ],
+        [
+          160,
+          10
+        ],
+        [
+          200,
+          0
+        ]
+      ],
+      "min": 30,
+      "max": 300
+    },
+    {
+      "id": "scr",
+      "type": "number",
+      "label": "Creatinine",
+      "units": [
+        {
+          "name": "µmol/L",
+          "factor": 1
+        },
+        {
+          "name": "mg/dL",
+          "factor": 88.4
+        }
+      ],
+      "usualMin": 30,
+      "usualMax": 1500,
+      "steps": [
+        [
+          0,
+          1
+        ],
+        [
+          35.36,
+          4
+        ],
+        [
+          70.72,
+          7
+        ],
+        [
+          106.08,
+          10
+        ],
+        [
+          141.44,
+          13
+        ],
+        [
+          176.8,
+          21
+        ],
+        [
+          353.6,
+          28
+        ]
+      ],
+      "min": 9,
+      "max": 3000
+    },
+    {
+      "id": "killip",
+      "type": "choice",
+      "label": "Killip class",
+      "hint": "I: no heart failure. II: crackles, S3 or raised JVP. III: pulmonary oedema. IV: cardiogenic shock",
+      "default": "k1",
+      "options": [
+        {
+          "id": "k1",
+          "label": "I",
+          "points": 0
+        },
+        {
+          "id": "k2",
+          "label": "II",
+          "points": 20
+        },
+        {
+          "id": "k3",
+          "label": "III",
+          "points": 39
+        },
+        {
+          "id": "k4",
+          "label": "IV",
+          "points": 59
+        }
+      ]
+    },
+    {
+      "id": "arrest",
+      "type": "choice",
+      "label": "Cardiac arrest on arrival",
+      "hint": "",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 39
+        }
+      ]
+    },
+    {
+      "id": "st",
+      "type": "choice",
+      "label": "ST deviation on ECG",
+      "hint": "",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 28
+        }
+      ]
+    },
+    {
+      "id": "enzymes",
+      "type": "choice",
+      "label": "Raised troponin or other cardiac enzymes",
+      "hint": "On the first sample",
+      "default": "no",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 14
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "from": 0,
+      "to": 108,
+      "tone": "good",
+      "label": "Low risk",
+      "risk": "Under 1% die in hospital",
+      "action": "The score alone doesn’t call for early angiography. Still consider it within 24 hours if NSTEMI is confirmed by troponin, ST or T waves are changing, or ST elevation came and went. Inpatient angiography is recommended for a confirmed NSTEMI or strong suspicion of unstable angina."
+    },
+    {
+      "from": 109,
+      "to": 140,
+      "tone": "mid",
+      "label": "Intermediate risk",
+      "risk": "1 to 3% die in hospital",
+      "action": "The score alone doesn’t call for early angiography. Still consider it within 24 hours if NSTEMI is confirmed by troponin, ST or T waves are changing, or ST elevation came and went. Inpatient angiography is recommended for a confirmed NSTEMI or strong suspicion of unstable angina."
+    },
+    {
+      "from": 141,
+      "to": 372,
+      "tone": "bad",
+      "label": "High risk",
+      "risk": "Over 3% die in hospital",
+      "action": "Inpatient angiography is recommended, and consider doing it within 24 hours."
+    }
+  ],
+  "actionSource": "ESC acute coronary syndromes guideline 2023",
+  "also": [
+    "Don’t wait for a score if the patient is very high risk: shock, ongoing or recurrent chest pain despite treatment, heart failure from ischaemia, a life-threatening arrhythmia, a mechanical complication, or recurrent ECG changes that suggest ischaemia. ESC advises immediate angiography.",
+    "ST elevation MI needs reperfusion at once, whatever the score."
+  ],
+  "sources": [
+    {
+      "label": "Granger et al., Arch Intern Med 2003 (original paper)",
+      "url": "https://doi.org/10.1001/archinte.163.19.2345"
+    },
+    {
+      "label": "ESC acute coronary syndromes guideline, 2023 (over 140)",
+      "url": "https://doi.org/10.1093/eurheartj/ehad191"
+    },
+    {
+      "label": "WikiDoc: GRACE points table",
+      "url": "https://www.wikidoc.org/index.php/The_GRACE_risk_score"
+    },
+    {
+      "label": "Family Practice Notebook: GRACE points and risk groups",
+      "url": "https://fpnotebook.com/CV/Exam/GrcScr.htm"
+    }
+  ]
+}

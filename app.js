@@ -1,4 +1,4 @@
-import { compute, defaultParams, defaultText, editedParams, fill, isMeasured, isStale, summarise } from './engine.js';
+import { compute, defaultParams, defaultText, editedParams, fill, isMeasured, isStale, readNumber, summarise, unitOf } from './engine.js';
 import { backup, inOrder, load, readBackup, save } from './store.js';
 
 const app = document.getElementById('app');
@@ -10,6 +10,9 @@ const ICON = {
   star: svg('<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900-4.300-4.100 5.900-.8z"/>'),
   menu: svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
 };
+
+// A patient in bed holding up a score card, like a judge.
+const HERO = `<svg class="hero" viewBox="0 0 240 104" aria-hidden="true"><path class="line" d="M28 40v56M212 70v26M28 84h184"/><rect class="pillow" x="36" y="58" width="44" height="18" rx="9"/><circle class="skin" cx="64" cy="49" r="15"/><path class="face" d="M56 47q2.500 2.500 5 0M67 47q2.500 2.500 5 0M59 54q5 4.500 10 0"/><path class="line arm" d="M96 68L116 40"/><path class="cover" d="M80 84V74q0-12 13-12h62q9 0 14-6t13-6q18 0 20 20v14z"/><rect class="sign" x="103" y="6" width="38" height="32" rx="7"/><text x="122" y="29" text-anchor="middle">10</text></svg>`;
 
 let calcs = [], data, answers = {}, editingNote = false;
 
@@ -42,8 +45,9 @@ function results(query) {
 }
 
 function home() {
-  document.title = 'Bedscore';
-  app.innerHTML = `<header class="bar"><h1>Bedscore</h1><a class="icon" href="#preferences" aria-label="Settings">${ICON.menu}</a></header>
+  document.title = 'BedScore';
+  app.innerHTML = `<header class="bar"><h1>BedScore</h1><a class="icon" href="#preferences" aria-label="Settings">${ICON.menu}</a></header>
+${HERO}
 <div class="search"><input id="q" type="search" aria-label="Search calculators" placeholder="Search calculators" autocomplete="off"></div>
 <main class="stack" id="list">${results('')}</main>`;
   const q = document.getElementById('q');
@@ -59,14 +63,16 @@ function state(calc) {
   return { edited, params: { ...defaultParams(calc), ...edits }, original, yours };
 }
 
+const lower = (label) => (/^[A-Z][A-Z0-9]/.test(label) ? label : label[0].toLowerCase() + label.slice(1));
+
 const headline = (calc, r) => (calc.bands
-  ? { num: r.total, unit: `of ${calc.maxTotal}`, lead: r.band.label, sub: r.band.risk ?? '', tone: r.band.tone }
-  : { num: r.outputs[0].value, unit: calc.unit, lead: r.disagree ? 'Formulas disagree' : r.outputs[0].band.label, sub: calc.compareOutputs ? `By ${r.outputs[0].label}` : '', tone: r.disagree ? 'mid' : r.outputs[0].band.tone });
+  ? { num: r.total, unit: calc.maxTotal ? `of ${calc.maxTotal}` : 'points', lead: r.band.label, sub: r.band.risk ?? '', tone: r.band.tone }
+  : { num: r.outputs[0].text, unit: r.outputs[0].unit ?? '', lead: r.disagree ? 'Formulas disagree' : r.outputs[0].band.label, sub: calc.compareOutputs ? `By ${r.outputs[0].label}` : calc.partial ? r.outputs[0].label : '', tone: r.disagree ? 'mid' : r.outputs[0].band.tone });
 
 function resultHtml(calc, s) {
   const r = s.original;
   if (!r.complete) {
-    const text = r.missing.length ? `Enter ${r.missing.map((m) => m.toLowerCase().replace(/^qt$/, 'QT')).join(', ')}` : 'Check the numbers below';
+    const text = r.invalid.length ? 'Check the numbers below' : calc.prompt ?? `Enter ${r.missing.map(lower).join(', ')}`;
     return `<div class="one"><p class="lead">${esc(text)}</p></div>`;
   }
   const h = headline(calc, r);
@@ -78,40 +84,67 @@ function resultHtml(calc, s) {
   return `<div class="two"><div><h2>Published</h2><div class="num">${h.num}</div><p>${esc(h.lead)}</p>${h.sub ? `<p class="soft">${esc(h.sub)}</p>` : ''}</div><div><h2>Your cut-offs</h2><div class="num">${y.num}</div><p>${calc.bands ? 'Risk not known for your cut-offs' : esc(y.lead)}</p></div></div>${left ? `<p class="soft pad">${left}</p>` : ''}`;
 }
 
-function chartHtml(calc, r) {
-  if (!calc.chart || !r.complete) return '';
-  const { min, max } = calc.chart;
-  const x = (v) => Math.max(0, Math.min(100, ((v - min) / (max - min)) * 100));
-  const rows = r.outputs.map((o) => `<div class="out"><div class="top">${calc.outputs.length > 1 ? `<b>${esc(o.label)}</b><span class="soft">${esc(o.band.label)}</span>` : `<b>${esc(o.band.label)}</b>`}<span class="v">${o.value}</span></div>
-<svg viewBox="0 0 100 18" preserveAspectRatio="none" aria-hidden="true"><rect class="track" y="3" width="100" height="12"/><rect class="f${o.band.tone}" y="3" width="${x(o.value)}" height="12"/><rect class="mark" x="${x(r.limit) - 0.4}" width="0.8" height="18"/></svg></div>`).join('');
-  return `<section class="card"><h2>${calc.outputs.length > 1 ? 'All formulas' : 'Where it sits'}</h2>${rows}<p class="soft">${esc(fill(calc.chart.limitLabel, { limit: r.limit }))}</p></section>`;
+let openNotes = new Set();
+/** The name of one output. When there is a note on it, tapping the name opens the note. */
+const outTop = (o, about, name, band, value) => {
+  const row = `<b>${esc(name)}${about ? '<span class="i" aria-hidden="true">i</span>' : ''}</b><span class="soft">${esc(band)}</span>${value ? `<span class="v">${value}</span>` : ''}`;
+  if (!about) return `<div class="top">${row}</div>`;
+  return `<details data-note="${o.id}"${openNotes.has(o.id) ? ' open' : ''}><summary class="top">${row}</summary><p class="about">${esc(about)}</p></details>`;
+};
+
+function chartHtml(calc, r, title) {
+  const about = Object.fromEntries((calc.outputs ?? []).map((o) => [o.id, o]));
+  const many = calc.outputs?.length > 1;
+  if (!r.complete) {
+    if (!calc.outputs?.some((o) => o.about)) return '';
+    return `<section class="card"><h2>${esc(calc.outputsTitle)}</h2><p class="soft">Tap a name to see what it’s for.</p>${calc.outputs.map((o) => `<div class="out">${outTop(o, o.about, o.label, '', '')}</div>`).join('')}</section>`;
+  }
+  const rows = r.outputs.map((o) => {
+    const chart = about[o.id].chart ?? calc.chart;
+    if (!chart) return '';
+    const x = (v) => Math.max(0, Math.min(100, ((v - chart.min) / (chart.max - chart.min)) * 100));
+    const marks = chart.marks ?? [r.limit];
+    const value = many && about[o.id].unit ? `${o.text}<small>${esc(about[o.id].unit)}</small>` : o.text;
+    return `<div class="out">${outTop(o, about[o.id].about, many ? o.label : o.band.label, many ? o.band.label : '', value)}
+<svg viewBox="0 0 100 18" preserveAspectRatio="none" aria-hidden="true"><rect class="track" y="3" width="100" height="12"/><rect class="f${o.band.tone}" y="3" width="${x(o.value)}" height="12"/>${marks.map((m) => `<rect class="mark" x="${x(m) - 0.4}" width="0.8" height="18"/>`).join('')}</svg>${chart.caption ? `<p class="soft">${esc(chart.caption)}</p>` : ''}</div>`;
+  }).join('');
+  if (!rows) return '';
+  return `<section class="card"><h2>${esc(title ?? (many ? calc.outputsTitle : 'Where it sits'))}</h2>${rows}${calc.chart ? `<p class="soft">${esc(fill(calc.chart.limitLabel, { limit: r.limit }))}</p>` : ''}</section>`;
 }
 
 function afterHtml(calc, s) {
   const r = s.original;
-  if (!r.complete) return '';
-  const charts = s.yours && calc.chart ? chartHtml(calc, r) + chartHtml(calc, s.yours).replace('<h2>', '<h2>With your cut-offs: ') : chartHtml(calc, r);
+  const charts = chartHtml(calc, r) + (r.complete && s.yours && calc.chart ? chartHtml(calc, s.yours, 'With your cut-offs') : '');
+  if (!r.complete) return charts;
   const todo = r.advice ? `<section class="card"><h2>What to do</h2><p>${esc(r.advice.action)}</p>${(calc.also ?? []).map((t) => `<p>${esc(t)}</p>`).join('')}<p class="soft">${esc(calc.actionSource)}${s.yours ? '. For the published cut-offs only' : ''}</p></section>` : '';
   return r.warnings.map((w) => `<p class="warn">${esc(w)}</p>`).join('') + charts + todo;
 }
 
+/** Shows a small-box count as the number the formula uses, so a slip is easy to see. */
+function converted(f) {
+  const unit = unitOf(f, answers[`unit:${f.id}`]);
+  const r = readNumber(f, answers[f.id], unit?.name);
+  if (!unit?.hint) return '';
+  return r.state === 'ok' ? `${unit.hint} That is ${Number(r.value.toFixed(1))} ${f.units[0].name}.` : unit.hint;
+}
+
 const numberField = (f) => {
-  const unit = answers[`unit:${f.id}`] ?? f.units?.[0].name;
-  return `<div class="field"><label for="${f.id}">${esc(f.label)}</label><div class="entry"><input id="${f.id}" data-number="${f.id}" inputmode="${f.integer ? 'numeric' : 'decimal'}" autocomplete="off" value="${esc(answers[f.id] ?? '')}">${f.units
-    ? `<div class="seg dark" role="radiogroup" aria-label="${esc(f.label)} unit">${f.units.map((u) => `<button type="button" role="radio" data-unit="${f.id}" data-value="${esc(u.name)}" aria-checked="${u.name === unit}">${esc(u.name)}</button>`).join('')}</div>`
-    : f.unit ? `<span class="soft">${esc(f.unit)}</span>` : ''}</div><p class="err" id="err-${f.id}" hidden></p></div>`;
+  const unit = unitOf(f, answers[`unit:${f.id}`]);
+  return `<div class="field"><label for="${f.id}">${esc(unit?.label ?? f.label)}</label><div class="entry"><input id="${f.id}" data-number="${f.id}" inputmode="${f.integer ? 'numeric' : 'decimal'}" autocomplete="off" value="${esc(answers[f.id] ?? '')}">${f.units
+    ? `<div class="seg dark" role="radiogroup" aria-label="${esc(f.label)} unit">${f.units.map((u) => `<button type="button" role="radio" data-unit="${f.id}" data-value="${esc(u.name)}" aria-checked="${u.name === unit.name}">${esc(u.name)}</button>`).join('')}</div>`
+    : f.unit ? `<span class="soft">${esc(f.unit)}</span>` : ''}</div>${f.hint ? `<p class="soft">${esc(f.hint)}</p>` : ''}<p class="soft" id="as-${f.id}">${esc(converted(f))}</p><p class="err" id="err-${f.id}" hidden></p></div>`;
 };
 
 function inputHtml(item, s) {
   if (item.type === 'number') return numberField(item);
   if (isMeasured(item, s.edited)) return item.measure.fields.map(numberField).join('');
   const now = answers[item.id] ?? item.default;
-  const yesNo = item.options.length === 2 && item.default === 'no';
+  const yesNo = item.options.length === 2 && item.options[1].id === 'yes';
   if (yesNo) {
     const on = now === 'yes';
     return `<button type="button" class="row" role="switch" aria-checked="${on}" data-toggle="${item.id}"><span class="grow"><b>${esc(item.label)}</b><span class="soft">${esc(fill(item.hint, s.params))}</span></span><span class="yn" aria-hidden="true">${on ? 'Yes' : 'No'}</span></button>`;
   }
-  return `<div class="field"><span class="label">${esc(item.label)}</span><div class="seg" role="radiogroup" aria-label="${esc(item.label)}">${item.options.map((o) => `<button type="button" role="radio" data-pick="${item.id}" data-value="${o.id}" aria-checked="${now === o.id}">${esc(fill(o.label, s.params))}</button>`).join('')}</div></div>`;
+  return `<div class="field"><span class="label">${esc(item.label)}</span>${item.hint ? `<p class="soft gap">${esc(fill(item.hint, s.params))}</p>` : ''}<div class="seg" role="radiogroup" aria-label="${esc(item.label)}">${item.options.map((o) => `<button type="button" role="radio" data-pick="${item.id}" data-value="${o.id}" aria-checked="${now === o.id}">${esc(fill(o.label, s.params))}</button>`).join('')}</div></div>`;
 }
 
 const linked = (text) => esc(text).replace(/https:\/\/[^\s<]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
@@ -134,14 +167,15 @@ function editHtml(calc, s) {
 }
 
 function calculator(calc) {
-  document.title = `${calc.name}, Bedscore`;
+  document.title = `${calc.name}, BedScore`;
   const s = state(calc);
   const fav = data.favourites.includes(calc.id);
   app.innerHTML = `<header class="bar"><a class="icon" href="#home" aria-label="Back to all calculators">${ICON.back}</a><h1>${esc(calc.name)}</h1><button type="button" class="icon star ${fav ? 'on' : ''}" data-do="favourite" aria-pressed="${fav}" aria-label="Favourite">${ICON.star}</button></header>
 ${calc.approved ? '' : '<p class="notice"><b>Not approved yet.</b> Don’t use this for patients.</p>'}${isStale(calc.checked) ? `<p class="notice">Last checked ${shortDate(calc.checked)}, over a year ago. The guideline may have changed.</p>` : ''}
 <section class="result" id="result" aria-live="polite">${resultHtml(calc, s)}</section>
 <main class="stack"><p class="soft head">${esc(calc.use)}</p>
-<section class="card flush" id="inputs">${calc.inputs.map((i) => inputHtml(i, s)).join('')}</section>
+<section class="card flush${calc.positive ? ' positive' : ''}" id="inputs">${calc.inputs.map((i) => inputHtml(i, s)).join('')}</section>
+${calc.guide ? `<details class="card" id="guide"><summary>${esc(calc.guide.title)}</summary><ol>${calc.guide.steps.map((t) => `<li>${esc(t)}</li>`).join('')}</ol><p class="soft">${esc(calc.guide.source)}</p></details>` : ''}
 <div id="after" class="stack flush">${afterHtml(calc, s)}</div>
 <button type="button" class="primary" id="copy" data-do="copy">Copy summary</button>
 <button type="button" class="plain" data-do="reset">Clear answers</button>
@@ -160,7 +194,8 @@ function refresh(calc) {
   document.getElementById('copy').disabled = !s.original.complete;
   for (const box of document.querySelectorAll('[data-number]')) {
     const f = calc.inputs.flatMap((i) => [i, ...(i.measure?.fields ?? [])]).find((x) => x.id === box.dataset.number);
-    const message = s.original.invalid.find((m) => m.startsWith(`${f.label}:`));
+    const message = s.original.invalid.find((m) => m.id === f.id)?.message;
+    document.getElementById(`as-${f.id}`).textContent = converted(f);
     const err = document.getElementById(`err-${f.id}`);
     err.hidden = !message;
     err.textContent = message ?? '';
@@ -230,7 +265,7 @@ function editParam(calc, box) {
 
 // ---------- Settings ----------
 function settings() {
-  document.title = 'Settings, Bedscore';
+  document.title = 'Settings, BedScore';
   const hidden = calcs.filter((c) => data.hidden.includes(c.id));
   app.innerHTML = `<header class="bar"><a class="icon" href="#home" aria-label="Back to all calculators">${ICON.back}</a><h1>Settings</h1></header><main class="stack">
 <section class="card"><h2>Backup</h2><p>Your notes, edits and favourites live only on this device. Save a file, then load it on your other device.</p><p class="soft">Clearing this browser’s data deletes them.</p></section>
@@ -250,7 +285,7 @@ function saveBackup() {
 
 async function loadBackup(file) {
   const next = readBackup(await file.text(), calcs);
-  if (!next) return toast('That isn’t a Bedscore backup, so nothing changed.');
+  if (!next) return toast('That isn’t a BedScore backup, so nothing changed.');
   const size = Object.keys(next.notes).length;
   if (!confirm(`Replace the notes, edits and favourites on this device with this backup (${size} ${size === 1 ? 'note' : 'notes'})?`)) return;
   data = next; keep(); settings(); toast('Backup loaded');
@@ -268,9 +303,19 @@ app.addEventListener('click', (e) => {
   if (!calc) return;
   if (d.toggle) { answers[d.toggle] = b.getAttribute('aria-checked') === 'true' ? 'no' : 'yes'; return redrawInputs(calc, `[data-toggle="${d.toggle}"]`); }
   if (d.pick) { answers[d.pick] = d.value; return redrawInputs(calc, `[data-pick="${d.pick}"][data-value="${d.value}"]`); }
-  if (d.unit) { answers[`unit:${d.unit}`] = d.value; return redrawInputs(calc, `[data-unit="${d.unit}"][data-value="${d.value}"]`); }
+  if (d.unit) {
+    // Rate and RR are different measurements, so a number typed for one must not carry over to the other.
+    const f = calc.inputs.find((i) => i.id === d.unit);
+    if (f?.units.some((u) => u.inverse) && unitOf(f, answers[`unit:${d.unit}`]).name !== d.value) delete answers[d.unit];
+    answers[`unit:${d.unit}`] = d.value;
+    return redrawInputs(calc, `[data-unit="${d.unit}"][data-value="${d.value}"]`);
+  }
   if (d.do) actions[d.do](calc);
 });
+app.addEventListener('toggle', (e) => {
+  const id = e.target.dataset?.note;
+  if (id && e.target.isConnected) openNotes[e.target.open ? 'add' : 'delete'](id);
+}, true);
 app.addEventListener('input', (e) => {
   const id = e.target.dataset.number;
   if (id) { answers[id] = e.target.value; refresh(current()); }
@@ -281,7 +326,7 @@ app.addEventListener('change', (e) => {
 });
 
 function route() {
-  answers = {}; editingNote = false; toastBox.textContent = '';
+  answers = {}; editingNote = false; openNotes = new Set(); toastBox.textContent = '';
   const calc = current();
   if (calc) calculator(calc);
   else if (location.hash === '#preferences') settings();

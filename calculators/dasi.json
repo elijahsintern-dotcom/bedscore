@@ -1,0 +1,278 @@
+{
+  "id": "dasi",
+  "name": "DASI",
+  "subtitle": "Fitness before surgery, from daily activities",
+  "keywords": "duke activity status index mets functional capacity exercise tolerance pre-op preoperative",
+  "approved": null,
+  "checked": "2026-12-22",
+  "use": "Adults having non-cardiac surgery. Ask “Can you…” for each activity. Every answer starts at yes, so ask them all.",
+  "maxTotal": 58.2,
+  "positive": true,
+  "listItems": false,
+  "inputs": [
+    {
+      "id": "care",
+      "type": "choice",
+      "label": "Take care of yourself",
+      "hint": "Eating, dressing, bathing or using the toilet",
+      "default": "yes",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 2.75
+        }
+      ]
+    },
+    {
+      "id": "indoors",
+      "type": "choice",
+      "label": "Walk indoors",
+      "hint": "Such as around the house",
+      "default": "yes",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 1.75
+        }
+      ]
+    },
+    {
+      "id": "block",
+      "type": "choice",
+      "label": "Walk a block or two",
+      "hint": "On level ground",
+      "default": "yes",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 2.75
+        }
+      ]
+    },
+    {
+      "id": "stairs",
+      "type": "choice",
+      "label": "Climb a flight of stairs",
+      "hint": "Or walk up a hill",
+      "default": "yes",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 5.5
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "type": "choice",
+      "label": "Run a short distance",
+      "hint": "",
+      "default": "yes",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 8
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "type": "choice",
+      "label": "Light work around the house",
+      "hint": "Dusting or washing dishes",
+      "default": "yes",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 2.7
+        }
+      ]
+    },
+    {
+      "id": "moderate",
+      "type": "choice",
+      "label": "Moderate work around the house",
+      "hint": "Vacuuming, sweeping floors or carrying in groceries",
+      "default": "yes",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 3.5
+        }
+      ]
+    },
+    {
+      "id": "heavy",
+      "type": "choice",
+      "label": "Heavy work around the house",
+      "hint": "Scrubbing floors, or lifting or moving heavy furniture",
+      "default": "yes",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 8
+        }
+      ]
+    },
+    {
+      "id": "yard",
+      "type": "choice",
+      "label": "Garden work",
+      "hint": "Raking leaves, weeding or pushing a power mower",
+      "default": "yes",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 4.5
+        }
+      ]
+    },
+    {
+      "id": "sex",
+      "type": "choice",
+      "label": "Have sexual relations",
+      "hint": "",
+      "default": "yes",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 5.25
+        }
+      ]
+    },
+    {
+      "id": "recreation",
+      "type": "choice",
+      "label": "Moderate recreation",
+      "hint": "Golf, bowling, dancing, doubles tennis, or throwing a ball",
+      "default": "yes",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 6
+        }
+      ]
+    },
+    {
+      "id": "sport",
+      "type": "choice",
+      "label": "Strenuous sport",
+      "hint": "Swimming, singles tennis, basketball or skiing",
+      "default": "yes",
+      "options": [
+        {
+          "id": "no",
+          "label": "No",
+          "points": 0
+        },
+        {
+          "id": "yes",
+          "label": "Yes",
+          "points": 7.5
+        }
+      ]
+    }
+  ],
+  "bands": [
+    {
+      "from": 0,
+      "to": 34,
+      "tone": "bad",
+      "label": "Poor fitness",
+      "risk": "34 or less, poor functional capacity",
+      "action": "If the surgery and the patient’s risk score are also elevated, consider BNP or NT-proBNP and whether further testing would change what you do. Don’t test just because of this score."
+    },
+    {
+      "above": 34,
+      "to": 58.2,
+      "tone": "good",
+      "label": "Not poor fitness",
+      "risk": "Above 34, not poor functional capacity",
+      "action": "With stable symptoms, routine stress testing isn’t recommended."
+    }
+  ],
+  "actionSource": "AHA/ACC perioperative guideline 2024",
+  "also": [
+    "ESC 2022 asks instead whether the patient can climb 2 flights of stairs."
+  ],
+  "sources": [
+    {
+      "label": "Hlatky et al., Am J Cardiol 1989 (original paper)",
+      "url": "https://doi.org/10.1016/0002-9149(89)90496-7"
+    },
+    {
+      "label": "AHA/ACC perioperative guideline, 2024 (table 5, cut-off of 34)",
+      "url": "https://doi.org/10.1161/CIR.0000000000001285"
+    },
+    {
+      "label": "ESC non-cardiac surgery guideline, 2022 (stairs)",
+      "url": "https://doi.org/10.1093/eurheartj/ehac270"
+    }
+  ]
+}

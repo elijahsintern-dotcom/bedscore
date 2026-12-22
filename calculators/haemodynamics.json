@@ -1,0 +1,427 @@
+{
+  "id": "haemodynamics",
+  "name": "Right heart catheter",
+  "subtitle": "Cardiac index, SVR, PVR, PAPi and more",
+  "keywords": "haemodynamics hemodynamics swan ganz pulmonary artery catheter ccu cardiogenic shock cardiac power output wedge rhc papi svr pvr",
+  "approved": null,
+  "checked": "2026-12-22",
+  "partial": true,
+  "prompt": "Enter the numbers you have. Each result appears once it can be worked out.",
+  "use": "Adults with a pulmonary artery catheter. These numbers support your assessment and don’t define a shock stage by themselves.",
+  "inputs": [
+    {
+      "id": "co",
+      "type": "number",
+      "label": "Cardiac output",
+      "unit": "L/min",
+      "usualMin": 1.5,
+      "usualMax": 12,
+      "min": 0.5,
+      "max": 20
+    },
+    {
+      "id": "height",
+      "type": "number",
+      "label": "Height",
+      "unit": "cm",
+      "min": 100,
+      "max": 230
+    },
+    {
+      "id": "weight",
+      "type": "number",
+      "label": "Weight",
+      "unit": "kg",
+      "usualMin": 35,
+      "usualMax": 200,
+      "min": 25,
+      "max": 300
+    },
+    {
+      "id": "hr",
+      "type": "number",
+      "label": "Heart rate",
+      "unit": "/min",
+      "min": 20,
+      "max": 250
+    },
+    {
+      "id": "sbp",
+      "type": "number",
+      "label": "Systolic blood pressure",
+      "unit": "mmHg",
+      "min": 30,
+      "max": 300
+    },
+    {
+      "id": "dbp",
+      "type": "number",
+      "label": "Diastolic blood pressure",
+      "unit": "mmHg",
+      "min": 10,
+      "max": 200
+    },
+    {
+      "id": "rap",
+      "type": "number",
+      "label": "Right atrial pressure (CVP)",
+      "unit": "mmHg",
+      "min": 0,
+      "max": 50
+    },
+    {
+      "id": "pas",
+      "type": "number",
+      "label": "PA systolic pressure",
+      "unit": "mmHg",
+      "min": 5,
+      "max": 150
+    },
+    {
+      "id": "pad",
+      "type": "number",
+      "label": "PA diastolic pressure",
+      "unit": "mmHg",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "id": "pawp",
+      "type": "number",
+      "label": "Wedge pressure (PAWP)",
+      "unit": "mmHg",
+      "min": 0,
+      "max": 60
+    }
+  ],
+  "derived": [
+    {
+      "id": "bsa",
+      "expr": "0.007184 * weight ^ 0.425 * height ^ 0.725"
+    },
+    {
+      "id": "map",
+      "expr": "(sbp + 2 * dbp) / 3"
+    },
+    {
+      "id": "mpap",
+      "expr": "(pas + 2 * pad) / 3"
+    },
+    {
+      "id": "svi",
+      "expr": "co * 1000 / hr / bsa"
+    }
+  ],
+  "outputsTitle": "All results",
+  "outputs": [
+    {
+      "id": "ci",
+      "label": "Cardiac index",
+      "unit": "L/min/m²",
+      "decimals": 1,
+      "expr": "co / bsa",
+      "about": "Cardiac output ÷ body surface area (Du Bois). Below 2.2 fits cardiogenic shock if the patient is also poorly perfused.",
+      "bands": [
+        {
+          "below": 2.2,
+          "tone": "bad",
+          "label": "Low, below 2.2"
+        },
+        {
+          "from": 2.2,
+          "below": 2.5,
+          "tone": "mid",
+          "label": "Below normal"
+        },
+        {
+          "tone": "good",
+          "label": "Normal",
+          "from": 2.5,
+          "to": 4
+        },
+        {
+          "above": 4,
+          "tone": "mid",
+          "label": "High"
+        }
+      ],
+      "chart": {
+        "min": 0,
+        "max": 6,
+        "marks": [
+          2.5,
+          4
+        ],
+        "caption": "Normal 2.5 to 4.0"
+      }
+    },
+    {
+      "id": "cpo",
+      "label": "Cardiac power",
+      "unit": "W",
+      "decimals": 2,
+      "expr": "map * co / 451",
+      "about": "Cardiac power output: mean arterial pressure × cardiac output ÷ 451. It tracked death in hospital most closely of the catheter numbers in a cardiogenic shock registry.",
+      "bands": [
+        {
+          "to": 0.6,
+          "tone": "bad",
+          "label": "Low, 0.6 or less"
+        },
+        {
+          "tone": "good",
+          "label": "Above 0.6",
+          "above": 0.6
+        }
+      ],
+      "chart": {
+        "min": 0,
+        "max": 1.5,
+        "marks": [
+          0.6
+        ],
+        "caption": "0.6 or less fits cardiogenic shock"
+      }
+    },
+    {
+      "id": "svr",
+      "label": "SVR",
+      "unit": "dyn·s·cm⁻⁵",
+      "decimals": 0,
+      "expr": "80 * (map - rap) / co",
+      "about": "(Mean arterial pressure − right atrial pressure) × 80 ÷ cardiac output. Low suggests vasodilation, such as sepsis. High suggests vasoconstriction.",
+      "bands": [
+        {
+          "below": 800,
+          "tone": "mid",
+          "label": "Low"
+        },
+        {
+          "tone": "good",
+          "label": "Normal",
+          "from": 800,
+          "to": 1200
+        },
+        {
+          "above": 1200,
+          "tone": "mid",
+          "label": "High"
+        }
+      ],
+      "chart": {
+        "min": 0,
+        "max": 2400,
+        "marks": [
+          800,
+          1200
+        ],
+        "caption": "Normal 800 to 1200"
+      }
+    },
+    {
+      "id": "mpap",
+      "label": "Mean PA",
+      "unit": "mmHg",
+      "decimals": 0,
+      "expr": "mpap",
+      "about": "Mean pulmonary artery pressure: (PA systolic + 2 × PA diastolic) ÷ 3. If the monitor gives a measured mean, trust that instead.",
+      "bands": [
+        {
+          "tone": "good",
+          "label": "Not raised",
+          "to": 20
+        },
+        {
+          "above": 20,
+          "tone": "bad",
+          "label": "Pulmonary hypertension"
+        }
+      ],
+      "chart": {
+        "min": 0,
+        "max": 60,
+        "marks": [
+          20
+        ],
+        "caption": "Above 20 is pulmonary hypertension (ESC/ERS 2022)"
+      }
+    },
+    {
+      "id": "pvr",
+      "label": "PVR",
+      "unit": "Wood units",
+      "decimals": 1,
+      "expr": "(mpap - pawp) / co",
+      "about": "(Mean PA pressure − wedge) ÷ cardiac output. Multiply by 80 for dyn·s·cm⁻⁵. With pulmonary hypertension, a PVR above 2 means a precapillary part: precapillary if the wedge is 15 or less, combined if it’s above 15.",
+      "bands": [
+        {
+          "tone": "good",
+          "label": "Not raised",
+          "to": 2
+        },
+        {
+          "above": 2,
+          "tone": "bad",
+          "label": "Raised"
+        }
+      ],
+      "chart": {
+        "min": 0,
+        "max": 8,
+        "marks": [
+          2
+        ],
+        "caption": "Above 2 is raised (ESC/ERS 2022)"
+      }
+    },
+    {
+      "id": "papi",
+      "label": "PAPi",
+      "unit": "",
+      "decimals": 2,
+      "expr": "(pas - pad) / rap",
+      "about": "(PA systolic − PA diastolic) ÷ right atrial pressure. A low value points to a failing right ventricle.",
+      "bands": [
+        {
+          "below": 1,
+          "tone": "bad",
+          "label": "Very low, below 1.0"
+        },
+        {
+          "from": 1,
+          "below": 2,
+          "tone": "mid",
+          "label": "Low, below 2.0"
+        },
+        {
+          "tone": "good",
+          "label": "2.0 or more",
+          "from": 2
+        }
+      ],
+      "chart": {
+        "min": 0,
+        "max": 6,
+        "marks": [
+          1,
+          2
+        ],
+        "caption": "Below 2.0 is low. Below 1.0 suggests severe right ventricular dysfunction"
+      }
+    },
+    {
+      "id": "lvswi",
+      "label": "LV stroke work index",
+      "unit": "g·m/m²",
+      "decimals": 0,
+      "expr": "svi * (map - pawp) * 0.0136",
+      "about": "Stroke volume index × (mean arterial pressure − wedge) × 0.0136. The work the left ventricle does with each beat.",
+      "bands": [
+        {
+          "below": 50,
+          "tone": "mid",
+          "label": "Low"
+        },
+        {
+          "tone": "good",
+          "label": "Normal",
+          "from": 50,
+          "to": 62
+        },
+        {
+          "above": 62,
+          "tone": "mid",
+          "label": "High"
+        }
+      ],
+      "chart": {
+        "min": 0,
+        "max": 100,
+        "marks": [
+          50,
+          62
+        ],
+        "caption": "Normal 50 to 62"
+      }
+    },
+    {
+      "id": "rvswi",
+      "label": "RV stroke work index",
+      "unit": "g·m/m²",
+      "decimals": 1,
+      "expr": "svi * (mpap - rap) * 0.0136",
+      "about": "Stroke volume index × (mean PA pressure − right atrial pressure) × 0.0136. The work the right ventricle does with each beat.",
+      "bands": [
+        {
+          "below": 5,
+          "tone": "mid",
+          "label": "Low"
+        },
+        {
+          "tone": "good",
+          "label": "Normal",
+          "from": 5,
+          "to": 10
+        },
+        {
+          "above": 10,
+          "tone": "mid",
+          "label": "High"
+        }
+      ],
+      "chart": {
+        "min": 0,
+        "max": 20,
+        "marks": [
+          5,
+          10
+        ],
+        "caption": "Normal 5 to 10"
+      }
+    }
+  ],
+  "warnings": [
+    {
+      "when": "dbp - sbp + 1",
+      "text": "Diastolic is as high as systolic. Check the blood pressure."
+    },
+    {
+      "when": "pad - pas + 1",
+      "text": "PA diastolic is as high as PA systolic. Check the PA pressures."
+    },
+    {
+      "when": "pawp - pad",
+      "text": "The wedge is higher than the PA diastolic. Check the tracing: it may be over-wedged, or have large v waves."
+    },
+    {
+      "when": "pawp - mpap",
+      "text": "The wedge is higher than the mean PA pressure, so PVR can’t be trusted."
+    },
+    {
+      "when": "rap - map",
+      "text": "Right atrial pressure is higher than the mean arterial pressure. Check both."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Edwards Lifesciences: normal haemodynamic values and formulas",
+      "url": "https://www.edwards.com/apm/Media/It/devices/decision%20support%20software/Normal%20Hemodynamic%20Parameters%20and%20Lab%20Values%20-EU%20Master.pdf"
+    },
+    {
+      "label": "SCAI SHOCK classification, 2026 (cardiac index, cardiac power output and PAPi)",
+      "url": "https://doi.org/10.1016/j.jscai.2026.105736"
+    },
+    {
+      "label": "Fincke et al., J Am Coll Cardiol 2004 (cardiac power output)",
+      "url": "https://doi.org/10.1016/j.jacc.2004.03.060"
+    },
+    {
+      "label": "ESC/ERS 2022 definitions of pulmonary hypertension",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10492255/table/tbl1"
+    },
+    {
+      "label": "Body surface area formulas (Du Bois)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4914842"
+    }
+  ]
+}

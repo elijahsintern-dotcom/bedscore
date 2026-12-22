@@ -1,4 +1,4 @@
-# Bedscore
+# BedScore
 
 A light web app of clinical calculators that its owner can add to, change and annotate. Built for one doctor first, with a public link that colleagues can open.
 

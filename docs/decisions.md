@@ -38,5 +38,5 @@ Round 4 (the owner agreed to all; shared understanding confirmed 2026-12-22 SGT)
 
 After the mockups (2026-12-22 SGT):
 
-25. Name: Bedscore. Style: the clean list.
+25. Name: BedScore. Style: the clean list.
 26. Results with a normal value, such as QTc and eGFR, show a bar with the limit marked on it.
