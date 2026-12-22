@@ -26,7 +26,7 @@ function keep() {
 
 // ---------- Home ----------
 const plain = (s) => s.replace(/₂/g, '2').toLowerCase();
-const listRow = (c) => `<a class="row" href="#/c/${c.id}"><span class="grow"><b>${esc(c.name)}</b><span class="soft">${esc(c.subtitle)}</span></span></a>`;
+const listRow = (c) => `<a class="row" href="#${c.id}"><span class="grow"><b>${esc(c.name)}</b><span class="soft">${esc(c.subtitle)}</span></span></a>`;
 
 function results(query) {
   const shown = calcs.filter((c) => !data.hidden.includes(c.id));
@@ -43,7 +43,7 @@ function results(query) {
 
 function home() {
   document.title = 'Bedscore';
-  app.innerHTML = `<header class="bar"><h1>Bedscore</h1><a class="icon" href="#/settings" aria-label="Settings">${ICON.menu}</a></header>
+  app.innerHTML = `<header class="bar"><h1>Bedscore</h1><a class="icon" href="#preferences" aria-label="Settings">${ICON.menu}</a></header>
 <div class="search"><input id="q" type="search" aria-label="Search calculators" placeholder="Search calculators" autocomplete="off"></div>
 <main class="stack" id="list">${results('')}</main>`;
   const q = document.getElementById('q');
@@ -137,7 +137,7 @@ function calculator(calc) {
   document.title = `${calc.name}, Bedscore`;
   const s = state(calc);
   const fav = data.favourites.includes(calc.id);
-  app.innerHTML = `<header class="bar"><a class="icon" href="#/" aria-label="Back to all calculators">${ICON.back}</a><h1>${esc(calc.name)}</h1><button type="button" class="icon star ${fav ? 'on' : ''}" data-do="favourite" aria-pressed="${fav}" aria-label="Favourite">${ICON.star}</button></header>
+  app.innerHTML = `<header class="bar"><a class="icon" href="#home" aria-label="Back to all calculators">${ICON.back}</a><h1>${esc(calc.name)}</h1><button type="button" class="icon star ${fav ? 'on' : ''}" data-do="favourite" aria-pressed="${fav}" aria-label="Favourite">${ICON.star}</button></header>
 ${calc.approved ? '' : '<p class="notice"><b>Not approved yet.</b> Don’t use this for patients.</p>'}${isStale(calc.checked) ? `<p class="notice">Last checked ${shortDate(calc.checked)}, over a year ago. The guideline may have changed.</p>` : ''}
 <section class="result" id="result" aria-live="polite">${resultHtml(calc, s)}</section>
 <main class="stack"><p class="soft head">${esc(calc.use)}</p>
@@ -208,7 +208,7 @@ const actions = {
   restore(calc) { delete data.edits[calc.id]; answers = {}; keep(); calculator(calc); scrollTo(0, 0); toast('Published cut-offs restored and answers cleared'); },
   hide(calc) {
     data.hidden = [...data.hidden.filter((x) => x !== calc.id), calc.id];
-    keep(); history.replaceState(null, '', '#/'); route(); toast(`${calc.name} removed. Bring it back in Settings.`);
+    keep(); history.replaceState(null, '', '#home'); route(); toast(`${calc.name} removed. Bring it back in Settings.`);
   },
 };
 
@@ -232,7 +232,7 @@ function editParam(calc, box) {
 function settings() {
   document.title = 'Settings, Bedscore';
   const hidden = calcs.filter((c) => data.hidden.includes(c.id));
-  app.innerHTML = `<header class="bar"><a class="icon" href="#/" aria-label="Back to all calculators">${ICON.back}</a><h1>Settings</h1></header><main class="stack">
+  app.innerHTML = `<header class="bar"><a class="icon" href="#home" aria-label="Back to all calculators">${ICON.back}</a><h1>Settings</h1></header><main class="stack">
 <section class="card"><h2>Backup</h2><p>Your notes, edits and favourites live only on this device. Save a file, then load it on your other device.</p><p class="soft">Clearing this browser’s data deletes them.</p></section>
 <button type="button" class="primary" data-set="save">Save a backup file</button>
 <label class="plain file">Load a backup file<input type="file" id="load" accept=".json,application/json"></label>
@@ -257,7 +257,7 @@ async function loadBackup(file) {
 }
 
 // ---------- Events and routing ----------
-const current = () => calcs.find((c) => location.hash === `#/c/${c.id}`);
+const current = () => calcs.find((c) => location.hash === `#${c.id}`);
 
 app.addEventListener('click', (e) => {
   const b = e.target.closest('button');
@@ -284,7 +284,7 @@ function route() {
   answers = {}; editingNote = false; toastBox.textContent = '';
   const calc = current();
   if (calc) calculator(calc);
-  else if (location.hash === '#/settings') settings();
+  else if (location.hash === '#preferences') settings();
   else home();
   scrollTo(0, 0);
 }
@@ -304,6 +304,6 @@ async function start() {
   data = load(calcs);
   addEventListener('hashchange', route);
   route();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 start();

@@ -149,6 +149,6 @@
   "actionSource": "AHA/ACCF statement on preventing torsades in hospital, 2010",
   "compareOutputs": true,
   "also": [
-    "A QTc rise of 60 ms or more after starting a drug needs the same prompt action, even below 500 ms."
+    "A QTc rise of 60 ms or more after starting a drug needs the same prompt action, even below 500 ms. Compare with the ECG before the drug, using the same formula."
   ]
 }
