@@ -12,7 +12,7 @@ import rebuild
 
 HERE = pathlib.Path(__file__).parent
 CURB_GROUPS = {"low": "Low risk", "intermediate": "Intermediate risk", "high": "High risk"}
-CHA_ACTIONS = {"none": "No anticoagulant.", "individualise": "Decide on anticoagulation", "anticoagulate": "Start an oral anticoagulant"}
+CHA_ACTIONS = {"none": "No anticoagulant", "individualise": "Decide on anticoagulation", "anticoagulate": "Start an oral anticoagulant"}
 
 
 def problem(name, args, got):
