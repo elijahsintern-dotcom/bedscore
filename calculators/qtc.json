@@ -127,7 +127,7 @@
       "label": "On the short side",
       "tone": "mid",
       "to": 390,
-      "action": "390 ms or less counts as short in the 2009 AHA guidance, but it’s common in healthy people. Ask cardiology if it’s 360 ms or less with fainting, cardiac arrest or a family history of sudden death or short QT, or 330 ms or less in anyone."
+      "action": "390 ms or less counts as short in the 2009 AHA guidance, but it’s common in healthy people. If the rate is below 60 or above 100, the formulas mislead, so repeat the ECG at a normal rate. Check for high potassium, high calcium, acidosis and digoxin. Ask cardiology if it’s 360 ms or less with fainting, cardiac arrest or a family history of sudden death or short QT, or 330 ms or less in anyone."
     },
     {
       "label": "Not prolonged",
@@ -156,7 +156,7 @@
     },
     {
       "when": "40 - hr",
-      "text": "Very slow heart rate: no formula is reliable here. Judge the uncorrected QT too, and get senior help."
+      "text": "Very slow heart rate: the formulas can disagree widely here. Judge the uncorrected QT too, and get senior help."
     }
   ],
   "sources": [
@@ -183,9 +183,21 @@
     {
       "label": "Indraratna et al., J Gen Intern Med 2019 (lead choice, small boxes, when to use each formula)",
       "url": "https://doi.org/10.1007/s11606-019-05477-7"
+    },
+    {
+      "label": "Short QT syndrome, American College of Cardiology 2016 (causes, HRS 2013 cut-offs)",
+      "url": "https://acc.org/latest-in-cardiology/articles/2016/10/05/08/06/short-qt-syndrome"
+    },
+    {
+      "label": "ESC ventricular arrhythmia guideline, 2022 (short QT)",
+      "url": "https://doi.org/10.1093/eurheartj/ehac262"
+    },
+    {
+      "label": "Short QT and rate, Cleveland Clinic Journal of Medicine 2020",
+      "url": "https://www.ccjm.org/content/ccjom/87/7/398.full.pdf"
     }
   ],
-  "actionSource": "AHA/ACCF statement on preventing torsades in hospital, 2010",
+  "actionSource": "AHA/ACCF torsades statement 2010. Short QT advice from HRS/EHRA/APHRS 2013 and ESC 2022",
   "compareOutputs": true,
   "also": [
     "If the QTc has risen 60 ms or more since a drug was started, act as for a QTc above 500 ms, even if it’s lower than that. Compare with the ECG before the drug, using the same formula."

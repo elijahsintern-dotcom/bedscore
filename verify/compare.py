@@ -56,7 +56,7 @@ def cardio_ok(name, args, got):
 def haemo_ok(got, want):
     label = {key: text for key, _, text in got}
     return len(got) == 8 and all(value == float(want[key]) for key, value, _ in got) and all([
-        label["ci"] == ("Low, below 2.2" if want["ci_low"] else {"low": "Below normal", "normal": "Normal", "high": "High"}[want["ci_status"]]),
+        label["ci"] == ("Below 2.2" if want["ci_low"] else {"low": "Below normal", "normal": "Normal", "high": "High"}[want["ci_status"]]),
         label["cpo"].startswith("Low") == want["cpo_low"],
         label["papi"] == ("Very low, below 1.0" if want["papi_very_low"] else "Low, below 2.0" if want["papi_low"] else "2.0 or more"),
         (label["mpap"] == "Raised") == want["ph"],

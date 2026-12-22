@@ -147,7 +147,7 @@
       "tone": "bad",
       "label": "Left heart disease very likely",
       "risk": "104 or more. No patient without left heart disease scored this high in the study",
-      "action": "Pulmonary hypertension from left heart disease (group 2) is very likely. The authors suggest right heart catheterisation could be avoided, but this rests on only 66 patients without left heart disease. Still refer if you’re in doubt, or if pulmonary hypertension or right ventricular dysfunction is severe."
+      "action": "Pulmonary hypertension from left heart disease (group 2) is very likely. The authors suggest right heart catheterisation could be avoided, but the check in other hospitals had only 66 patients with precapillary pulmonary hypertension, and an editorial advised against skipping it. Still refer if you’re in doubt, or if pulmonary hypertension or right ventricular dysfunction is severe."
     }
   ],
   "actionSource": "Jansen et al., J Am Heart Assoc 2020 (original paper)",
@@ -158,6 +158,10 @@
     {
       "label": "Jansen et al., J Am Heart Assoc 2020 (original paper)",
       "url": "https://doi.org/10.1161/JAHA.119.015992"
+    },
+    {
+      "label": "Editorial on OPTICS, J Am Heart Assoc 2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7792237"
     }
   ]
 }

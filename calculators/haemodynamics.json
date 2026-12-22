@@ -125,7 +125,7 @@
         {
           "below": 2.2,
           "tone": "bad",
-          "label": "Low, below 2.2"
+          "label": "Below 2.2"
         },
         {
           "from": 2.2,
@@ -152,7 +152,7 @@
           2.5,
           4
         ],
-        "caption": "Normal 2.5 to 4.0"
+        "caption": "Normal 2.5 to 4.0. Below 2.2 fits cardiogenic shock"
       }
     },
     {
@@ -230,7 +230,7 @@
       "unit": "mmHg",
       "decimals": 1,
       "expr": "mpap",
-      "about": "Mean pulmonary artery pressure: (PA systolic + 2 × PA diastolic) ÷ 3. If the monitor gives a measured mean, trust that instead.",
+      "about": "Mean pulmonary artery pressure: (PA systolic + 2 × PA diastolic) ÷ 3. If the monitor gives a measured mean, trust that instead. The label uses the exact number, so 20.0 can read as raised if it’s just over.",
       "bands": [
         {
           "tone": "good",
@@ -295,9 +295,15 @@
       "about": "(PA systolic − PA diastolic) ÷ right atrial pressure. A low value points to a failing right ventricle.",
       "bands": [
         {
+          "below": 0,
+          "tone": "mid",
+          "label": "Can’t be right, check the PA pressures"
+        },
+        {
           "below": 1,
           "tone": "bad",
-          "label": "Very low, below 1.0"
+          "label": "Very low, below 1.0",
+          "from": 0
         },
         {
           "from": 1,
@@ -418,19 +424,19 @@
       "text": "The wedge is higher than the PA diastolic. Check the tracing: it may be over-wedged, or have large v waves."
     },
     {
-      "when": "pawp - mpap",
+      "when": "pawp - mpap - 0.000001",
       "text": "The wedge is higher than the mean PA pressure, so PVR can’t be trusted."
     },
     {
-      "when": "rap - map",
+      "when": "rap - map - 0.000001",
       "text": "Right atrial pressure is higher than the mean arterial pressure. Check both."
     },
     {
-      "when": "rap - mpap",
+      "when": "rap - mpap - 0.000001",
       "text": "Right atrial pressure is higher than the mean PA pressure. Check both, and don’t trust the RV stroke work index."
     },
     {
-      "when": "pawp - map",
+      "when": "pawp - map - 0.000001",
       "text": "The wedge is higher than the mean arterial pressure. Check both, and don’t trust the LV stroke work index."
     },
     {

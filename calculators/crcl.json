@@ -105,10 +105,11 @@
       "action": "For AF, no dose change for kidney function alone. Rivaroxaban is 20 mg daily with food. Edoxaban is 60 mg daily, or 30 mg if 60 kg or less, or on ciclosporin, dronedarone, erythromycin, ketoconazole or quinidine. Dabigatran is 150 mg twice daily, or 110 mg twice daily if aged 80 or over, on verapamil or at high bleeding risk. Apixaban is 5 mg twice daily, or 2.5 mg twice daily with 2 or more of: age 80 or over, 60 kg or less, creatinine 133 µmol/L or more."
     }
   ],
-  "actionSource": "Singapore ACE Clinical Guidance on AF, updated 28 November 2023, and the Singapore apixaban leaflet",
+  "actionSource": "Singapore ACE Clinical Guidance on AF, updated 28 November 2023, and the Singapore DOAC leaflets",
   "also": [
-    "Don’t use a DOAC with a mechanical heart valve, moderate to severe mitral stenosis or severe liver disease (Child-Pugh C). Avoid rivaroxaban in Child-Pugh B too. Don’t give dabigatran with ketoconazole, itraconazole, ciclosporin or dronedarone. Check every drug interaction.",
-    "Where sources differ: from 15 to 29, the Singapore apixaban leaflet gives everyone 2.5 mg twice daily, and this page follows it. The ACE table doesn’t show this separately. At exactly 50, ACE gives rivaroxaban 15 mg, but ESC 2024 gives 20 mg until it falls below 50. This page follows ACE.",
+    "Don’t use a DOAC with a mechanical heart valve, moderate to severe mitral stenosis or severe liver disease (Child-Pugh C). Don’t use rivaroxaban in Child-Pugh B either. Warfarin is preferred in antiphospholipid syndrome.",
+    "Don’t give dabigatran with ketoconazole, itraconazole, ciclosporin or dronedarone. The other DOACs interact too. Ask a pharmacist before giving any DOAC with an azole antifungal, a macrolide, an HIV drug, rifampicin, phenytoin, carbamazepine, phenobarbitone, valproate or St John’s wort.",
+    "Where sources differ: from 15 to 29, the Singapore apixaban leaflet gives everyone 2.5 mg twice daily, and this page follows it. The ACE table doesn’t show this separately. At exactly 50, ACE gives rivaroxaban 15 mg, but the Singapore rivaroxaban leaflet and ESC 2024 give 20 mg until it falls below 50. This page follows ACE.",
     "At 60 or below, check kidney function more than once a year. One rule is every (clearance ÷ 10) months.",
     "These doses are for stroke prevention in AF only. For any other drug or reason, follow its own leaflet."
   ],
@@ -130,6 +131,18 @@
     {
       "label": "Apixaban product information, National Drug Formulary Singapore",
       "url": "https://www.ndf.gov.sg/about-drugs/product-information/SIN14279P/"
+    },
+    {
+      "label": "Rivaroxaban product information, National Drug Formulary Singapore",
+      "url": "https://www.ndf.gov.sg/about-drugs/product-information/SIN14118P/"
+    },
+    {
+      "label": "Edoxaban product information, National Drug Formulary Singapore",
+      "url": "https://www.ndf.gov.sg/about-drugs/product-information/SIN16060P/"
+    },
+    {
+      "label": "Dabigatran product information, National Drug Formulary Singapore",
+      "url": "https://www.ndf.gov.sg/about-drugs/product-information/SIN13941P/"
     },
     {
       "label": "ESC atrial fibrillation guideline 2024 (table 11, DOAC doses)",

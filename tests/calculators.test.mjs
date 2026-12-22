@@ -140,6 +140,7 @@ test('rounding never carries a patient over a cut-off', () => {
   assert.deepEqual(at({ scr: '88.4', age: '68', weight: '40' }).warnings, []);
   const rhc = (answers) => Object.fromEntries(run(read('haemodynamics'), answers).outputs.map((o) => [o.id, o.band.label]));
   assert.equal(rhc({ pas: '31', pad: '15' }).mpap, 'Raised');
+  assert.match(rhc({ pas: '10', pad: '20', rap: '5' }).papi, /Can’t be right/);
   assert.equal(rhc({ co: '5', pas: '25', pad: '13', pawp: '25' }).pvr, 'Can’t be right, check the wedge');
 });
 
