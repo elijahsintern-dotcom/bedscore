@@ -42,4 +42,50 @@ const e = (unit, list) => each([list, range(18, 120), ['m', 'f']], (scr, age, se
 });
 e('µmol/L', [...range(9, 400), ...range(410, 3000, 10)]);
 e('mg/dL', [...range(0.11, 5, 0.01), ...range(5.1, 33.9, 0.1)]);
+
+// Cardiology calculators. The yes/no items are compared at the values on each side of the cut-off printed on their label.
+const many = (id, name, keys, args, out) => {
+  const c = load(id);
+  each(keys.map(() => YN), (...v) => put(name, args(v), out(run(c, Object.fromEntries(keys.map((k, i) => [k, yn(v[i])]))))));
+};
+const scored = (r) => [r.total, r.band.label, r.band.risk];
+many('rcri', 'rcri', ['surgery', 'ihd', 'hf', 'cva', 'insulin', 'creatinine'], (v) => [...v.slice(0, 5), v[5] ? 178 : 176], scored);
+many('dasi', 'dasi', ['care', 'indoors', 'block', 'stairs', 'run', 'light', 'moderate', 'heavy', 'yard', 'sex', 'recreation', 'sport'], (v) => v, scored);
+many('has-bled', 'has_bled', ['htn', 'renal', 'liver', 'stroke', 'bleed', 'inr', 'age', 'drugs', 'alcohol'],
+  ([h, r, l, s, b, i, a, d, x]) => [h ? 161 : 160, false, r ? 200 : 199, l, s, b, i, a ? 66 : 65, d, x ? 8 : 7], scored);
+many('h2fpef', 'h2fpef', ['bmi', 'drugs', 'af', 'pasp', 'age', 'ee'],
+  ([b, d, a, p, y, e]) => [b ? 30.1 : 30, d ? 2 : 1, a, p ? 36 : 35, y ? 61 : 60, e ? 9.1 : 9], scored);
+
+const opt = load('optics');
+each([range(0, 150), YN, YN, YN, YN, YN, YN], (ecg, b, d, a, l, v, la) => put('optics', [b ? 30 : 29.9, d, a, l, v, la, ecg],
+  scored(run(opt, { ecg, bmi: yn(b), dm: yn(d), af: yn(a), lipids: yn(l), valve: yn(v), la: yn(la) }))));
+
+const gr = load('grace');
+const grace = (age, hr, sbp, scr, k, a, s, e) => put('grace', [age, hr, sbp, scr, k, a, s, e],
+  scored(run(gr, { age, hr, sbp, scr, 'unit:scr': 'mg/dL', killip: `k${k}`, arrest: yn(a), st: yn(s), enzymes: yn(e) })));
+each([[29, 30, 45, 59, 60, 79, 80, 90], [49, 50, 69, 70, 109, 110, 199, 200], [79, 80, 99, 100, 139, 140, 199, 200], [0.39, 0.4, 0.8, 1.2, 1.59, 1.6, 2, 4], [1, 2, 3, 4], YN, YN, YN], grace);
+range(18, 120).forEach((v) => grace(v, 80, 120, 1, 1, false, false, false));
+range(10, 300).forEach((v) => grace(60, v, 120, 1, 1, false, false, false));
+range(30, 300).forEach((v) => grace(60, 80, v, 1, 1, false, false, false));
+range(0.11, 33, 0.01).forEach((v) => grace(60, 80, 120, v, 1, false, false, false));
+
+const cg = load('crcl');
+const clear = (unit, list) => each([list, range(18, 120, 3), [30, 47.5, 61, 80, 120], ['m', 'f']], (scr, age, weight, sex) =>
+  put('crcl', [scr, unit === 'mg/dL' ? unit : 'umol/L', age, weight, sex], [run(cg, { scr, 'unit:scr': unit, age, weight, sex }).outputs[0].value]));
+clear('µmol/L', range(30, 1000, 3));
+clear('mg/dL', range(0.3, 10, 0.1));
+
+const rhc = load('haemodynamics');
+let seed = 1;
+const pick = (a, b, step = 1) => { seed = (seed * 48271) % 2147483647; return Number((a + Math.floor((seed / 2147483647) * ((b - a) / step + 1)) * step).toFixed(1)); };
+for (let i = 0; i < 100000; i++) {
+  const dbp = pick(35, 110), pawp = pick(0, 35), pad = pick(pawp, 60), rap = pick(1, 30);
+  const a = { co: pick(1, 12, 0.1), height: pick(140, 200), weight: pick(35, 150), hr: pick(35, 180), sbp: dbp + pick(5, 100), dbp, rap, pas: Math.max(pad, rap) + pick(1, 60), pad: Math.max(pad, rap), pawp };
+  put('haemo', Object.values(a), run(rhc, a).outputs.map((o) => [o.id, o.value, o.band.label]));
+}
+
+range(6, 50, 0.5).forEach((n) => range(5, 20, 0.5).forEach((q) => {
+  const small = run(qtc, { hr: n, 'unit:hr': 'small boxes', qt: q, 'unit:qt': 'small boxes', sex: 'm' });
+  put('boxes', [n, q], small.outputs.map((o) => [o.id, o.value]));
+}));
 flush();

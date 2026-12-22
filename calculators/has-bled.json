@@ -31,7 +31,7 @@
       "id": "renal",
       "type": "choice",
       "label": "Abnormal kidney function",
-      "hint": "Dialysis, transplant or creatinine above 200 µmol/L",
+      "hint": "Dialysis, transplant or creatinine 200 µmol/L or more",
       "default": "no",
       "options": [
         {

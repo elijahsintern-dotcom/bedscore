@@ -107,7 +107,7 @@
       "id": "ee",
       "type": "choice",
       "label": "E/e′ above 9",
-      "hint": "On echo",
+      "hint": "On echo, using septal e′",
       "default": "no",
       "options": [
         {
