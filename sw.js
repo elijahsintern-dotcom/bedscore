@@ -1,28 +1,22 @@
-// Fresh copy first, saved copy when offline or slow, so a corrected calculator reaches you at once.
+// Saved copy first, so the app opens at once on any signal. Each time it opens, a fresh copy is fetched
+// in the background and used from the next opening. Files are replaced all together or not at all.
 const CACHE = 'bedscore';
 const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'engine.js', 'store.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'calculators/index.json'];
 
-self.addEventListener('install', (e) => e.waitUntil((async () => {
+async function refresh() {
+  const fresh = (f) => new Request(f, { cache: 'no-cache' });
+  const ids = await (await fetch(fresh('calculators/index.json'))).json();
   const cache = await caches.open(CACHE);
-  const ids = await (await fetch('calculators/index.json', { cache: 'no-cache' })).json();
-  await cache.addAll([...FILES, ...ids.map((id) => `calculators/${id}.json`)].map((f) => new Request(f, { cache: 'no-cache' })));
-  self.skipWaiting();
-})()));
+  await cache.addAll([...FILES, ...ids.map((id) => `calculators/${id}.json`)].map(fresh));
+}
+
+self.addEventListener('install', (e) => e.waitUntil(refresh().then(() => self.skipWaiting())));
 
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 
 self.addEventListener('fetch', (e) => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  const fresh = fetch(e.request, { cache: 'no-cache' }).then(async (r) => {
-    if (r.ok) await (await caches.open(CACHE)).put(e.request, r.clone());
-    return r;
-  });
-  e.waitUntil(fresh.catch(() => {}));
-  e.respondWith((async () => {
-    const saved = await caches.match(e.request, { ignoreSearch: true });
-    if (!saved) return fresh;
-    const slow = new Promise((done) => setTimeout(done, 2500, saved));
-    return Promise.race([fresh.then((r) => (r.ok ? r : saved)).catch(() => saved), slow]);
-  })());
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((saved) => saved ?? fetch(e.request)));
+  // Wait until this opening has read all its files, so it never mixes old and new ones.
+  if (e.request.mode === 'navigate') e.waitUntil(new Promise((done) => setTimeout(done, 3000)).then(refresh).catch(() => {}));
 });

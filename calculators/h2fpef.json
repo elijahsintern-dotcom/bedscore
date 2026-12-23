@@ -158,7 +158,7 @@
     }
   ],
   "actionSource": "Reddy et al., Circulation 2018 (original paper)",
-  "also": [
+  "more": [
     "The original paper treats 0 and 1 together, as low enough to rule HFpEF out.",
     "Two in three patients in the study had HFpEF, so the true chance is lower in patients who are less likely to have it to begin with."
   ],

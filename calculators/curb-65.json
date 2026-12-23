@@ -7,43 +7,6 @@
   "checked": "2026-12-22",
   "use": "Adults with community-acquired pneumonia, at first hospital assessment. The study left out nursing home residents, immunocompromised patients and anyone in hospital in the previous 14 days.",
   "maxTotal": 5,
-  "params": {
-    "urea": {
-      "label": "Urea, above",
-      "value": 7,
-      "unit": "mmol/L",
-      "min": 1,
-      "max": 50
-    },
-    "rr": {
-      "label": "Respiratory rate, at or above",
-      "value": 30,
-      "unit": "a minute",
-      "min": 10,
-      "max": 60
-    },
-    "sbp": {
-      "label": "Systolic, below",
-      "value": 90,
-      "unit": "mmHg",
-      "min": 50,
-      "max": 200
-    },
-    "dbp": {
-      "label": "Diastolic, at or below",
-      "value": 60,
-      "unit": "mmHg",
-      "min": 20,
-      "max": 120
-    },
-    "age": {
-      "label": "Age, at or above",
-      "value": 65,
-      "unit": "years",
-      "min": 18,
-      "max": 120
-    }
-  },
   "inputs": [
     {
       "id": "confusion",
@@ -68,7 +31,7 @@
       "id": "urea",
       "type": "choice",
       "label": "Urea",
-      "hint": "Above {urea} mmol/L",
+      "hint": "Above 7 mmol/L",
       "default": "no",
       "options": [
         {
@@ -81,36 +44,13 @@
           "label": "Yes",
           "points": 1
         }
-      ],
-      "measure": {
-        "fields": [
-          {
-            "id": "ureaValue",
-            "label": "Urea",
-            "unit": "mmol/L",
-            "min": 0.5,
-            "max": 100
-          }
-        ],
-        "rules": [
-          {
-            "option": "yes",
-            "any": [
-              {
-                "field": "ureaValue",
-                "op": ">",
-                "param": "urea"
-              }
-            ]
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "rr",
       "type": "choice",
       "label": "Respiratory rate",
-      "hint": "{rr} a minute or more",
+      "hint": "30 a minute or more",
       "default": "no",
       "options": [
         {
@@ -123,37 +63,13 @@
           "label": "Yes",
           "points": 1
         }
-      ],
-      "measure": {
-        "fields": [
-          {
-            "id": "rrValue",
-            "label": "Respiratory rate",
-            "unit": "a minute",
-            "min": 4,
-            "max": 80,
-            "integer": true
-          }
-        ],
-        "rules": [
-          {
-            "option": "yes",
-            "any": [
-              {
-                "field": "rrValue",
-                "op": ">=",
-                "param": "rr"
-              }
-            ]
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "bp",
       "type": "choice",
       "label": "Blood pressure",
-      "hint": "Systolic below {sbp}, or diastolic {dbp} or less",
+      "hint": "Systolic below 90, or diastolic 60 or less",
       "default": "no",
       "options": [
         {
@@ -166,50 +82,13 @@
           "label": "Yes",
           "points": 1
         }
-      ],
-      "measure": {
-        "fields": [
-          {
-            "id": "sbpValue",
-            "label": "Systolic",
-            "unit": "mmHg",
-            "min": 30,
-            "max": 300,
-            "integer": true
-          },
-          {
-            "id": "dbpValue",
-            "label": "Diastolic",
-            "unit": "mmHg",
-            "min": 10,
-            "max": 200,
-            "integer": true
-          }
-        ],
-        "rules": [
-          {
-            "option": "yes",
-            "any": [
-              {
-                "field": "sbpValue",
-                "op": "<",
-                "param": "sbp"
-              },
-              {
-                "field": "dbpValue",
-                "op": "<=",
-                "param": "dbp"
-              }
-            ]
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "age",
       "type": "choice",
       "label": "Age",
-      "hint": "{age} or over",
+      "hint": "65 or over",
       "default": "no",
       "options": [
         {
@@ -222,30 +101,7 @@
           "label": "Yes",
           "points": 1
         }
-      ],
-      "measure": {
-        "fields": [
-          {
-            "id": "ageYears",
-            "label": "Age in years",
-            "min": 18,
-            "max": 120,
-            "integer": true
-          }
-        ],
-        "rules": [
-          {
-            "option": "yes",
-            "any": [
-              {
-                "field": "ageYears",
-                "op": ">=",
-                "param": "age"
-              }
-            ]
-          }
-        ]
-      }
+      ]
     }
   ],
   "bands": [

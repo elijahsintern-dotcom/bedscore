@@ -258,7 +258,7 @@
     }
   ],
   "actionSource": "AHA/ACC perioperative guideline 2024",
-  "also": [
+  "more": [
     "ESC 2022 asks instead whether the patient can climb 2 flights of stairs."
   ],
   "sources": [
@@ -274,5 +274,7 @@
       "label": "ESC non-cardiac surgery guideline, 2022 (stairs)",
       "url": "https://doi.org/10.1093/eurheartj/ehac270"
     }
-  ]
+  ],
+  "none": "Can do all of these",
+  "prompt": "Tap what the patient can’t do"
 }

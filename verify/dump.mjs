@@ -1,6 +1,6 @@
 // Prints every compared case as the app's engine answers it: one JSON array per line, [name, args, answer].
 import { readFileSync } from 'node:fs';
-import { compute, defaultParams } from '../engine.js';
+import { compute } from '../engine.js';
 
 const load = (id) => JSON.parse(readFileSync(new URL(`../calculators/${id}.json`, import.meta.url)));
 const lines = [];
@@ -9,25 +9,22 @@ const flush = () => { if (lines.length) process.stdout.write(`${lines.splice(0).
 const range = (a, b, step = 1) => Array.from({ length: Math.floor((b - a) / step + 1e-9) + 1 }, (_, i) => Number((a + i * step).toFixed(4)));
 const each = (lists, fn, got = []) => (lists.length ? lists[0].forEach((v) => each(lists.slice(1), fn, [...got, v])) : fn(...got));
 const YN = [false, true], yn = (b) => (b ? 'yes' : 'no');
-const run = (c, a, edited = []) => {
-  const r = compute(c, a, defaultParams(c), edited);
+const run = (c, a) => {
+  const r = compute(c, a);
   if (!r.complete) throw new Error(`${c.id} incomplete: ${JSON.stringify(a)}`);
   return r;
 };
 
-const curb = load('curb-65'), all = Object.keys(curb.params);
+// The app takes yes or no here, so the rebuild gets the numbers on each side of the cut-off printed on the label.
+const curb = load('curb-65');
 const curbOut = (r) => [r.total, r.band.label, r.band.risk];
-each([YN, YN, YN, YN, YN], (c, u, r, b, a) => put('curb65', [c, u ? 8 : 5, r ? 32 : 16, b ? 80 : 120, 80, a ? 70 : 40],
+each([YN, YN, YN, [[89, 61, true], [90, 60, true], [90, 61, false], [89, 60, true]], YN], (c, u, r, [s, d, b], a) => put('curb65', [c, u ? 7.1 : 7, r ? 30 : 29, s, d, a ? 65 : 64],
   curbOut(run(curb, { confusion: yn(c), urea: yn(u), rr: yn(r), bp: yn(b), age: yn(a) }))));
-each([YN, [6.9, 7, 7.1, 20], [12, 29, 30, 31], [80, 89, 90, 91, 140], [50, 59, 60, 61, 80], [18, 64, 65, 66, 90]], (c, u, r, s, d, a) => put('curb65', [c, u, r, s, d, a],
-  curbOut(run(curb, { confusion: yn(c), ureaValue: u, rrValue: r, sbpValue: s, dbpValue: d, ageYears: a }, all))));
 
 const cha = load('cha2ds2-va');
 const chaOut = (r) => [r.total, r.band.action];
-each([YN, YN, [[50, 'a0'], [70, 'a1'], [80, 'a2']], YN, YN, YN], (h, t, a, d, s, v) => put('cha2ds2va', [h, t, a[0], d, s, v],
+each([YN, YN, [[64, 'a0'], [65, 'a1'], [74, 'a1'], [75, 'a2']], YN, YN, YN], (h, t, a, d, s, v) => put('cha2ds2va', [h, t, a[0], d, s, v],
   chaOut(run(cha, { hf: yn(h), htn: yn(t), age: a[1], dm: yn(d), stroke: yn(s), vasc: yn(v) }))));
-each([YN, YN, range(18, 120), YN, YN, YN], (h, t, a, d, s, v) => put('cha2ds2va', [h, t, a, d, s, v],
-  chaOut(run(cha, { hf: yn(h), htn: yn(t), ageYears: a, dm: yn(d), stroke: yn(s), vasc: yn(v) }, ['age1']))));
 
 const qtc = load('qtc');
 each([range(20, 250), range(200, 800), ['m', 'f']], (hr, qt, sex) => {

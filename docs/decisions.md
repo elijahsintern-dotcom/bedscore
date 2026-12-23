@@ -48,3 +48,8 @@ After trying the first version (2026-12-22 SGT):
 29. The home screen shows a simple figure in a bed holding up a score.
 30. Clearance and catheter cut-offs use the exact number, not the rounded one shown, so rounding can't move a patient into the wrong dose band (found by the audit).
 31. Left out on purpose: SG-FRS-2023, because its exact tables could not be found (use the official calculator), and an infusion dose converter, because dilutions differ between hospitals.
+32. In-app editing of cut-offs is removed (replaces 10, 16 and the second half of 3). Only three calculators had it, and changes to a calculator go through the release check instead.
+33. The app opens from its saved copy and updates in the background. The owner accepts that a correction shows one opening late.
+34. "What to do" shows the action and anything unsafe to miss. Comparisons between guidelines and background are folded under More detail.
+35. The personal note sits just under the result.
+36. No result shows until something is answered. One button answers everything at the healthier default.

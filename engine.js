@@ -53,22 +53,6 @@ export function evaluate(expr, vars) {
   return value;
 }
 
-const OPS = { '<': (a, b) => a < b, '<=': (a, b) => a <= b, '>': (a, b) => a > b, '>=': (a, b) => a >= b };
-
-export const defaultParams = (calc) =>
-  Object.fromEntries(Object.entries(calc.params ?? {}).map(([k, p]) => [k, p.value]));
-
-/** The parameters whose value the owner changed. */
-export const editedParams = (calc, edits = {}) =>
-  Object.keys(calc.params ?? {}).filter((k) => k in edits && edits[k] !== calc.params[k].value);
-
-/** Fill {param} placeholders in a label. */
-export const fill = (text, params) => text.replace(/\{(\w+)\}/g, (_, k) => params[k]);
-
-/** An item needs real numbers once one of its cut-offs is edited, so both versions stay exact. */
-export const isMeasured = (item, edited) =>
-  !!item.measure && item.measure.rules.some((r) => r.any.some((c) => edited.includes(c.param)));
-
 export const unitOf = (field, unitName) => field.units?.find((u) => u.name === unitName) ?? field.units?.[0];
 
 /** Read a typed number in its chosen unit. Returns the value in the calculator's own unit. */
@@ -107,10 +91,9 @@ const bandFor = (bands, value) => {
 /**
  * Work out a calculator.
  * answers: { [itemId]: optionId | typed number, ['unit:'+id]: unit name }
- * params:  cut-offs to use; edited: ids of edited cut-offs (decides which items are measured)
  */
-export function compute(calc, answers, params = defaultParams(calc), edited = []) {
-  const vars = { ...params };
+export function compute(calc, answers) {
+  const vars = {};
   const missing = [], invalid = [], unusual = [], chosen = [];
   let total = 0, atDefault = 0;
 
@@ -124,24 +107,18 @@ export function compute(calc, answers, params = defaultParams(calc), edited = []
       if (field.steps) total += field.steps.findLast(([from]) => r.value >= from)[1];
       if (field.addsItself) total += r.value;
     }
-    return r.state === 'ok';
   };
 
   for (const item of calc.inputs) {
     if (item.type === 'number') { number(item); continue; }
-    let optionId = answers[item.id] ?? item.default;
-    if (isMeasured(item, edited)) {
-      const allRead = item.measure.fields.map(number).every(Boolean);
-      if (!allRead) continue;
-      const rule = item.measure.rules.find((r) => r.any.some((c) => OPS[c.op](vars[c.field], params[c.param])));
-      optionId = rule ? rule.option : item.default;
-    } else if (optionId === undefined) { missing.push(item.label); continue; }
-    else if (answers[item.id] === undefined) atDefault++;
+    const optionId = answers[item.id] ?? item.default;
+    if (optionId === undefined) { missing.push(item.label); continue; }
+    if (answers[item.id] === undefined) atDefault++;
     const option = item.options.find((o) => o.id === optionId);
     if (!option) throw new Error(`${calc.id}: ${item.id} has no option ${optionId}`);
     Object.assign(vars, option.vars);
     total += option.points ?? 0;
-    if (option.points) chosen.push(item.options.length > 2 ? `${item.label} ${fill(option.label, params)}` : item.label);
+    if (option.points) chosen.push(item.options.length > 2 ? `${item.label} ${option.label}` : item.label);
   }
 
   for (const d of calc.derived ?? []) if (ready(d.expr, vars)) vars[d.id] = evaluate(d.expr, vars);

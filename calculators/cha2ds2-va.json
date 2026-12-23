@@ -7,22 +7,6 @@
   "checked": "2026-12-22",
   "use": "Atrial fibrillation without a mechanical heart valve or moderate to severe mitral stenosis: those need warfarin whatever the score. ESC 2024 also recommends anticoagulation whatever the score in hypertrophic cardiomyopathy or cardiac amyloidosis.",
   "maxTotal": 8,
-  "params": {
-    "age1": {
-      "label": "Age for 1 point, at or above",
-      "value": 65,
-      "unit": "years",
-      "min": 18,
-      "max": 120
-    },
-    "age2": {
-      "label": "Age for 2 points, at or above",
-      "value": 75,
-      "unit": "years",
-      "min": 18,
-      "max": 120
-    }
-  },
   "inputs": [
     {
       "id": "hf",
@@ -71,53 +55,20 @@
       "options": [
         {
           "id": "a0",
-          "label": "Under {age1}",
+          "label": "Under 65",
           "points": 0
         },
         {
           "id": "a1",
-          "label": "{age1} to under {age2}",
+          "label": "65 to under 75",
           "points": 1
         },
         {
           "id": "a2",
-          "label": "{age2} or over",
+          "label": "75 or over",
           "points": 2
         }
-      ],
-      "measure": {
-        "fields": [
-          {
-            "id": "ageYears",
-            "label": "Age in years",
-            "min": 18,
-            "max": 120,
-            "integer": true
-          }
-        ],
-        "rules": [
-          {
-            "option": "a2",
-            "any": [
-              {
-                "field": "ageYears",
-                "op": ">=",
-                "param": "age2"
-              }
-            ]
-          },
-          {
-            "option": "a1",
-            "any": [
-              {
-                "field": "ageYears",
-                "op": ">=",
-                "param": "age1"
-              }
-            ]
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "dm",
@@ -211,7 +162,7 @@
     }
   ],
   "actionSource": "Singapore ACE Clinical Guidance, updated 28 November 2023",
-  "also": [
+  "more": [
     "ESC 2024 uses the same thresholds: anticoagulation is recommended at 2 or more and should be considered at 1.",
     "The Singapore guidance counts prior MI but not angina, and also counts hypertrophic cardiomyopathy as heart failure.",
     "ACC/AHA 2023 uses CHA₂DS₂-VASc. It adds 1 point for female sex, with thresholds of 2 for men and 3 for women."
@@ -230,10 +181,5 @@
       "url": "https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2024/09/17/04/05/2024-ESC-guidelines-for-AF-esc-2024"
     }
   ],
-  "ordered": [
-    [
-      "age1",
-      "age2"
-    ]
-  ]
+  "none": "All no, under 65"
 }

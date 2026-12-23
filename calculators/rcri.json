@@ -130,7 +130,7 @@
       "tone": "good",
       "label": "Lowest risk group",
       "risk": "3.9% have MI, cardiac arrest or death within 30 days",
-      "action": "Routine stress testing isn’t recommended. This score alone doesn’t clear a patient: check for heart failure, a significant murmur, new symptoms and arrhythmia, and use the troponin and BNP advice below."
+      "action": "Routine stress testing isn’t recommended. This score alone doesn’t clear a patient: check for heart failure, a significant murmur, new symptoms and arrhythmia, and use the troponin advice below. BNP is under More detail."
     },
     {
       "from": 1,
@@ -159,7 +159,9 @@
   ],
   "actionSource": "AHA/ACC perioperative guideline 2024. Risks from the Canadian guideline 2017, which pooled later studies",
   "also": [
-    "ESC 2022, before intermediate or high-risk surgery in anyone aged 65 or over or with heart disease or its risk factors: ECG, and high-sensitivity troponin before surgery and at 24 and 48 hours after.",
+    "ESC 2022, before intermediate or high-risk surgery in anyone aged 65 or over or with heart disease or its risk factors: ECG, and high-sensitivity troponin before surgery and at 24 and 48 hours after."
+  ],
+  "more": [
     "AHA/ACC 2024: before elevated-risk surgery, BNP or NT-proBNP is reasonable in known cardiovascular disease, age 65 or over, or age 45 or over with symptoms.",
     "The Canadian 2017 guideline acts earlier. For surgery needing at least one night in hospital, it measures BNP or NT-proBNP before surgery at age 65 or over, at 45 to 64 with significant cardiovascular disease, or with 1 point or more. If NT-proBNP is 300 ng/L or more, BNP is 92 ng/L or more, or neither was done in these patients, check troponin daily for 48 to 72 hours after.",
     "The original 1999 paper gave lower risks: 0.4%, 0.9%, 6.6% and 11.0% for 0, 1, 2 and 3 or more points. It counted MI, pulmonary oedema, cardiac arrest and complete heart block."

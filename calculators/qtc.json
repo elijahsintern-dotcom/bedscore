@@ -7,22 +7,6 @@
   "checked": "2026-12-22",
   "unit": "ms",
   "use": "Adults. In atrial fibrillation or any very irregular rhythm, a single-beat QTc is unreliable: see the last step of How to measure the QT. A wide QRS (over 120 ms) makes the QT read long.",
-  "params": {
-    "limitMale": {
-      "label": "Men, prolonged at or above",
-      "value": 450,
-      "unit": "ms",
-      "min": 400,
-      "max": 550
-    },
-    "limitFemale": {
-      "label": "Women, prolonged at or above",
-      "value": 460,
-      "unit": "ms",
-      "min": 400,
-      "max": 550
-    }
-  },
   "inputs": [
     {
       "id": "hr",
@@ -120,7 +104,7 @@
     {
       "label": "Prolonged",
       "tone": "bad",
-      "fromExpr": "male * limitMale + (1 - male) * limitFemale",
+      "fromExpr": "male * 450 + (1 - male) * 460",
       "action": "Repeat the measurement by hand and compare the formulas. Look for a cause: drugs, low potassium, magnesium or calcium, and a slow heart rate. Avoid adding another drug that prolongs the QT."
     },
     {
@@ -132,13 +116,13 @@
     {
       "label": "Not prolonged",
       "tone": "good",
-      "belowExpr": "male * limitMale + (1 - male) * limitFemale"
+      "belowExpr": "male * 450 + (1 - male) * 460"
     }
   ],
   "chart": {
     "min": 340,
     "max": 560,
-    "limitExpr": "male * limitMale + (1 - male) * limitFemale",
+    "limitExpr": "male * 450 + (1 - male) * 460",
     "limitLabel": "Line marks {limit} ms, where prolonged starts"
   },
   "warnings": [

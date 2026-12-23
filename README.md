@@ -10,9 +10,9 @@ There is nothing to build. `npm start`, then open http://localhost:8080.
 
 ## How it fits together
 
-- `calculators/*.json` holds each calculator as data: inputs, points, cut-offs, formulas, risk, actions and sources.
-- `engine.js` does the maths. `app.js` draws the screens. `store.js` keeps notes, edits and favourites on the device.
-- `sw.js` makes it work offline. It always tries for a fresh copy first, so corrections arrive quickly.
+- `calculators/*.json` holds each calculator as data: inputs, points, cut-offs, formulas, risk, actions and sources. Under "What to do", `action` and `also` always show, and `more` is folded. Anything unsafe to miss goes in the first two.
+- `engine.js` does the maths. `app.js` draws the screens. `store.js` keeps notes and favourites on the device.
+- `sw.js` makes it work offline. It opens from the saved copy at once and fetches a fresh one in the background, so a correction shows from the next opening.
 - `CONTEXT.md` defines the words we use, and `docs/decisions.md` records why it works this way.
 
 ## Add or change a calculator

@@ -32,10 +32,6 @@ _Avoid_: Formula option, edition
 What the Calculator's source paper, or else a named and dated guideline, says to do at a given Result. Shown beside the Result with its source.
 _Avoid_: Advice, recommendation, management
 
-**Local Edit**:
-A change the owner makes to a Calculator in the app. It stays on that device, is marked as edited, and can be undone to restore the published original.
-_Avoid_: Customisation, fork
-
 **Default Answer**:
 The answer an input starts with, always the healthier option (for example, eGFR above 30: yes).
 _Avoid_: Blank, unanswered

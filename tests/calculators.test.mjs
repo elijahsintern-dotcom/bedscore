@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { compute, defaultParams, evaluate, isStale, summarise } from '../engine.js';
+import { compute, evaluate, isStale, summarise } from '../engine.js';
 
 const read = (id) => JSON.parse(readFileSync(new URL(`../calculators/${id}.json`, import.meta.url)));
 const ids = read('index');
 const curb = read('curb-65'), qtc = read('qtc'), egfr = read('egfr'), cha = read('cha2ds2-va');
-const run = (c, a, edits = {}) => compute(c, a, { ...defaultParams(c), ...edits }, Object.keys(edits));
+const run = compute;
 
 test('every calculator file is complete', () => {
   for (const id of ids) {
@@ -15,6 +15,7 @@ test('every calculator file is complete', () => {
     for (const key of ['name', 'subtitle', 'use', 'checked']) assert.ok(c[key], `${id}: ${key}`);
     assert.ok(c.sources.every((s) => s.url.startsWith('https://')), `${id}: sources`);
     assert.ok(c.actionSource || !(c.bands ?? c.outputBands ?? []).some((x) => x.action), `${id}: advice needs a source`);
+    assert.doesNotMatch(JSON.stringify(c), /\{(?!limit\})\w+\}/, `${id}: unfilled placeholder`);
     if (c.bands) {
       const most = c.inputs.reduce((sum, i) => sum + Math.max(...(i.steps?.map(([, p]) => p) ?? i.options?.map((o) => o.points) ?? [0])), 0);
       if (c.maxTotal) assert.equal(Number(most.toFixed(2)), c.maxTotal, id);
@@ -72,15 +73,6 @@ test('QTc flags very long, short and impossible values', () => {
   assert.match(mixed.advice.action, /Get senior help/);
   assert.match(run(qtc, { hr: '60', qt: '470', sex: 'f' }).advice.action, /low potassium/);
   assert.match(run(qtc, { hr: '120', qt: '500', sex: 'f' }).warnings.join(), /Recheck both numbers/);
-});
-
-test('an edited cut-off uses real numbers and leaves the published result alone', () => {
-  const a = { urea: 'yes', confusion: 'yes' };
-  assert.deepEqual(run(curb, a, { age: 70 }).missing, ['Age in years']);
-  const withAge = { ...a, ageYears: '68' };
-  assert.equal(run(curb, withAge, { age: 70 }).total, 2);
-  assert.equal(compute(curb, withAge, defaultParams(curb), ['age']).total, 3);
-  assert.equal(run(qtc, { hr: '60', qt: '450', sex: 'm' }, { limitMale: 450.5 }).outputs[0].band.label, 'Not prolonged');
 });
 
 test('items left at default are counted and copied', () => {
@@ -142,6 +134,13 @@ test('rounding never carries a patient over a cut-off', () => {
   assert.equal(rhc({ pas: '31', pad: '15' }).mpap, 'Raised');
   assert.match(rhc({ pas: '10', pad: '20', rap: '5' }).papi, /Can’t be right/);
   assert.equal(rhc({ co: '5', pas: '25', pad: '13', pawp: '25' }).pvr, 'Can’t be right, check the wedge');
+});
+
+test('unsafe-to-miss advice is never folded away', () => {
+  const shown = (id) => (read(id).also ?? []).join(' ');
+  assert.match(shown('crcl'), /mechanical heart valve.*ketoconazole.*stroke prevention in AF only/);
+  assert.match(shown('qtc'), /risen 60 ms/);
+  assert.match(shown('grace'), /shock.*ST elevation MI/);
 });
 
 test('a check goes stale after a year', () => {
