@@ -113,8 +113,8 @@
     }
   ],
   "actionSource": "Singapore: ACE CKD guidance 2022, and the Healthier SG CKD care protocol",
-  "more": [
-    "In CKD, other reasons to refer to a kidney specialist include a sustained eGFR fall of more than 5 a year, a fall of 25% or more from baseline, urine ACR persistently above 30 mg/mmol, persistent microscopic haematuria, or any visible haematuria. Visible haematuria may also need urology assessment."
+  "also": [
+    "In CKD at any eGFR, also consider referral to a kidney specialist for a sustained fall of more than 5 a year, a fall of 25% or more from baseline (rule out acute kidney injury first), urine ACR persistently above 30 mg/mmol, persistent microscopic haematuria, or any visible haematuria. Visible haematuria may also need urology assessment."
   ],
   "chart": {
     "min": 0,

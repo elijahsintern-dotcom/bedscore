@@ -152,7 +152,7 @@
           2.5,
           4
         ],
-        "caption": "Normal 2.5 to 4.0. Below 2.2 fits cardiogenic shock"
+        "caption": "Normal 2.5 to 4.0. Below 2.2 fits cardiogenic shock if the patient is also poorly perfused"
       }
     },
     {
@@ -169,18 +169,25 @@
           "label": "Low, 0.6 or less"
         },
         {
+          "above": 0.6,
+          "below": 1,
+          "tone": "mid",
+          "label": "Below the usual 1.0 at rest"
+        },
+        {
+          "from": 1,
           "tone": "good",
-          "label": "Above 0.6",
-          "above": 0.6
+          "label": "Usual or above"
         }
       ],
       "chart": {
         "min": 0,
         "max": 1.5,
         "marks": [
-          0.6
+          0.6,
+          1
         ],
-        "caption": "0.6 or less fits cardiogenic shock"
+        "caption": "About 1.0 is usual at rest in an average-sized adult. 0.6 or less fits cardiogenic shock if the patient is also poorly perfused"
       }
     },
     {
@@ -464,6 +471,10 @@
     {
       "label": "Body surface area formulas (Du Bois)",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4914842"
+    },
+    {
+      "label": "Cardiac power output, MDCalc (usual value at rest)",
+      "url": "https://www.mdcalc.com/calc/10494/cardiac-power-output-cpo"
     }
   ],
   "exactBands": true

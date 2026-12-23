@@ -158,9 +158,11 @@
     }
   ],
   "actionSource": "Reddy et al., Circulation 2018 (original paper)",
+  "also": [
+    "Two in three patients in the original study had HFpEF, so the true chance is lower in patients who are less likely to have it to begin with."
+  ],
   "more": [
-    "The original paper treats 0 and 1 together, as low enough to rule HFpEF out.",
-    "Two in three patients in the study had HFpEF, so the true chance is lower in patients who are less likely to have it to begin with."
+    "The original paper treats 0 and 1 together, as low enough to rule HFpEF out."
   ],
   "sources": [
     {
@@ -175,5 +177,6 @@
       "label": "Jansen et al., J Am Heart Assoc 2020 (high scores in other pulmonary hypertension)",
       "url": "https://doi.org/10.1161/JAHA.119.015992"
     }
-  ]
+  ],
+  "none": "None apply, 60 or under"
 }

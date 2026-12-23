@@ -102,13 +102,13 @@
       "above": 50,
       "label": "Above 50",
       "tone": "good",
-      "action": "For AF, no dose change for kidney function alone.\nRivaroxaban is 20 mg daily with food.\nEdoxaban is 60 mg daily, or 30 mg if 60 kg or less, or on ciclosporin, dronedarone, erythromycin, ketoconazole or quinidine.\nDabigatran is 150 mg twice daily, or 110 mg twice daily if aged 80 or over, on verapamil or at high bleeding risk.\nApixaban is 5 mg twice daily, or 2.5 mg twice daily with 2 or more of: age 80 or over, 60 kg or less, creatinine 133 µmol/L or more."
+      "action": "For AF, no dose change for kidney function alone.\nRivaroxaban is 20 mg daily with food.\nEdoxaban is 60 mg daily, or 30 mg if 60 kg or less, or on ciclosporin, dronedarone, erythromycin, ketoconazole or quinidine. It may work less well when clearance is high, so consider another anticoagulant. The US label says not to use it above 95.\nDabigatran is 150 mg twice daily, or 110 mg twice daily if aged 80 or over, on verapamil or at high bleeding risk.\nApixaban is 5 mg twice daily, or 2.5 mg twice daily with 2 or more of: age 80 or over, 60 kg or less, creatinine 133 µmol/L or more."
     }
   ],
   "actionSource": "Singapore ACE Clinical Guidance on AF, updated 28 November 2023, and the Singapore DOAC leaflets",
   "also": [
-    "Don’t use a DOAC with a mechanical heart valve, moderate to severe mitral stenosis or severe liver disease (Child-Pugh C). Don’t use rivaroxaban in Child-Pugh B either. Warfarin is preferred in antiphospholipid syndrome.",
-    "Don’t give dabigatran with ketoconazole, itraconazole, ciclosporin or dronedarone. The other DOACs interact too. Ask a pharmacist before giving any DOAC with an azole antifungal, a macrolide, an HIV drug, rifampicin, phenytoin, carbamazepine, phenobarbitone, valproate or St John’s wort.",
+    "Don’t use a DOAC with a mechanical heart valve, moderate to severe mitral stenosis, severe liver disease (Child-Pugh C) or liver disease with abnormal clotting, or in pregnancy or breast-feeding. Don’t use rivaroxaban in Child-Pugh B either. Warfarin is preferred in antiphospholipid syndrome.",
+    "Don’t give dabigatran with ketoconazole, itraconazole, ciclosporin or dronedarone. The other DOACs interact too. Ask a pharmacist before giving any DOAC with an azole antifungal, a macrolide, an HIV drug, ciclosporin, amiodarone, dronedarone, rifampicin, phenytoin, carbamazepine, phenobarbitone, valproate or St John’s wort.",
     "These doses are for stroke prevention in AF only. For any other drug or reason, follow its own leaflet."
   ],
   "more": [
@@ -153,6 +153,14 @@
     {
       "label": "NHS England North consensus on creatinine clearance for DOACs (actual weight)",
       "url": "https://england.nhs.uk/north/wp-content/uploads/sites/5/2019/01/consensus-statement-on-CrCl-calculation-for-DOACs-final.pdf"
+    },
+    {
+      "label": "UK edoxaban leaflet (high clearance)",
+      "url": "https://www.medicines.org.uk/emc/product/6905/smpc"
+    },
+    {
+      "label": "US edoxaban label (not above 95 mL/min)",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e77d3400-56ad-11e3-949a-0800200c9a66"
     }
   ],
   "derived": [

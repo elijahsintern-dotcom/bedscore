@@ -130,7 +130,7 @@
       "tone": "good",
       "label": "Lowest risk group",
       "risk": "3.9% have MI, cardiac arrest or death within 30 days",
-      "action": "Routine stress testing isn’t recommended. This score alone doesn’t clear a patient: check for heart failure, a significant murmur, new symptoms and arrhythmia, and use the troponin advice below. BNP is under More detail."
+      "action": "Routine stress testing isn’t recommended. This score alone doesn’t clear a patient: check for heart failure, a significant murmur, new symptoms and arrhythmia, and use the troponin and BNP advice below."
     },
     {
       "from": 1,
@@ -138,7 +138,7 @@
       "tone": "mid",
       "label": "Some risk",
       "risk": "6.0% have MI, cardiac arrest or death within 30 days",
-      "action": "Below the usual cut-off for elevated risk, which is more than 1 point. Weigh the type of surgery and how fit the patient is."
+      "action": "Below the usual AHA/ACC cut-off for elevated risk, which is more than 1 point. Weigh the type of surgery and how fit the patient is. The Canadian guideline acts from 1 point if the patient will stay overnight: BNP or NT-proBNP before surgery, and daily troponin for 48 to 72 hours after if it’s raised or wasn’t done."
     },
     {
       "from": 2,
@@ -146,7 +146,7 @@
       "tone": "bad",
       "label": "Elevated risk",
       "risk": "10.1% have MI, cardiac arrest or death within 30 days",
-      "action": "If the surgery is also elevated-risk, assess fitness with a structured tool such as DASI. Test further only if the result would change what you do."
+      "action": "If the surgery is also elevated-risk, assess fitness with a structured tool such as DASI. Test further only if the result would change what you do. The Canadian guideline also advises, if the patient will stay overnight: BNP or NT-proBNP before surgery, and daily troponin for 48 to 72 hours after if it’s raised or wasn’t done."
     },
     {
       "from": 3,
@@ -154,15 +154,15 @@
       "tone": "bad",
       "label": "Elevated risk",
       "risk": "15.0% have MI, cardiac arrest or death within 30 days",
-      "action": "If the surgery is also elevated-risk, assess fitness with a structured tool such as DASI. Test further only if the result would change what you do."
+      "action": "If the surgery is also elevated-risk, assess fitness with a structured tool such as DASI. Test further only if the result would change what you do. The Canadian guideline also advises, if the patient will stay overnight: BNP or NT-proBNP before surgery, and daily troponin for 48 to 72 hours after if it’s raised or wasn’t done."
     }
   ],
   "actionSource": "AHA/ACC perioperative guideline 2024. Risks from the Canadian guideline 2017, which pooled later studies",
   "also": [
-    "ESC 2022, before intermediate or high-risk surgery in anyone aged 65 or over or with heart disease or its risk factors: ECG, and high-sensitivity troponin before surgery and at 24 and 48 hours after."
+    "ESC 2022, before intermediate or high-risk surgery in anyone aged 65 or over, or with heart disease, its risk factors or symptoms that suggest it: ECG, and high-sensitivity troponin before surgery and at 24 and 48 hours after.",
+    "AHA/ACC 2024: before elevated-risk surgery, BNP or NT-proBNP is reasonable in known cardiovascular disease, age 65 or over, or age 45 or over with symptoms."
   ],
   "more": [
-    "AHA/ACC 2024: before elevated-risk surgery, BNP or NT-proBNP is reasonable in known cardiovascular disease, age 65 or over, or age 45 or over with symptoms.",
     "The Canadian 2017 guideline acts earlier. For surgery needing at least one night in hospital, it measures BNP or NT-proBNP before surgery at age 65 or over, at 45 to 64 with significant cardiovascular disease, or with 1 point or more. If NT-proBNP is 300 ng/L or more, BNP is 92 ng/L or more, or neither was done in these patients, check troponin daily for 48 to 72 hours after.",
     "The original 1999 paper gave lower risks: 0.4%, 0.9%, 6.6% and 11.0% for 0, 1, 2 and 3 or more points. It counted MI, pulmonary oedema, cardiac arrest and complete heart block."
   ],
