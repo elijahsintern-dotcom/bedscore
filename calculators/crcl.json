@@ -5,7 +5,7 @@
   "keywords": "crcl cockcroft gault renal kidney doac dose apixaban rivaroxaban dabigatran edoxaban enoxaparin digoxin",
   "approved": null,
   "checked": "2026-12-22",
-  "use": "Adults with steady creatinine. Use it for drug doses, not to stage kidney disease. It’s unreliable when creatinine is changing quickly, as in acute kidney injury.",
+  "use": "Adults with steady creatinine. Use it for drug doses, not to stage kidney disease.",
   "unit": "mL/min",
   "inputs": [
     {
@@ -107,6 +107,7 @@
   ],
   "actionSource": "Singapore ACE Clinical Guidance on AF, updated 28 November 2023, and the Singapore DOAC leaflets",
   "also": [
+    "Creatinine clearance is unreliable when creatinine is changing quickly, as in acute kidney injury.",
     "Don’t use a DOAC with a mechanical heart valve, moderate to severe mitral stenosis, severe liver disease (Child-Pugh C) or liver disease with abnormal clotting, or in pregnancy or breast-feeding. Don’t use rivaroxaban in Child-Pugh B either. Warfarin is preferred in antiphospholipid syndrome.",
     "Don’t give dabigatran with ketoconazole, itraconazole, ciclosporin or dronedarone. The other DOACs interact too. Ask a pharmacist before giving any DOAC with an azole antifungal, a macrolide, an HIV drug, ciclosporin, amiodarone, dronedarone, rifampicin, phenytoin, carbamazepine, phenobarbitone, valproate or St John’s wort.",
     "These doses are for stroke prevention in AF only. For any other drug or reason, follow its own leaflet."

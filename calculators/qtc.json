@@ -6,7 +6,7 @@
   "approved": null,
   "checked": "2026-12-22",
   "unit": "ms",
-  "use": "Adults. In atrial fibrillation or any very irregular rhythm, a single-beat QTc is unreliable: see the last step of How to measure the QT. A wide QRS (over 120 ms) makes the QT read long.",
+  "use": "Adults.",
   "inputs": [
     {
       "id": "hr",
@@ -173,7 +173,8 @@
   "actionSource": "AHA/ACCF torsades statement 2010. Short QT advice from HRS/EHRA/APHRS 2013 and ESC 2022",
   "compareOutputs": true,
   "also": [
-    "If the QTc has risen 60 ms or more since a drug was started, act now even if it’s below 500 ms. Get senior help, stop or swap the drug, check for interactions and bradycardia, and correct potassium and magnesium. Keep the patient on a heart monitor with a defibrillator to hand, and don’t send them off the ward for tests unless essential. Compare with the ECG before the drug, using the same formula."
+    "If the QTc has risen 60 ms or more since a drug was started, act now even if it’s below 500 ms. Get senior help, stop or swap the drug, check for interactions and bradycardia, and correct potassium and magnesium. Keep the patient on a heart monitor with a defibrillator to hand, and don’t send them off the ward for tests unless essential. Compare with the ECG before the drug, using the same formula.",
+    "In atrial fibrillation or any very irregular rhythm, a single-beat QTc is unreliable: see the last step of How to measure the QT. A wide QRS (over 120 ms) makes the QT read long."
   ],
   "outputsTitle": "All formulas",
   "guide": {

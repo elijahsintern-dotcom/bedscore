@@ -5,7 +5,7 @@
   "keywords": "h2fpef hfpef diastolic heart failure breathless dyspnoea echo",
   "approved": null,
   "checked": "2026-12-22",
-  "use": "Adults with breathlessness on exertion that nothing else explains, an EF of 50% or more and no obvious fluid overload. The study left out significant valve disease, pulmonary arterial hypertension, constriction and cardiomyopathy.",
+  "use": "Adults with breathlessness on exertion that nothing else explains, an EF of 50% or more and no obvious fluid overload.",
   "maxTotal": 9,
   "inputs": [
     {
@@ -159,6 +159,7 @@
   ],
   "actionSource": "Reddy et al., Circulation 2018 (original paper)",
   "also": [
+    "Only for an EF of 50% or more with no obvious fluid overload. A low score doesn’t rule out other heart failure. The study left out significant valve disease, pulmonary arterial hypertension, constriction and cardiomyopathy.",
     "Two in three patients in the original study had HFpEF, so the true chance is lower in patients who are less likely to have it to begin with."
   ],
   "more": [

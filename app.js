@@ -120,7 +120,7 @@ function converted(f) {
 const numberField = (f) => {
   const unit = unitOf(f, answers[`unit:${f.id}`]);
   return `<div class="field"><label for="${f.id}">${esc(f.label)}</label><div class="entry"><input id="${f.id}" data-number="${f.id}" inputmode="${f.integer ? 'numeric' : 'decimal'}" autocomplete="off" value="${esc(answers[f.id] ?? '')}">${f.units
-    ? `<div class="seg dark" role="radiogroup" aria-label="${esc(f.label)} unit">${f.units.map((u) => `<button type="button" role="radio" data-unit="${f.id}" data-value="${esc(u.name)}" aria-checked="${u.name === unit.name}">${esc(u.name)}</button>`).join('')}</div>`
+    ? `<div class="seg" role="radiogroup" aria-label="${esc(f.label)} unit">${f.units.map((u) => `<button type="button" role="radio" data-unit="${f.id}" data-value="${esc(u.name)}" aria-checked="${u.name === unit.name}">${esc(u.name)}</button>`).join('')}</div>`
     : f.unit ? `<span class="soft">${esc(f.unit)}</span>` : ''}</div>${f.hint ? `<p class="soft">${esc(f.hint)}</p>` : ''}<p class="soft" id="as-${f.id}">${esc(converted(f))}</p><p class="err" id="err-${f.id}" hidden></p></div>`;
 };
 
@@ -132,7 +132,7 @@ function inputHtml(item) {
     const on = now === 'yes';
     return `<button type="button" class="row" role="switch" aria-checked="${on}" data-toggle="${item.id}"><span class="grow"><b>${esc(item.label)}</b><span class="soft">${esc(item.hint)}</span></span><span class="yn" aria-hidden="true">${on ? 'Yes' : 'No'}</span></button>`;
   }
-  return `<div class="field"><span class="label">${esc(item.label)}</span>${item.hint ? `<p class="soft gap">${esc(item.hint)}</p>` : ''}<div class="seg" role="radiogroup" aria-label="${esc(item.label)}">${item.options.map((o) => `<button type="button" role="radio" data-pick="${item.id}" data-value="${o.id}" aria-checked="${now === o.id}">${esc(o.label)}</button>`).join('')}</div></div>`;
+  return `<div class="field"><span class="label">${esc(item.label)}</span>${item.hint ? `<p class="soft gap">${esc(item.hint)}</p>` : ''}<div class="seg" role="radiogroup" aria-label="${esc(item.label)}">${item.options.map((o) => `<button type="button" role="radio" data-pick="${item.id}" data-value="${o.id}"${o.points ? ' class="scores"' : ''} aria-checked="${now === o.id}">${esc(o.label)}</button>`).join('')}</div></div>`;
 }
 
 const linked = (text) => esc(text).replace(/https:\/\/[^\s<]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
@@ -158,10 +158,9 @@ ${isStale(calc.checked) ? `<p class="notice">Last checked ${shortDate(calc.check
 <button type="button" class="primary" id="copy" data-do="copy">Copy summary</button>
 <button type="button" class="plain" data-do="reset">Clear answers</button>
 <section id="notes">${noteHtml(calc)}</section>
-<section class="card"><h2>Who it’s for</h2><p>${esc(calc.use)}</p></section>
+<details class="card"><summary>Who it’s for</summary><p>${esc(calc.use)}</p></details>
 ${calc.guide ? `<details class="card" id="guide"><summary>${esc(calc.guide.title)}</summary><ol>${calc.guide.steps.map((t) => `<li>${esc(t)}</li>`).join('')}</ol><p class="soft">${esc(calc.guide.source)}</p></details>` : ''}
-<details class="card"><summary>Sources</summary>${calc.sources.map((x) => `<p><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label)}</a></p>`).join('')}<p class="soft">Last checked ${shortDate(calc.checked)}</p></details>
-<button type="button" class="plain" data-do="hide">Remove from my list</button></main>`;
+<details class="card"><summary>Sources and more</summary>${calc.sources.map((x) => `<p><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label)}</a></p>`).join('')}<p class="soft">Last checked ${shortDate(calc.checked)}</p><button type="button" class="plain" data-do="hide">Remove from my list</button></details></main>`;
   refresh(calc);
 }
 
@@ -277,7 +276,11 @@ app.addEventListener('change', (e) => {
 function route() {
   answers = {}; editingNote = false; openNotes = new Set(); moreOpen = false; toastBox.textContent = '';
   const calc = current();
-  if (calc) calculator(calc);
+  if (calc) {
+    calculator(calc);
+    // Straight to the keypad when the first thing to enter is a number.
+    if (calc.inputs[0].type === 'number') document.getElementById(calc.inputs[0].id).focus({ preventScroll: true });
+  }
   else if (location.hash === '#preferences') settings();
   else home();
   scrollTo(0, 0);

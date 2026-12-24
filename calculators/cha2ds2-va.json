@@ -12,7 +12,7 @@
       "id": "hf",
       "type": "choice",
       "label": "Heart failure",
-      "hint": "At any ejection fraction, or ejection fraction 40% or less without symptoms",
+      "hint": "Symptomatic at any EF, or EF 40% or less without symptoms",
       "default": "no",
       "options": [
         {
@@ -31,7 +31,7 @@
       "id": "htn",
       "type": "choice",
       "label": "Hypertension",
-      "hint": "Above 140/90 at rest on two occasions, or on treatment",
+      "hint": "Above 140/90 at rest on 2 occasions, or on treatment",
       "default": "no",
       "options": [
         {
@@ -60,7 +60,7 @@
         },
         {
           "id": "a1",
-          "label": "65 to under 75",
+          "label": "65 to 74",
           "points": 1
         },
         {
@@ -112,7 +112,7 @@
       "id": "vasc",
       "type": "choice",
       "label": "Vascular disease",
-      "hint": "Coronary disease (MI, angina or revascularisation), peripheral artery disease or complex aortic plaque",
+      "hint": "Coronary disease (MI, angina, PCI, CABG or significant on imaging), peripheral artery disease or complex aortic plaque",
       "default": "no",
       "options": [
         {

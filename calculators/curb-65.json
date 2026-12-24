@@ -5,14 +5,14 @@
   "keywords": "cap community acquired pneumonia chest infection",
   "approved": null,
   "checked": "2026-12-22",
-  "use": "Adults with community-acquired pneumonia, at first hospital assessment. The study left out nursing home residents, immunocompromised patients and anyone in hospital in the previous 14 days.",
+  "use": "Adults with community-acquired pneumonia, at first hospital assessment.",
   "maxTotal": 5,
   "inputs": [
     {
       "id": "confusion",
       "type": "choice",
       "label": "Confusion",
-      "hint": "New disorientation in person, place or time, or AMT 8 or less",
+      "hint": "New disorientation, or AMT 8 or less",
       "default": "no",
       "options": [
         {
@@ -152,5 +152,8 @@
       "label": "Lim et al., Thorax 2003;58:377 (original paper)",
       "url": "https://doi.org/10.1136/thorax.58.5.377"
     }
+  ],
+  "also": [
+    "Don’t rely on this score in immunocompromised patients, nursing home residents or anyone in hospital in the previous 14 days: the study left them out."
   ]
 }

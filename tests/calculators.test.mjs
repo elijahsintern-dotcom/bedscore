@@ -78,7 +78,7 @@ test('QTc flags very long, short and impossible values', () => {
 test('items left at default are counted and copied', () => {
   const r = run(cha, { age: 'a1' });
   assert.equal(r.atDefault, 5);
-  assert.equal(summarise(cha, r, { age: 'a1' }), 'CHA₂DS₂-VA 1/8 (Age 65 to under 75). About 1.1 strokes per 100 patients a year. 5 items left at default.');
+  assert.equal(summarise(cha, r, { age: 'a1' }), 'CHA₂DS₂-VA 1/8 (Age 65 to 74). About 1.1 strokes per 100 patients a year. 5 items left at default.');
 });
 
 test('a QT in small boxes gives the same QTc as milliseconds', () => {

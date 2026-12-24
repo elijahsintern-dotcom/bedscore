@@ -57,3 +57,5 @@ After trying the first version (2026-12-22 SGT):
 38. Every point score opens at 0 with its result showing (replaces 36). DASI therefore starts at 0, with every activity at no (replaces the healthier default for DASI).
 39. QTc takes heart rate in beats a minute only. The QT can still be typed in small boxes (replaces part of 27).
 40. The home graphic and icon show the patient from the front, holding a score card (replaces 29).
+41. Hints under inputs are kept to a line or two, without dropping any criterion. A selected answer is red only when it scores points. Anything in "Who it's for" that is unsafe to miss is repeated under What to do.
+42. Calculators that start with a number open with the keypad ready.

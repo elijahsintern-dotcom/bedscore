@@ -50,7 +50,7 @@
       "id": "liver",
       "type": "choice",
       "label": "Abnormal liver function",
-      "hint": "Chronic liver disease such as cirrhosis, or bilirubin over 2 times normal with AST, ALT or ALP over 3 times normal",
+      "hint": "Chronic disease such as cirrhosis, or bilirubin over 2× with AST, ALT or ALP over 3× normal",
       "default": "no",
       "options": [
         {
@@ -88,7 +88,7 @@
       "id": "bleed",
       "type": "choice",
       "label": "Bleeding history or tendency",
-      "hint": "Any past significant bleeding, anaemia or a bleeding disorder",
+      "hint": "Past significant bleed, anaemia or bleeding disorder",
       "default": "no",
       "options": [
         {
@@ -107,7 +107,7 @@
       "id": "inr",
       "type": "choice",
       "label": "Unstable INR",
-      "hint": "In range less than 60% of the time. Answer no if not on warfarin",
+      "hint": "In range under 60% of the time. No if not on warfarin",
       "default": "no",
       "options": [
         {

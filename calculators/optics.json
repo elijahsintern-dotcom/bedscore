@@ -5,14 +5,14 @@
   "keywords": "pulmonary hypertension ph postcapillary group 2 hfpef left heart disease right heart catheter",
   "approved": null,
   "checked": "2026-12-22",
-  "use": "Adults with signs of pulmonary hypertension on echo and an unclear cause. The study left out EF below 50%, more than mild left-sided valve disease and scleroderma screening.",
+  "use": "Adults with signs of pulmonary hypertension on echo and an unclear cause.",
   "inputs": [
     {
       "id": "ecg",
       "type": "number",
       "label": "SV1 + RV6 on ECG",
       "unit": "mm",
-      "hint": "Depth of S in V1 plus height of R in V6. 1 small box is 1 mm at 10 mm/mV",
+      "hint": "Depth of S in V1 plus height of R in V6, in mm. 1 small box is 1 mm at 10 mm/mV",
       "usualMax": 80,
       "addsItself": true,
       "min": 0,
@@ -163,5 +163,8 @@
       "label": "Editorial on OPTICS, J Am Heart Assoc 2020",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7792237"
     }
+  ],
+  "also": [
+    "Don’t use this score if EF is below 50%, if there is more than mild left-sided valve disease, or for scleroderma screening: the study left these out."
   ]
 }

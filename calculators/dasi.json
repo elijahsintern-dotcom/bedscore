@@ -5,7 +5,7 @@
   "keywords": "duke activity status index mets functional capacity exercise tolerance pre-op preoperative",
   "approved": null,
   "checked": "2026-12-22",
-  "use": "Adults having non-cardiac surgery. Every answer starts at no, so ask about them all.",
+  "use": "Adults having non-cardiac surgery.",
   "maxTotal": 58.2,
   "listItems": false,
   "inputs": [
@@ -13,7 +13,7 @@
       "id": "care",
       "type": "choice",
       "label": "Take care of yourself",
-      "hint": "Eating, dressing, bathing or using the toilet",
+      "hint": "Eat, dress, bathe or use the toilet",
       "default": "no",
       "options": [
         {
@@ -127,7 +127,7 @@
       "id": "moderate",
       "type": "choice",
       "label": "Moderate work around the house",
-      "hint": "Vacuuming, sweeping floors or carrying in groceries",
+      "hint": "Vacuum, sweep floors or carry groceries",
       "default": "no",
       "options": [
         {
@@ -146,7 +146,7 @@
       "id": "heavy",
       "type": "choice",
       "label": "Heavy work around the house",
-      "hint": "Scrubbing floors, or lifting or moving heavy furniture",
+      "hint": "Scrub floors, or lift or move heavy furniture",
       "default": "no",
       "options": [
         {
@@ -165,7 +165,7 @@
       "id": "yard",
       "type": "choice",
       "label": "Garden work",
-      "hint": "Raking leaves, weeding or pushing a power mower",
+      "hint": "Rake leaves, weed or push a power mower",
       "default": "no",
       "options": [
         {
@@ -203,7 +203,7 @@
       "id": "recreation",
       "type": "choice",
       "label": "Moderate recreation",
-      "hint": "Golf, bowling, dancing, doubles tennis, or throwing a ball",
+      "hint": "Golf, bowling, dancing, doubles tennis or throwing a ball",
       "default": "no",
       "options": [
         {
@@ -274,5 +274,5 @@
       "url": "https://doi.org/10.1093/eurheartj/ehac270"
     }
   ],
-  "inputsTitle": "Can the patient…"
+  "inputsTitle": "Can the patient… (ask all 12, each starts at no)"
 }

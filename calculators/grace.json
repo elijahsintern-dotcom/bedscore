@@ -295,7 +295,8 @@
   "also": [
     "Don’t wait for a score if the patient is very high risk: shock, ongoing or recurrent chest pain despite treatment, heart failure from ischaemia, a life-threatening arrhythmia or a cardiac arrest after arrival, a mechanical complication, or recurrent ECG changes that suggest ischaemia. ESC advises immediate angiography.",
     "Cardiac arrest before arrival, now resuscitated: ESC advises against routine immediate angiography if the patient is stable with no persistent ST elevation. Ask cardiology. If any feature above is present, treat as very high risk.",
-    "ST elevation MI needs reperfusion at once, whatever the score."
+    "ST elevation MI needs reperfusion at once, whatever the score.",
+    "Use findings on arrival. This is the 2003 in-hospital score: GRACE 2.0 and the 6-month score use different points."
   ],
   "sources": [
     {
