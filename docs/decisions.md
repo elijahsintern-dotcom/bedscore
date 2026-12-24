@@ -53,3 +53,7 @@ After trying the first version (2026-12-22 SGT):
 34. "What to do" shows the action and anything unsafe to miss. Comparisons between guidelines and background are folded under More detail.
 35. The personal note sits just under the result.
 36. No result shows until something is answered. One button answers everything at the healthier default.
+37. A calculator opens on its score and its inputs. Notes, who it's for, guides and sources sit at the bottom (replaces 35).
+38. Every point score opens at 0 with its result showing (replaces 36). DASI therefore starts at 0, with every activity at no (replaces the healthier default for DASI).
+39. QTc takes heart rate in beats a minute only. The QT can still be typed in small boxes (replaces part of 27).
+40. The home graphic and icon show the patient from the front, holding a score card (replaces 29).

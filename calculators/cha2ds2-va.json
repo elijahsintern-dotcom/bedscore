@@ -5,7 +5,7 @@
   "keywords": "cha2ds2-va cha2ds2va cha2ds2-vasc chads af afib anticoagulation stroke",
   "approved": null,
   "checked": "2026-12-22",
-  "use": "Atrial fibrillation without a mechanical heart valve or moderate to severe mitral stenosis: those need warfarin whatever the score. ESC 2024 also recommends anticoagulation whatever the score in hypertrophic cardiomyopathy or cardiac amyloidosis.",
+  "use": "Adults with atrial fibrillation.",
   "maxTotal": 8,
   "inputs": [
     {
@@ -134,7 +134,7 @@
       "to": 0,
       "tone": "good",
       "label": "Score 0",
-      "action": "No anticoagulant, unless the patient has a condition named at the top. Reassess at least once a year and when the patient’s condition changes."
+      "action": "No anticoagulant, unless the patient has a condition named below. Reassess at least once a year and when the patient’s condition changes."
     },
     {
       "from": 1,
@@ -181,5 +181,7 @@
       "url": "https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2024/09/17/04/05/2024-ESC-guidelines-for-AF-esc-2024"
     }
   ],
-  "none": "All no, under 65"
+  "also": [
+    "A mechanical heart valve or moderate to severe mitral stenosis needs warfarin whatever the score. ESC 2024 also recommends anticoagulation whatever the score in hypertrophic cardiomyopathy or cardiac amyloidosis."
+  ]
 }

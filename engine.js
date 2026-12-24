@@ -60,17 +60,15 @@ export function readNumber(field, raw, unitName) {
   const text = String(raw ?? '').trim();
   if (text === '') return { state: 'missing' };
   const unit = unitOf(field, unitName);
-  const bad = (why) => ({ state: 'invalid', message: `${unit?.label ?? field.label}: ${why}` });
+  const bad = (why) => ({ state: 'invalid', message: `${field.label}: ${why}` });
   if (!/^\d+(\.\d+)?$/.test(text)) return bad('enter a number');
-  // An inverse unit measures time per beat, so more of it means a slower rate.
-  const convert = (n) => (unit?.inverse ? unit.inverse / n : n * (unit?.factor ?? 1));
-  const value = convert(Number(text));
+  const factor = unit?.factor ?? 1;
+  const value = Number(text) * factor;
   if (field.integer && !Number.isInteger(value)) return bad('enter a whole number');
   if (!(value >= field.min && value <= field.max)) {
-    const back = (n) => String(Number((unit?.inverse ? unit.inverse / n : n / (unit?.factor ?? 1)).toPrecision(3)));
-    const [low, high] = unit?.inverse ? [field.max, field.min] : [field.min, field.max];
+    const back = (n) => String(Number((n / factor).toPrecision(3)));
     const name = unit?.name ?? field.unit;
-    return bad(`must be ${back(low)} to ${back(high)}${name ? ` ${name}` : ''}`);
+    return bad(`must be ${back(field.min)} to ${back(field.max)}${name ? ` ${name}` : ''}`);
   }
   const unusual = (field.usualMin !== undefined && value < field.usualMin) || (field.usualMax !== undefined && value > field.usualMax);
   return { state: 'ok', value, unusual };
@@ -99,7 +97,7 @@ export function compute(calc, answers) {
 
   const number = (field) => {
     const r = readNumber(field, answers[field.id], answers[`unit:${field.id}`]);
-    if (r.state === 'missing') missing.push(unitOf(field, answers[`unit:${field.id}`])?.label ?? field.label);
+    if (r.state === 'missing') missing.push(field.label);
     else if (r.state === 'invalid') invalid.push({ id: field.id, message: r.message });
     else {
       vars[field.id] = r.value;
@@ -167,7 +165,7 @@ const entered = (calc, answers) => calc.inputs.filter((i) => answers[i.id] && (i
   if (i.type !== 'number') return i.options.find((o) => o.id === answers[i.id]).label;
   const unit = unitOf(i, answers[`unit:${i.id}`]);
   const name = unit?.name ?? i.unit;
-  return `${unit?.label ?? i.label} ${String(answers[i.id]).trim()}${name ? ` ${name}` : ''}`;
+  return `${i.label} ${String(answers[i.id]).trim()}${name ? ` ${name}` : ''}`;
 }).join(', ');
 
 /** One line for pasting into notes. */

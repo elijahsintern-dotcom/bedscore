@@ -84,8 +84,8 @@ for (let i = 0; i < 100000; i++) {
   put('haemo', Object.values(a), run(rhc, a).outputs.map((o) => [o.id, o.value, o.band.label]));
 }
 
-range(6, 75, 0.5).forEach((n) => range(5, 20, 0.5).forEach((q) => {
-  const small = run(qtc, { hr: n, 'unit:hr': 'small boxes', qt: q, 'unit:qt': 'small boxes', sex: 'm' });
+range(20, 250).forEach((n) => range(5, 20, 0.5).forEach((q) => {
+  const small = run(qtc, { hr: n, qt: q, 'unit:qt': 'small boxes', sex: 'm' });
   put('boxes', [n, q], small.outputs.map((o) => [o.id, o.value]));
 }));
 flush();

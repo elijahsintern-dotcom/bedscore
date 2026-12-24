@@ -20,7 +20,7 @@ CHA_ACTIONS = {"none": "No anticoagulant", "individualise": "Decide on anticoagu
 
 def cardio_ok(name, args, got):
     if name == "boxes":
-        hr, qt = cardio.hr_from_small_boxes(args[0]), cardio.qt_from_small_boxes(args[1])
+        hr, qt = cardio.Fraction(str(args[0])), cardio.qt_from_small_boxes(args[1])
         want = small_box_qtc(hr, qt)
         return all(value == want[key] for key, value in got) and len(got) == 4, want
     want = getattr(cardio, name)(*args)
@@ -66,7 +66,7 @@ def haemo_ok(got, want):
 
 
 def small_box_qtc(hr, qt):
-    """The four formulas at an exact rate, which rebuild.qtc can't take because it wants a typed number."""
+    """The four formulas at an exact QT from small boxes, which rebuild.qtc can't take because it wants a typed number."""
     with decimal.localcontext() as ctx:
         ctx.prec = 40
         rate, qt = (decimal.Decimal(v.numerator) / v.denominator for v in (hr, qt))

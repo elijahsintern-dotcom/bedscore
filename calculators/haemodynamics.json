@@ -6,7 +6,7 @@
   "approved": null,
   "checked": "2026-12-22",
   "partial": true,
-  "prompt": "Enter the numbers you have. Each result appears once it can be worked out.",
+  "prompt": "Enter the numbers you have",
   "use": "Adults with a pulmonary artery catheter. These numbers support your assessment and don’t define a shock stage by themselves.",
   "inputs": [
     {

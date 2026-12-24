@@ -25,7 +25,7 @@ const step = Number.isInteger(most) ? 1 : 0.05;
       }
       for (const i of c.inputs.filter((x) => x.default)) {
         const points = i.options.map((o) => o.points);
-        assert.equal(i.options.find((o) => o.id === i.default).points, c.positive ? Math.max(...points) : Math.min(...points), `${id}: ${i.id} starts at the healthier answer`);
+        assert.equal(i.options.find((o) => o.id === i.default).points, 0, `${id}: ${i.id} starts at no points`);
       }
     }
   }
@@ -81,13 +81,11 @@ test('items left at default are counted and copied', () => {
   assert.equal(summarise(cha, r, { age: 'a1' }), 'CHA₂DS₂-VA 1/8 (Age 65 to under 75). About 1.1 strokes per 100 patients a year. 5 items left at default.');
 });
 
-test('small boxes give the same QTc as milliseconds and beats a minute', () => {
-  const boxes = { qt: '11', 'unit:qt': 'small boxes', hr: '20', 'unit:hr': 'small boxes', sex: 'm' };
-  const same = { qt: '440', hr: '75', sex: 'm' };
-  assert.deepEqual(run(qtc, boxes).outputs.map((o) => o.value), run(qtc, same).outputs.map((o) => o.value));
-  assert.match(summarise(qtc, run(qtc, boxes), boxes), /RR interval 20 small boxes, QT 11 small boxes, Male/);
+test('a QT in small boxes gives the same QTc as milliseconds', () => {
+  const boxes = { qt: '11', 'unit:qt': 'small boxes', hr: '75', sex: 'm' };
+  assert.deepEqual(run(qtc, boxes).outputs.map((o) => o.value), run(qtc, { ...boxes, qt: '440', 'unit:qt': 'ms' }).outputs.map((o) => o.value));
+  assert.match(summarise(qtc, run(qtc, boxes), boxes), /Heart rate 75 \/min, QT 11 small boxes, Male/);
   assert.match(run(qtc, { ...boxes, qt: '440' }).invalid[0].message, /must be 5 to 20 small boxes/);
-  assert.match(run(qtc, { ...boxes, hr: '76' }).invalid[0].message, /RR interval: must be 6 to 75 small boxes/);
 });
 
 test('GRACE changes points exactly at each cut-off', () => {
@@ -100,14 +98,15 @@ test('GRACE changes points exactly at each cut-off', () => {
   assert.equal(total({ age: '95', hr: '210', sbp: '70', scr: '400', killip: 'k4', arrest: 'yes', st: 'yes', enzymes: 'yes' }), 372);
 });
 
-test('DASI starts at full fitness and marks 34 as poor', () => {
+test('DASI starts at 0 and marks 34 as poor', () => {
   const d = read('dasi');
-  assert.equal(run(d, {}).total, 58.2);
-  const off = (ids) => run(d, Object.fromEntries(ids.map((x) => [x, 'no'])));
-  assert.equal(off(d.inputs.map((i) => i.id)).total, 0);
-  assert.equal(off(['run', 'heavy', 'sport']).band.label, 'Not poor fitness');
-  assert.equal(off(['run', 'heavy', 'sport', 'indoors']).total, 32.95);
-  assert.equal(off(['run', 'heavy', 'sport', 'indoors']).band.label, 'Poor fitness');
+  assert.equal(run(d, {}).total, 0);
+  const all = d.inputs.map((i) => i.id);
+  const without = (ids) => run(d, Object.fromEntries(all.filter((x) => !ids.includes(x)).map((x) => [x, 'yes'])));
+  assert.equal(without([]).total, 58.2);
+  assert.equal(without(['run', 'heavy', 'sport']).band.label, 'Not poor fitness');
+  assert.equal(without(['run', 'heavy', 'sport', 'indoors']).total, 32.95);
+  assert.equal(without(['run', 'heavy', 'sport', 'indoors']).band.label, 'Poor fitness');
 });
 
 test('the right heart catheter page shows only what the numbers allow', () => {

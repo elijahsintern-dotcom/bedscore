@@ -33,7 +33,7 @@ What the Calculator's source paper, or else a named and dated guideline, says to
 _Avoid_: Advice, recommendation, management
 
 **Default Answer**:
-The answer an input starts with, always the healthier option (for example, eGFR above 30: yes).
+The answer an input starts with, always the one that scores 0.
 _Avoid_: Blank, unanswered
 
 **Release Check**:

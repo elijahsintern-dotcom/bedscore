@@ -11,8 +11,8 @@ const ICON = {
   menu: svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
 };
 
-// A patient in bed holding up a score card, like a judge.
-const HERO = `<svg class="hero" viewBox="0 0 240 104" aria-hidden="true"><path class="line" d="M28 40v56M212 70v26M28 84h184"/><rect class="pillow" x="36" y="58" width="44" height="18" rx="9"/><circle class="skin" cx="64" cy="49" r="15"/><path class="face" d="M56 47q2.500 2.500 5 0M67 47q2.500 2.500 5 0M59 54q5 4.500 10 0"/><path class="line arm" d="M96 68L116 40"/><path class="cover" d="M80 84V74q0-12 13-12h62q9 0 14-6t13-6q18 0 20 20v14z"/><rect class="sign" x="103" y="6" width="38" height="32" rx="7"/><text x="122" y="29" text-anchor="middle">10</text></svg>`;
+// A patient tucked up in bed, holding a score card. Seen from the front, like the app icon.
+const HERO = `<svg class="hero" viewBox="24 8 152 94" aria-hidden="true"><path class="board" d="M42 98V34q0-20 20-20h76q20 0 20 20v64"/><rect x="62" y="28" width="76" height="38" rx="15"/><path class="cover" d="M34 98V70q0-10 10-10h112q10 0 10 10v28z"/><circle cx="100" cy="38" r="20"/><path class="face" d="M88 36q3.5 3.5 7 0M105 36q3.5 3.5 7 0M93 45q7 6 14 0"/><rect x="73" y="62" width="54" height="32" rx="7"/><text x="100" y="86.5" text-anchor="middle">10</text><circle cx="72" cy="79" r="6"/><circle cx="128" cy="79" r="6"/><path d="M26 98h148"/></svg>`;
 
 let calcs = [], data, answers = {}, editingNote = false;
 
@@ -55,13 +55,6 @@ ${HERO}
 }
 
 // ---------- Calculator ----------
-/** No verdict until something is answered, so an untouched page never looks like a result. */
-const untouched = () => !Object.keys(answers).length;
-function state(calc) {
-  const r = compute(calc, answers);
-  return r.complete && untouched() ? { complete: false, untouched: true, missing: [], invalid: [] } : r;
-}
-
 const lower = (label) => (/^[A-Z][A-Z0-9]/.test(label) ? label : label[0].toLowerCase() + label.slice(1));
 
 const headline = (calc, r) => (calc.bands
@@ -69,12 +62,10 @@ const headline = (calc, r) => (calc.bands
   : { num: r.outputs[0].text, unit: r.outputs[0].unit ?? '', lead: r.disagree ? 'Formulas disagree' : r.outputs[0].band.label, sub: calc.compareOutputs ? `By ${r.outputs[0].label}` : calc.partial ? r.outputs[0].label : '', tone: r.disagree ? 'mid' : r.outputs[0].band.tone });
 
 function resultHtml(calc, r) {
-  if (r.untouched) {
-    return `<div class="one"><p class="lead grow">${esc(calc.prompt ?? 'Tap what applies')}</p><button type="button" class="plain slim" data-do="none">${esc(calc.none ?? 'None apply')}</button></div>`;
-  }
   if (!r.complete) {
     const text = r.invalid.length ? 'Check the numbers below' : calc.prompt ?? `Enter ${r.missing.map(lower).join(', ')}`;
-    return `<div class="one"><p class="lead">${esc(text)}</p></div>`;
+    const unit = calc.maxTotal ? `of ${calc.maxTotal}` : calc.unit ?? '';
+    return `<div class="one"><div class="num soft-num">–<small>${esc(unit)}</small></div><p>${esc(text)}</p></div>`;
   }
   const h = headline(calc, r);
   const left = [defaultText(r.atDefault), r.warnings.length ? 'See the warning below' : ''].filter(Boolean).join('. ');
@@ -92,10 +83,6 @@ const outTop = (o, about, name, band, value) => {
 function chartHtml(calc, r) {
   const about = Object.fromEntries((calc.outputs ?? []).map((o) => [o.id, o]));
   const many = calc.outputs?.length > 1;
-  if (!r.complete) {
-    if (!calc.outputs?.some((o) => o.about)) return '';
-    return `<section class="card"><h2>${esc(calc.outputsTitle)}</h2><p class="soft">Tap a name to see what it’s for.</p>${calc.outputs.map((o) => `<div class="out">${outTop(o, o.about, o.label, '', '')}</div>`).join('')}</section>`;
-  }
   const rows = r.outputs.map((o) => {
     const chart = about[o.id].chart ?? calc.chart;
     if (!chart) return '';
@@ -114,8 +101,8 @@ const paragraphs = (list) => list.map((x) => `<p>${esc(x)}</p>`).join('');
 
 /** Warnings, charts, then what to do: the action and anything unsafe to miss stay in view, the rest folds away. */
 function afterHtml(calc, r) {
+  if (!r.complete) return '';
   const charts = chartHtml(calc, r);
-  if (!r.complete) return charts;
   const shown = [...(r.advice?.action.split('\n') ?? []), ...(calc.also ?? [])];
   const more = calc.more ? `<details id="more"${moreOpen ? ' open' : ''}><summary>More detail</summary>${paragraphs(calc.more)}</details>` : '';
   const todo = shown.length || more ? `<section class="card"><h2>What to do</h2>${paragraphs(shown)}${more}<p class="soft">${esc(calc.actionSource)}</p></section>` : '';
@@ -132,7 +119,7 @@ function converted(f) {
 
 const numberField = (f) => {
   const unit = unitOf(f, answers[`unit:${f.id}`]);
-  return `<div class="field"><label for="${f.id}">${esc(unit?.label ?? f.label)}</label><div class="entry"><input id="${f.id}" data-number="${f.id}" inputmode="${f.integer ? 'numeric' : 'decimal'}" autocomplete="off" value="${esc(answers[f.id] ?? '')}">${f.units
+  return `<div class="field"><label for="${f.id}">${esc(f.label)}</label><div class="entry"><input id="${f.id}" data-number="${f.id}" inputmode="${f.integer ? 'numeric' : 'decimal'}" autocomplete="off" value="${esc(answers[f.id] ?? '')}">${f.units
     ? `<div class="seg dark" role="radiogroup" aria-label="${esc(f.label)} unit">${f.units.map((u) => `<button type="button" role="radio" data-unit="${f.id}" data-value="${esc(u.name)}" aria-checked="${u.name === unit.name}">${esc(u.name)}</button>`).join('')}</div>`
     : f.unit ? `<span class="soft">${esc(f.unit)}</span>` : ''}</div>${f.hint ? `<p class="soft">${esc(f.hint)}</p>` : ''}<p class="soft" id="as-${f.id}">${esc(converted(f))}</p><p class="err" id="err-${f.id}" hidden></p></div>`;
 };
@@ -161,18 +148,18 @@ function noteHtml(calc) {
 
 function calculator(calc) {
   document.title = `${calc.name}, BedScore`;
-  const r = state(calc);
+  const r = compute(calc, answers);
   const fav = data.favourites.includes(calc.id);
-  app.innerHTML = `<header class="bar"><a class="icon" href="#home" aria-label="Back to all calculators">${ICON.back}</a><h1>${esc(calc.name)}</h1><button type="button" class="icon star ${fav ? 'on' : ''}" data-do="favourite" aria-pressed="${fav}" aria-label="Favourite">${ICON.star}</button></header>
-${calc.approved ? '' : '<p class="notice"><b>Not approved yet.</b> Don’t use this for patients.</p>'}${isStale(calc.checked) ? `<p class="notice">Last checked ${shortDate(calc.checked)}, over a year ago. The guideline may have changed.</p>` : ''}
+  app.innerHTML = `<header class="bar"><a class="icon" href="#home" aria-label="Back to all calculators">${ICON.back}</a><h1>${esc(calc.name)}${calc.approved ? '' : '<span class="flag">Not approved yet. Don’t use for patients</span>'}</h1><button type="button" class="icon star ${fav ? 'on' : ''}" data-do="favourite" aria-pressed="${fav}" aria-label="Favourite">${ICON.star}</button></header>
+${isStale(calc.checked) ? `<p class="notice">Last checked ${shortDate(calc.checked)}, over a year ago. The guideline may have changed.</p>` : ''}
 <section class="result" id="result" aria-live="polite">${resultHtml(calc, r)}</section>
-<main class="stack"><section id="notes">${noteHtml(calc)}</section>
-<p class="soft head">${esc(calc.use)}</p>
-<section class="card flush${calc.positive ? ' positive' : ''}" id="inputs">${calc.inputs.map(inputHtml).join('')}</section>
-${calc.guide ? `<details class="card" id="guide"><summary>${esc(calc.guide.title)}</summary><ol>${calc.guide.steps.map((t) => `<li>${esc(t)}</li>`).join('')}</ol><p class="soft">${esc(calc.guide.source)}</p></details>` : ''}
+<main class="stack">${calc.inputsTitle ? `<h2 class="head">${esc(calc.inputsTitle)}</h2>` : ''}<section class="card flush" id="inputs">${calc.inputs.map(inputHtml).join('')}</section>
 <div id="after" class="stack flush">${afterHtml(calc, r)}</div>
 <button type="button" class="primary" id="copy" data-do="copy">Copy summary</button>
 <button type="button" class="plain" data-do="reset">Clear answers</button>
+<section id="notes">${noteHtml(calc)}</section>
+<section class="card"><h2>Who it’s for</h2><p>${esc(calc.use)}</p></section>
+${calc.guide ? `<details class="card" id="guide"><summary>${esc(calc.guide.title)}</summary><ol>${calc.guide.steps.map((t) => `<li>${esc(t)}</li>`).join('')}</ol><p class="soft">${esc(calc.guide.source)}</p></details>` : ''}
 <details class="card"><summary>Sources</summary>${calc.sources.map((x) => `<p><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.label)}</a></p>`).join('')}<p class="soft">Last checked ${shortDate(calc.checked)}</p></details>
 <button type="button" class="plain" data-do="hide">Remove from my list</button></main>`;
   refresh(calc);
@@ -180,7 +167,7 @@ ${calc.guide ? `<details class="card" id="guide"><summary>${esc(calc.guide.title
 
 /** Update results without rebuilding the inputs, so typing keeps its place. */
 function refresh(calc) {
-  const r = state(calc);
+  const r = compute(calc, answers);
   document.getElementById('result').innerHTML = resultHtml(calc, r);
   document.getElementById('after').innerHTML = afterHtml(calc, r);
   document.getElementById('copy').disabled = !r.complete;
@@ -212,11 +199,7 @@ const actions = {
     keep(); calculator(calc);
     app.querySelector('[data-do=favourite]').focus();
   },
-  copy: (calc) => copyText(summarise(calc, state(calc), answers)),
-  none(calc) {
-    for (const i of calc.inputs) if (i.default) answers[i.id] = i.default;
-    redrawInputs(calc, '#inputs button');
-  },
+  copy: (calc) => copyText(summarise(calc, compute(calc, answers), answers)),
   reset(calc) { answers = {}; calculator(calc); scrollTo(0, 0); },
   'edit-note'(calc) { editingNote = true; document.getElementById('notes').innerHTML = noteHtml(calc); document.getElementById('note').focus(); },
   'save-note'(calc) {
@@ -273,9 +256,6 @@ app.addEventListener('click', (e) => {
   if (d.toggle) { answers[d.toggle] = b.getAttribute('aria-checked') === 'true' ? 'no' : 'yes'; return redrawInputs(calc, `[data-toggle="${d.toggle}"]`); }
   if (d.pick) { answers[d.pick] = d.value; return redrawInputs(calc, `[data-pick="${d.pick}"][data-value="${d.value}"]`); }
   if (d.unit) {
-    // Rate and RR are different measurements, so a number typed for one must not carry over to the other.
-    const f = calc.inputs.find((i) => i.id === d.unit);
-    if (f?.units.some((u) => u.inverse) && unitOf(f, answers[`unit:${d.unit}`]).name !== d.value) delete answers[d.unit];
     answers[`unit:${d.unit}`] = d.value;
     return redrawInputs(calc, `[data-unit="${d.unit}"][data-value="${d.value}"]`);
   }

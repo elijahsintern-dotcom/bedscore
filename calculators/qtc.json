@@ -12,20 +12,9 @@
       "id": "hr",
       "type": "number",
       "label": "Heart rate",
-      "units": [
-        {
-          "name": "/min",
-          "factor": 1
-        },
-        {
-          "name": "small boxes",
-          "label": "RR interval",
-          "inverse": 1500,
-          "hint": "Count from one R wave to the next, at 25 mm/s."
-        }
-      ],
       "min": 20,
-      "max": 250
+      "max": 250,
+      "unit": "/min"
     },
     {
       "id": "qt",
@@ -195,7 +184,7 @@
       "To find the end of the T wave, draw a line down its steepest last slope. The T wave ends where that line meets the baseline.",
       "Leave out a separate U wave. If the T wave is notched, measure to the end of its largest part.",
       "Measure at least 3 beats in steady sinus rhythm and use the average. Skip ectopic beats and the beat after each one.",
-      "Take RR from the beat before the QT you measured.",
+      "Take the heart rate from the RR just before the QT you measured: 60 ÷ RR in seconds.",
       "At 25 mm/s, 1 small box is 40 ms, and reading to half a box is accurate to about 20 ms. Repeat any reading that lands close to a limit.",
       "In atrial fibrillation, treat any QTc with caution. One AHA method is to work out QTc for the shortest and the longest RR, then average the two."
     ],

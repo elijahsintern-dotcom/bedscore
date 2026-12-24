@@ -5,9 +5,8 @@
   "keywords": "duke activity status index mets functional capacity exercise tolerance pre-op preoperative",
   "approved": null,
   "checked": "2026-12-22",
-  "use": "Adults having non-cardiac surgery. Ask “Can you…” for each activity. Every answer starts at yes, so ask them all.",
+  "use": "Adults having non-cardiac surgery. Every answer starts at no, so ask about them all.",
   "maxTotal": 58.2,
-  "positive": true,
   "listItems": false,
   "inputs": [
     {
@@ -15,7 +14,7 @@
       "type": "choice",
       "label": "Take care of yourself",
       "hint": "Eating, dressing, bathing or using the toilet",
-      "default": "yes",
+      "default": "no",
       "options": [
         {
           "id": "no",
@@ -34,7 +33,7 @@
       "type": "choice",
       "label": "Walk indoors",
       "hint": "Such as around the house",
-      "default": "yes",
+      "default": "no",
       "options": [
         {
           "id": "no",
@@ -53,7 +52,7 @@
       "type": "choice",
       "label": "Walk a block or two",
       "hint": "On level ground",
-      "default": "yes",
+      "default": "no",
       "options": [
         {
           "id": "no",
@@ -72,7 +71,7 @@
       "type": "choice",
       "label": "Climb a flight of stairs",
       "hint": "Or walk up a hill",
-      "default": "yes",
+      "default": "no",
       "options": [
         {
           "id": "no",
@@ -91,7 +90,7 @@
       "type": "choice",
       "label": "Run a short distance",
       "hint": "",
-      "default": "yes",
+      "default": "no",
       "options": [
         {
           "id": "no",
@@ -110,7 +109,7 @@
       "type": "choice",
       "label": "Light work around the house",
       "hint": "Dusting or washing dishes",
-      "default": "yes",
+      "default": "no",
       "options": [
         {
           "id": "no",
@@ -129,7 +128,7 @@
       "type": "choice",
       "label": "Moderate work around the house",
       "hint": "Vacuuming, sweeping floors or carrying in groceries",
-      "default": "yes",
+      "default": "no",
       "options": [
         {
           "id": "no",
@@ -148,7 +147,7 @@
       "type": "choice",
       "label": "Heavy work around the house",
       "hint": "Scrubbing floors, or lifting or moving heavy furniture",
-      "default": "yes",
+      "default": "no",
       "options": [
         {
           "id": "no",
@@ -167,7 +166,7 @@
       "type": "choice",
       "label": "Garden work",
       "hint": "Raking leaves, weeding or pushing a power mower",
-      "default": "yes",
+      "default": "no",
       "options": [
         {
           "id": "no",
@@ -186,7 +185,7 @@
       "type": "choice",
       "label": "Have sexual relations",
       "hint": "",
-      "default": "yes",
+      "default": "no",
       "options": [
         {
           "id": "no",
@@ -205,7 +204,7 @@
       "type": "choice",
       "label": "Moderate recreation",
       "hint": "Golf, bowling, dancing, doubles tennis, or throwing a ball",
-      "default": "yes",
+      "default": "no",
       "options": [
         {
           "id": "no",
@@ -224,7 +223,7 @@
       "type": "choice",
       "label": "Strenuous sport",
       "hint": "Swimming, singles tennis, basketball or skiing",
-      "default": "yes",
+      "default": "no",
       "options": [
         {
           "id": "no",
@@ -275,6 +274,5 @@
       "url": "https://doi.org/10.1093/eurheartj/ehac270"
     }
   ],
-  "none": "Can do all of these",
-  "prompt": "Tap what the patient can’t do"
+  "inputsTitle": "Can the patient…"
 }
